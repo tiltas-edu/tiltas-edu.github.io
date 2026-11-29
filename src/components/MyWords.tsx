@@ -1,23 +1,28 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icon';
-import { answer, dueWords, isKnown, loadWords, putWord, removeWord, stage, type MyWord } from '../lib/mywords';
+import { markDay } from '../lib/achievements';
+import { addWord, answer, dueWords, isKnown, loadWords, putWord, removeWord, stage, type MyWord } from '../lib/mywords';
+import { loadCatalog, type Catalog } from '../lib/catalog';
 
 interface Props {
+  base: string;
   lang: 'ru' | 'en';
   tasksHref: string;
   labels: {
     empty: string; openTasks: string; total: string; due: string; known: string;
     start: string; flip: string; know: string; notYet: string; card: string; doneToday: string; nextTime: string;
-    list: string; remove: string; stage_new: string; stage_learning: string; stage_known: string;
+    list: string; remove: string; addTop: string; addTopLead: string; knowTop: string; stage_new: string; stage_learning: string; stage_known: string;
   };
 }
 
 // Review of the words tapped in task texts: due cards one by one, then the whole list.
-export default function MyWords({ lang, tasksHref, labels }: Props) {
+export default function MyWords({ base, lang, tasksHref, labels }: Props) {
   const [all, setAll] = useState<MyWord[] | null>(null);
   const [queue, setQueue] = useState<MyWord[] | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [tick, setTick] = useState(0);
+  const [top, setTop] = useState<Catalog['top']>([]);
+  useEffect(() => { loadCatalog(base).then((c) => c && setTop(c.top)); }, [base]);
 
   useEffect(() => {
     const sync = () => setAll(Object.values(loadWords()).sort((a, b) => b.added - a.added));
@@ -28,14 +33,26 @@ export default function MyWords({ lang, tasksHref, labels }: Props) {
   }, []);
 
   if (!all) return null;
+  // The next most frequent task words that are not in the list yet.
+  const have = new Set(all.map((w) => w.lemma.toLowerCase()));
+  const nextTop = top.filter((w) => !have.has(w.lemma.toLowerCase())).slice(0, 10);
+  const addTop = nextTop.length > 0 && (
+    <div className="row">
+      <button type="button" className="btn btn--soft" onClick={() => nextTop.forEach(addWord)}><Icon name="star" /> {labels.addTop}</button>
+      <span className="note">{labels.addTopLead}</span>
+    </div>
+  );
   if (all.length === 0) {
     return (
       <div className="callout callout--hint">
         <p><Icon name="bulb" /> {labels.empty}</p>
         <a className="btn" href={tasksHref}><Icon name="tasks" /> {labels.openTasks}</a>
+        {addTop}
       </div>
     );
   }
+  const knownSet = new Set(all.filter(isKnown).map((w) => w.lemma.toLowerCase()));
+  const knownTop = top.filter((w) => knownSet.has(w.lemma.toLowerCase())).length;
 
   const now = Date.now();
   const due = dueWords(all, now);
@@ -44,6 +61,7 @@ export default function MyWords({ lang, tasksHref, labels }: Props) {
   const next = (ok: boolean) => {
     const w = queue![0];
     putWord(answer(w, ok, Date.now()));
+    markDay();
     setFlipped(false);
     setTick((n) => n + 1);
     setQueue(queue!.slice(1));
@@ -78,10 +96,13 @@ export default function MyWords({ lang, tasksHref, labels }: Props) {
         <div className="stat stat--review"><strong>{due.length}</strong><span>{labels.due}</span></div>
         <div className="stat stat--done"><strong>{known}</strong><span>{labels.known}</span></div>
       </section>
+      {top.length > 0 && <p className="note">{labels.knowTop.replace('{n}', String(knownTop)).replace('{total}', String(top.length))}</p>}
 
       {session ?? (due.length > 0
         ? <button className="btn" onClick={() => setQueue(due)}><Icon name="flip" /> {labels.start}</button>
         : <p className="callout callout--ok"><Icon name="check" /> {labels.nextTime}</p>)}
+
+      {addTop}
 
       <h2>{labels.list}</h2>
       <ul className="my-words">

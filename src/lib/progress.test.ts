@@ -74,3 +74,17 @@ describe('count and weakGroups', () => {
     expect(weakGroups(items, logs).map((g) => [g.group, g.mistakes])).toEqual([['g2', 3], ['g1', 2]]);
   });
 });
+
+describe('reading by yourself', () => {
+  const now = new Date('2026-11-29T10:00:00').getTime();
+  it('marks a task solved without opening the translation, and keeps the mark', () => {
+    const a = record(null, { ok: true, value: '5', helped: false, now, translated: false });
+    expect(a.own).toBe(true);
+    const b = record(a, { ok: false, value: '4', helped: false, now, translated: true });
+    expect(b.own).toBe(true);
+  });
+  it('does not mark a task solved with the translation open or answered wrong', () => {
+    expect(record(null, { ok: true, value: '5', helped: false, now, translated: true }).own).toBeUndefined();
+    expect(record(null, { ok: false, value: '4', helped: false, now }).own).toBeUndefined();
+  });
+});

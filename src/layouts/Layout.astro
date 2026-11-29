@@ -4,6 +4,9 @@ import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import { languages, t, type Lang, base } from '../i18n/ui';
 import { version } from '../../package.json';
+import MedalRail from '../components/MedalRail';
+import { BADGES, type BadgeId } from '../lib/achievements';
+import type { BadgeText } from '../components/MedalRail';
 
 interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean; wide?: boolean }
 const { lang, title, description, noindex, wide } = Astro.props;
@@ -12,6 +15,7 @@ const path = Astro.url.pathname;
 const rest = path.slice(base.length).replace(/^\/(ru|en)\//, '');
 const pageTitle = title ? `${title} · Tiltas` : `Tiltas · ${tr.tagline}`;
 const section = rest.split('/')[0];
+const medalNames = Object.fromEntries(BADGES.map((b) => [b.id, { name: tr[`badge_${b.id}`], how: tr[`badge_${b.id}_how`] }])) as Record<BadgeId, BadgeText>;
 // Set by the Release workflow; the releases page lists what changed in each version.
 const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases';
 ---
@@ -48,6 +52,8 @@ const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases
           <a class="nav-link" href={`${base}/${lang}/links/`} aria-current={section === 'links' ? 'page' : undefined}><Icon name="link" />{tr.links}</a>
         </nav>
         <div class="prefs">
+          <MedalRail client:idle base={base} lang={lang} href={`${base}/${lang}/achievements/`} rail={section !== 'achievements'} names={medalNames}
+            labels={{ medals: tr.medals, of: tr.medalsOf, newMedal: tr.newMedal, all: tr.allMedals, close: tr.close }} />
           <span class="seg" role="group" aria-label={tr.bandLabel}>
             <button type="button" data-band-btn="junior" aria-pressed="true">1–4</button>
             <button type="button" data-band-btn="senior" aria-pressed="false">5–8</button>

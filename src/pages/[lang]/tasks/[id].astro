@@ -68,7 +68,7 @@ const unit = d.choices || !/^\d/.test(d.answer) ? undefined : d.answer.replace(/
     labels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close }} />
 
   <!-- Closed by default: first try to read the Lithuanian text, then check with the translation. -->
-  <details class="reveal">
+  <details class="reveal" data-translation>
     <summary>{tr.showTranslation}</summary>
     <p class="task-tr">{d.translation[lang]}</p>
   </details>
@@ -119,4 +119,10 @@ const unit = d.choices || !/^\d/.test(d.answer) ? undefined : d.answer.replace(/
       </div>
     </>
   )}
+  <script>
+    // TaskCheck: a task solved with the translation open does not count as read by yourself.
+    document.querySelector('[data-translation]')?.addEventListener('toggle', (e) => {
+      if ((e.target as HTMLDetailsElement).open) window.dispatchEvent(new Event('tiltas:translation'));
+    });
+  </script>
 </Layout>

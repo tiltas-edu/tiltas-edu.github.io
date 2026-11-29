@@ -16,6 +16,8 @@ export interface Log {
   first: boolean;
   /** Local day (YYYY-MM-DD) of the last wrong or helped answer: a task fixed that day comes back the next one. */
   day: string;
+  /** Once solved without opening the translation of the task ("Skaitau pats"). */
+  own?: boolean;
   at: number;
 }
 
@@ -25,7 +27,14 @@ export const day = (now: number) => {
 };
 
 /** The new log after one check. `helped`: a hint was opened or a wrong answer given on this visit. */
-export function record(prev: Log | null, r: { ok: boolean; value: string; helped: boolean; now: number }): Log {
+export function record(prev: Log | null, r: { ok: boolean; value: string; helped: boolean; now: number; translated?: boolean }): Log {
+  const out = step(prev, r);
+  // Solving it without the translation once is enough; a later look at the translation keeps it.
+  if (prev?.own || (r.ok && !r.translated)) out.own = true;
+  return out;
+}
+
+function step(prev: Log | null, r: { ok: boolean; value: string; helped: boolean; now: number }): Log {
   const today = day(r.now);
   if (!r.ok) {
     return {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { isCorrect, hintFor } from '../lib/answer';
 import { load, record, save, type State } from '../lib/progress';
+import { markDay } from '../lib/achievements';
 
 interface Props {
   /** Remembered in this browser once solved, so the subject page can mark it. */
@@ -22,11 +23,15 @@ export default function TaskCheck({ taskId, accepted, mistakes = [], labels, uni
   const [after, setAfter] = useState<{ state: State; fixed: boolean } | null>(null);
   // A hint opened or a wrong answer on this visit: the task then has to be solved again on another day.
   const helped = useRef(false);
+  // The translation of the task was opened on this visit: no "read it yourself" mark then.
+  const translated = useRef(false);
 
   useEffect(() => {
     const on = (e: Event) => { if ((e as CustomEvent<{ taskId: string }>).detail.taskId === taskId) helped.current = true; };
+    const onTr = () => { translated.current = true; };
     window.addEventListener('tiltas:hint', on);
-    return () => window.removeEventListener('tiltas:hint', on);
+    window.addEventListener('tiltas:translation', onTr);
+    return () => { window.removeEventListener('tiltas:hint', on); window.removeEventListener('tiltas:translation', onTr); };
   }, [taskId]);
 
   const submit = (e: React.SyntheticEvent) => {
@@ -35,8 +40,9 @@ export default function TaskCheck({ taskId, accepted, mistakes = [], labels, uni
     setState(ok ? 'ok' : 'bad');
     // Remembered in this browser: the subject page marks the task, "My mistakes" lists it until it is solved without help.
     const prev = load(taskId);
-    const next = record(prev, { ok, value, helped: helped.current, now: Date.now() });
+    const next = record(prev, { ok, value, helped: helped.current, translated: translated.current, now: Date.now() });
     save(taskId, next);
+    markDay();
     if (!ok) helped.current = true;
     setAfter(ok ? { state: next.state, fixed: next.state === 'solved' && prev !== null && prev.state !== 'solved' } : null);
     setHint(ok ? null : hintFor(mistakes, value));
