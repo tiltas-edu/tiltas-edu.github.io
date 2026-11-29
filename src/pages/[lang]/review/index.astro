@@ -83,6 +83,7 @@ const items = tasks.map((x) => ({ id: x.id, subject: x.data.subject, group: x.da
   />
   <script>
     import { clearAll, count, day, loadAll, weakGroups, type Item } from '../../../lib/progress';
+    import { clearAchievements } from '../../../lib/achievements';
 
     type Data = {
       base: string; of: string; mistakesN: string;
@@ -149,6 +150,7 @@ const items = tasks.map((x) => ({ id: x.id, subject: x.data.subject, group: x.da
     $('[data-reset-no]').addEventListener('click', () => { confirmBox.hidden = true; ask.hidden = false; ask.focus(); });
     $('[data-reset-yes]').addEventListener('click', () => {
       clearAll();
+      clearAchievements();
       render();
       confirmBox.hidden = true;
       ask.hidden = false;
