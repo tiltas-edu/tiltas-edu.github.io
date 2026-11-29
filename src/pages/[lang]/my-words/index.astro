@@ -1,0 +1,23 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import WordTabs from '../../../components/WordTabs.astro';
+import MyWords from '../../../components/MyWords';
+import { languages, t, type Lang, base } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+---
+<Layout lang={lang} title={tr.myWords} description={tr.myWordsLead}>
+  <WordTabs lang={lang} current="my-words" />
+  <p class="lead">{tr.myWordsLead}</p>
+  <MyWords client:only="react" lang={lang} tasksHref={`${base}/${lang}/math/`} labels={{
+    empty: tr.myWordsEmpty, openTasks: tr.openTasks, total: tr.myWordsTotal, due: tr.myWordsDue, known: tr.myWordsKnown,
+    start: tr.startReview, flip: tr.flip, know: tr.know, notYet: tr.notYet, card: tr.cardsLeft, doneToday: tr.reviewDoneToday,
+    nextTime: tr.nothingDue, list: tr.myWordsList, remove: tr.removeWord,
+    stage_new: tr.stageNew, stage_learning: tr.stageLearning, stage_known: tr.stageKnown,
+  }} />
+  <p class="note">{tr.myWordsStored}</p>
+</Layout>

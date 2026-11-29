@@ -9,6 +9,8 @@ import { languages, t, type Lang, base } from '../../../i18n/ui';
 import type { Subject } from '../../../lib/subjects';
 import { frequency } from '../../../lib/frequency';
 import { wordsInText } from '../../../lib/pos';
+import { fold, stem, tokenize } from '../../../lib/lookup';
+import TapText from '../../../components/TapText';
 
 export async function getStaticPaths() {
   const tasks = await getCollection('tasks');
@@ -27,17 +29,12 @@ const glossaries = (await getCollection('glossary'))
   .filter((g) => g.id === d.topic || general.includes(g.id))
   .sort((a, b) => Number(b.id === d.topic) - Number(a.id === d.topic));
 
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-const rx = d.keywords.length
-  ? new RegExp(`(${d.keywords.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi')
-  : null;
-const ltHtml = rx ? esc(d.lt).replace(rx, '<mark>$1</mark>') : esc(d.lt);
+// Every known word of the text is tappable: frequency list first, then the glossaries above.
+const tap = tokenize(d.lt, frequency.words, glossaries.flatMap((g) => g.data.terms), d.keywords);
 
 // Glossary terms whose every word (minus its ending) starts a word of the task text.
 // Short words must match whole, so "kiek" does not match "kiekvienas". Nasal letters are folded,
 // so "plotas" finds "plotą". Only the part before " / " and outside "( )" is matched.
-const fold = (s: string) => s.toLowerCase().replace(/[ąęįų]/g, (c) => ({ ą: 'a', ę: 'e', į: 'i', ų: 'u' })[c]!);
-const stem = (w: string) => w.slice(0, w.length >= 7 ? w.length - 2 : w.length >= 5 ? w.length - 1 : w.length);
 const taskWords = fold(d.lt).match(/[\p{L}\p{M}]+/gu) ?? [];
 const has = (word: string) => taskWords.some((w) => (word.length < 5 ? w === word : w.startsWith(stem(word))));
 const seen = new Set<string>();
@@ -67,7 +64,8 @@ const unit = d.choices || !/^\d/.test(d.answer) ? undefined : d.answer.replace(/
   <p><a href={`${base}/${lang}/${d.subject}/`}>← {tr[d.subject as Subject]}</a></p>
   <h1>{tr.task}</h1>
 
-  <p class="task-lt" lang="lt" set:html={ltHtml} />
+  <TapText client:load tokens={tap.tokens} entries={tap.entries} lang={lang} total={frequency.tasks} myWordsHref={`${base}/${lang}/my-words/`}
+    labels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close }} />
 
   <!-- Closed by default: first try to read the Lithuanian text, then check with the translation. -->
   <details class="reveal">

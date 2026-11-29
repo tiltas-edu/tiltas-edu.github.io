@@ -365,3 +365,31 @@ input[type='text']:focus-visible { border-color: var(--c-brand); }
 .sc-kids { list-style: none; margin: var(--s-1) 0 0 var(--s-3); padding-left: var(--s-2); border-left: 2px solid var(--c-line); }
 .sc-kids li { display: flex; align-items: flex-start; gap: var(--s-1); margin-block: var(--s-1); }
 .sc-op { flex: none; width: 1.2em; font-size: var(--fs-big); font-weight: 900; color: var(--c-brand); line-height: 1.5; text-align: center; }
+
+/* ---- Tap a word in the task text (TapText) -------------------------------------- */
+.task-lt { line-height: 1.9; }
+.tap-word {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0.1em 0.05em; margin: 0; cursor: pointer;
+  border-radius: 0.3em; text-decoration: underline dotted 0.08em; text-underline-offset: 0.25em; text-decoration-color: var(--c-muted);
+}
+.tap-word:hover { background: var(--c-surface-2); }
+.tap-word[aria-pressed='true'] { background: var(--c-brand); color: var(--c-on-brand); text-decoration: none; }
+mark .tap-word { text-decoration-color: currentColor; }
+.tap-hint { margin-top: calc(-1 * var(--s-2)); }
+.word-card {
+  background: var(--c-surface); border: var(--border-w) solid var(--c-brand); border-bottom-width: calc(var(--border-w) + var(--chunk));
+  border-radius: var(--radius); padding: var(--s-4) var(--s-5); margin-block: var(--s-3);
+}
+.word-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); font-size: var(--fs-big); font-weight: 900; }
+.word-card__tr { font-weight: 800; margin-block: var(--s-1); }
+.btn.btn--icon { padding: 0; width: var(--tap); flex: none; }
+
+/* ---- My words ------------------------------------------------------------------- */
+.my-words { list-style: none; padding: 0; margin: 0; }
+.my-words li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--c-line); }
+.my-words li:last-child { border-bottom: 0; }
+.my-words__lt { font-weight: 900; }
+.my-words__tr { flex: 1 1 10rem; }
+.badge--new { background: var(--c-hint-bg); color: var(--c-ink); }
+.badge--learning { background: var(--c-surface-2); color: var(--c-brand); }
+.badge--known { background: var(--c-success-bg); color: var(--c-success); }
