@@ -168,6 +168,22 @@ input[type='text']:focus-visible { border-color: var(--c-brand); }
 .choice:hover { background: var(--c-surface-2); }
 .choice:has(input:checked) { border-color: var(--c-brand); background: var(--c-surface-2); }
 .choice input { accent-color: var(--c-brand); width: 1.25rem; height: 1.25rem; }
+
+/* "Sujunk" match task (TaskCheck): lines on the left, options on the right (under them on phones). */
+.pairs { display: grid; gap: var(--s-3); margin: 0 0 var(--s-3); }
+.pairs__hint { margin: 0; }
+.pairs__left { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.pairs__right { display: flex; flex-wrap: wrap; gap: var(--s-2); align-content: start; }
+.pair { width: 100%; min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) var(--s-3); background: var(--c-surface); border: var(--border-w) solid var(--c-line); border-radius: var(--radius-sm); font: inherit; font-weight: 700; color: var(--c-ink); text-align: left; cursor: pointer; }
+.pair[aria-pressed="true"] { border-color: var(--c-brand); background: var(--c-surface-2); }
+.pair__to { min-width: 3rem; padding: 0 var(--s-2); border-radius: var(--radius-sm); background: var(--c-surface-2); text-align: center; }
+.pair--bad { border-color: var(--c-error); border-style: dashed; }
+.pair--bad .pair__to { background: var(--c-hint-bg); }
+.pair--ok { border-color: var(--c-success); }
+.pair--ok .pair__to { background: var(--c-success-bg); }
+.pair-opt { min-width: var(--tap); justify-content: center; font: inherit; font-weight: 700; color: var(--c-ink); }
+.pair-opt:disabled { opacity: .6; cursor: default; }
+@media (min-width: 40rem) { .pairs { grid-template-columns: 3fr 2fr; } .pairs__hint { grid-column: 1 / -1; } }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .badge--review { background: var(--c-hint-bg); color: var(--c-ink); margin-left: var(--s-2); }
 .badge--recheck { background: var(--c-surface-2); color: var(--c-brand); margin-left: var(--s-2); }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { labels, legend, shown, type Lbl, type Scheme } from './scheme';
 
-interface Task { subject: string; answer: string; scheme?: Scheme; see?: string[] }
+interface Task { subject: string; answer: string; scheme?: Scheme; see?: string[]; pairs?: unknown[] }
 const files = import.meta.glob<Task>('../content/tasks/*.json', { eager: true, import: 'default' });
 const tasks = Object.entries(files).map(([path, t]) => ({ id: path.split('/').pop()!, ...t }));
 const nums = (s: string) => (s.match(/\d[\d\s]*(?:[.,]\d+)?/g) ?? []).map((x) => x.replace(/\s/g, ''));
@@ -22,9 +22,9 @@ describe('scheme helpers', () => {
 
 describe('task schemes', () => {
   const maths = tasks.filter((t) => t.subject === 'math');
-  it('every maths task has a scheme and a visual page', () => {
+  it('every maths task has a scheme (match tasks: the pairs are the picture) and a visual page', () => {
     for (const t of maths) {
-      expect(t.scheme, t.id).toBeTruthy();
+      if (!t.pairs) expect(t.scheme, t.id).toBeTruthy();
       expect(t.see?.length, t.id).toBeGreaterThan(0);
     }
   });

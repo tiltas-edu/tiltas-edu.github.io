@@ -1,0 +1,65 @@
+{
+  "subject": "math",
+  "topic": "expressions",
+  "group": "expressions",
+  "grade": 2,
+  "level": 1,
+  "lt": "Sujunk veiksmo pavadinimą su jo ženklu.",
+  "translation": {
+    "ru": "Соедини название действия с его знаком.",
+    "en": "Match the name of each operation with its sign."
+  },
+  "pairs": [
+    {
+      "lt": "Sudėtis",
+      "to": "+"
+    },
+    {
+      "lt": "Atimtis",
+      "to": "−"
+    },
+    {
+      "lt": "Daugyba",
+      "to": "·"
+    },
+    {
+      "lt": "Dalyba",
+      "to": ":"
+    }
+  ],
+  "answer": "Sudėtis → +; Atimtis → −; Daugyba → ·; Dalyba → :",
+  "steps": {
+    "ru": [
+      "Sudėtis — сложение (+), atimtis — вычитание (−).",
+      "Daugyba — умножение (·), dalyba — деление (:)."
+    ],
+    "en": [
+      "Sudėtis is addition (+), atimtis is subtraction (−).",
+      "Daugyba is multiplication (·), dalyba is division (:)."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "pavadinimą",
+    "ženklu"
+  ],
+  "mistakes": [
+    {
+      "value": "Daugyba → +",
+      "hint": {
+        "ru": "Daugyba — умножение, знак «·». «+» — это sudėtis (сложение).",
+        "en": "Daugyba is multiplication, sign \"·\". \"+\" is sudėtis (addition)."
+      }
+    },
+    {
+      "value": "Dalyba → −",
+      "hint": {
+        "ru": "Dalyba — деление, знак «:». «−» — это atimtis (вычитание).",
+        "en": "Dalyba is division, sign \":\". \"−\" is atimtis (subtraction)."
+      }
+    }
+  ],
+  "see": [
+    "column"
+  ]
+}

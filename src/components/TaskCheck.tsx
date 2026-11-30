@@ -3,6 +3,7 @@ import Icon from './Icon';
 import { isCorrect, hintFor } from '../lib/answer';
 import { load, record, save, type State } from '../lib/progress';
 import { markDay } from '../lib/achievements';
+import { hintForLinks, linkText, rightSide, wrongOnes, type Links, type Pair } from '../lib/pairs';
 
 interface Props {
   /** Remembered in this browser once solved, so the subject page can mark it. */
@@ -10,14 +11,22 @@ interface Props {
   accepted: string[];
   /** Typical wrong answers with a hint in the page language. */
   mistakes?: { value: string; hint: string }[];
-  labels: { yourAnswer: string; check: string; correct: string; wrong: string; tryAgain: string; recheckNote: string; fixed: string };
+  labels: { yourAnswer: string; check: string; correct: string; wrong: string; tryAgain: string; recheckNote: string; fixed: string; pairsHint: string; options: string };
   unit?: string;
   /** Answer options (Lithuanian). Without them the child types a number. */
   choices?: string[];
+  /** A "Sujunk" task: link each left item to an option on the right. */
+  pairs?: Pair[];
 }
 
-export default function TaskCheck({ taskId, accepted, mistakes = [], labels, unit, choices }: Props) {
+export default function TaskCheck({ taskId, accepted, mistakes = [], labels, unit, choices, pairs }: Props) {
   const [value, setValue] = useState('');
+  // Match tasks: the links so far, the left item waiting for its option, the rows that were wrong.
+  const [links, setLinks] = useState<Links>({});
+  const [sel, setSel] = useState<number | null>(0);
+  const [bad, setBad] = useState<number[]>([]);
+  const right = pairs ? rightSide(pairs, taskId) : [];
+  const full = !!pairs && pairs.every((_, i) => links[i] !== undefined);
   const [state, setState] = useState<'idle' | 'ok' | 'bad'>('idle');
   const [hint, setHint] = useState<string | null>(null);
   const [after, setAfter] = useState<{ state: State; fixed: boolean } | null>(null);
@@ -36,22 +45,57 @@ export default function TaskCheck({ taskId, accepted, mistakes = [], labels, uni
 
   const submit = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    const ok = isCorrect(accepted, value);
+    const given = pairs ? linkText(pairs, links) : value;
+    const wrong = pairs ? wrongOnes(pairs, links) : [];
+    const ok = pairs ? wrong.length === 0 : isCorrect(accepted, value);
+    setBad(wrong);
     setState(ok ? 'ok' : 'bad');
     // Remembered in this browser: the subject page marks the task, "My mistakes" lists it until it is solved without help.
     const prev = load(taskId);
-    const next = record(prev, { ok, value, helped: helped.current, translated: translated.current, now: Date.now() });
+    const next = record(prev, { ok, value: given, helped: helped.current, translated: translated.current, now: Date.now() });
     save(taskId, next);
     markDay();
     if (!ok) helped.current = true;
     setAfter(ok ? { state: next.state, fixed: next.state === 'solved' && prev !== null && prev.state !== 'solved' } : null);
-    setHint(ok ? null : hintFor(mistakes, value));
+    setHint(ok ? null : pairs ? hintForLinks(mistakes, pairs, links) : hintFor(mistakes, value));
     // Hints opens the solution scheme after a wrong answer.
     window.dispatchEvent(new CustomEvent('tiltas:check', { detail: { taskId, ok } }));
   };
 
+  const pick = (to: string) => {
+    if (sel === null || !pairs) return;
+    const next = { ...links, [sel]: to };
+    setLinks(next);
+    setState('idle');
+    setBad((b) => b.filter((i) => i !== sel));
+    // On to the next item without an option, so linking them in order takes one tap each.
+    const order = pairs.map((_, k) => (sel + 1 + k) % pairs.length);
+    setSel(order.find((k) => next[k] === undefined) ?? null);
+  };
+
   return (
     <form onSubmit={submit}>
+      {pairs && (
+        <div className="pairs">
+          <p className="note pairs__hint">{labels.pairsHint}</p>
+          <ol className="pairs__left">
+            {pairs.map((p, i) => (
+              <li key={i}>
+                <button type="button" className={`pair${bad.includes(i) ? ' pair--bad' : ''}${state === 'ok' ? ' pair--ok' : ''}`}
+                  aria-pressed={sel === i} onClick={() => setSel(i)}>
+                  <span lang="lt">{p.lt}</span>
+                  <span className="pair__to" lang="lt">{links[i] ?? '?'}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="pairs__right" role="group" aria-label={labels.options}>
+            {right.map((r) => (
+              <button key={r} type="button" className="choice pair-opt" lang="lt" disabled={sel === null} onClick={() => pick(r)}>{r}</button>
+            ))}
+          </div>
+        </div>
+      )}
       {choices ? (
         <fieldset className="choices">
           <legend className="sr-only">{labels.yourAnswer}</legend>
@@ -65,7 +109,7 @@ export default function TaskCheck({ taskId, accepted, mistakes = [], labels, uni
         </fieldset>
       ) : null}
       <div className="row">
-        {!choices && <label>
+        {!choices && !pairs && <label>
           <span className="sr-only">{labels.yourAnswer}</span>
           <input
             type="text"
@@ -76,7 +120,7 @@ export default function TaskCheck({ taskId, accepted, mistakes = [], labels, uni
           />
         </label>}
         {unit && <strong>{unit}</strong>}
-        <button className="btn" type="submit" disabled={!value}><Icon name="check" /> {labels.check}</button>
+        <button className="btn" type="submit" disabled={pairs ? !full : !value}><Icon name="check" /> {labels.check}</button>
       </div>
       <div aria-live="polite">
         {state === 'ok' && (

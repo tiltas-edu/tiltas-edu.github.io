@@ -1,0 +1,57 @@
+{
+  "subject": "lithuanian",
+  "topic": "verb-tenses",
+  "group": "verb-tenses",
+  "grade": 4,
+  "level": 2,
+  "lt": "Kokio laiko veiksmažodis yra kiekviename sakinyje? Sujunk sakinį su laiku.",
+  "translation": {
+    "ru": "Глагол какого времени в каждом предложении? Соедини предложение со временем.",
+    "en": "Which tense is the verb in each sentence? Match the sentence with the tense."
+  },
+  "pairs": [
+    {
+      "lt": "Dabar aš skaitau knygą.",
+      "to": "Esamasis laikas"
+    },
+    {
+      "lt": "Vakar aš perskaičiau knygą.",
+      "to": "Būtasis kartinis laikas"
+    },
+    {
+      "lt": "Vaikystėje aš dažnai skaitydavau knygas.",
+      "to": "Būtasis dažninis laikas"
+    },
+    {
+      "lt": "Rytoj aš skaitysiu knygą.",
+      "to": "Būsimasis laikas"
+    }
+  ],
+  "answer": "Dabar aš skaitau knygą. → Esamasis laikas; Vakar aš perskaičiau knygą. → Būtasis kartinis laikas; Vaikystėje aš dažnai skaitydavau knygas. → Būtasis dažninis laikas; Rytoj aš skaitysiu knygą. → Būsimasis laikas",
+  "steps": {
+    "ru": [
+      "Подсказки во времени: dabar — сейчас, vakar — вчера, rytoj — завтра, dažnai — часто.",
+      "skaitau — сейчас (esamasis), perskaičiau — один раз в прошлом (būtasis kartinis).",
+      "skaitydavau (-davau) — часто в прошлом (būtasis dažninis), skaitysiu (-siu) — будет (būsimasis)."
+    ],
+    "en": [
+      "Time words help: dabar is now, vakar yesterday, rytoj tomorrow, dažnai often.",
+      "skaitau: now (esamasis), perskaičiau: once in the past (būtasis kartinis).",
+      "skaitydavau (-davau): often in the past (būtasis dažninis), skaitysiu (-siu): will happen (būsimasis)."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "sakinį",
+    "laiku"
+  ],
+  "mistakes": [
+    {
+      "value": "Vaikystėje aš dažnai skaitydavau knygas. → Būtasis kartinis laikas",
+      "hint": {
+        "ru": "Окончание -davau и слово «dažnai» (часто): действие повторялось в прошлом. Это būtasis dažninis laikas.",
+        "en": "The ending -davau and the word \"dažnai\" (often): it happened again and again in the past. That is būtasis dažninis laikas."
+      }
+    }
+  ]
+}
