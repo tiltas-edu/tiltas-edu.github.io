@@ -9,35 +9,36 @@
   /* --- Typeface: Nunito (rounded, covers Latin Extended for ąčęėįšųūž and Cyrillic) --- */
   --font-ui: 'Nunito Variable', 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  /* --- Colour (light) --- */
-  --c-bg: #f6f8ff;
+  /* --- Colour (light): soft pastel, cream ground, teal brand, peach highlight --- */
+  --c-bg: #f7efe3;
   --c-surface: #ffffff;
-  --c-surface-2: #e8eeff; /* tinted blocks, table heads */
-  --c-ink: #1b2340;
-  --c-muted: #4f5878;
-  --c-line: #d5dcf2;
+  --c-surface-2: #dcf1e9; /* mint blocks, table heads */
+  --c-ink: #24303a;
+  --c-muted: #5a6570;
+  --c-line: #e4ded3;
 
-  --c-brand: #2d5be3; /* bridge blue */
+  --c-brand: #29705f; /* deep teal */
   --c-on-brand: #ffffff;
-  --c-accent: #ffc24b; /* warm highlight */
-  --c-on-accent: #1b2340;
-  --c-success: #0f7f58;
-  --c-success-bg: #dff5ea;
-  --c-error: #b3261e;
-  --c-error-bg: #fde7e4;
-  --c-hint-bg: #fff4d6;
+  --c-accent: #ffc3ad; /* peach highlight */
+  --c-on-accent: #24303a;
+  --c-success: #2a7548;
+  --c-success-bg: #e2f4e9;
+  --c-error: #ad3d36;
+  --c-error-bg: #fbe7e3;
+  --c-hint-bg: #fff0dd;
 
-  /* Subjects (all pass AA with white text) */
-  --c-math: #2d5be3;
-  --c-physics: #7545d6;
-  --c-nature: #0f7f58;
-  --c-society: #b0245f;
-  --c-lithuanian: #c2410c;
+  /* Subjects (all pass AA with --c-on-subject text, in both themes) */
+  --c-on-subject: #ffffff;
+  --c-math: #3f6db0;
+  --c-physics: #7657b0;
+  --c-nature: #2d7a5a;
+  --c-society: #ad4670;
+  --c-lithuanian: #ad5427;
 
   /* Language chips */
-  --c-lang-lt: #c2410c;
-  --c-lang-ru: #7545d6;
-  --c-lang-en: #2d5be3;
+  --c-lang-lt: #ad5427;
+  --c-lang-ru: #7657b0;
+  --c-lang-en: #3f6db0;
 
   /* --- Space & shape (scale; bands below change density) --- */
   --s-1: 0.25rem;
@@ -48,7 +49,7 @@
   --s-6: 2.25rem;
   --s-7: 3.5rem;
 
-  --shadow-pop: 0 6px 18px rgb(27 35 64 / 0.1);
+  --shadow-pop: 0 8px 22px rgb(36 48 58 / 0.08);
   --focus: 0 0 0 3px var(--c-bg), 0 0 0 6px var(--c-brand);
 
   --dur: 160ms;
@@ -96,20 +97,20 @@
 /* ---- Dark ---------------------------------------------------------------- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --c-bg: #10152b;
-    --c-surface: #1a2142;
-    --c-surface-2: #242d58;
-    --c-ink: #e8ecff;
-    --c-muted: #a9b3d6;
-    --c-line: #323c6b;
-    --c-brand: #8fa9ff;
-    --c-on-brand: #10152b;
-    --c-success: #4ade9f;
-    --c-success-bg: #123d2f;
-    --c-error: #ff8a80;
-    --c-error-bg: #43201f;
-    --c-hint-bg: #3b3317;
-    --shadow-pop: 0 6px 18px rgb(0 0 0 / 0.4);
+    --c-bg: #1b1f24;
+    --c-surface: #252b32;
+    --c-surface-2: #2f3741;
+    --c-ink: #f3efe8;
+    --c-muted: #b8bec6;
+    --c-line: #3c4550;
+    --c-brand: #93d8c6;
+    --c-on-brand: #1b1f24;
+    --c-success: #94e2b2;
+    --c-success-bg: #1d3a2a;
+    --c-error: #ffa79f;
+    --c-error-bg: #432624;
+    --c-hint-bg: #3d3222;
+    --shadow-pop: 0 8px 22px rgb(0 0 0 / 0.45);
     --focus: 0 0 0 3px var(--c-bg), 0 0 0 6px var(--c-accent);
   }
 }

@@ -3,34 +3,16 @@ import Layout from '../../../layouts/Layout.astro';
 import Icon from '../../../components/Icon.astro';
 import { icons, type IconName } from '../../../components/icons';
 import { languages, type Lang } from '../../../i18n/ui';
+import tokens from '../../../styles/tokens.css?raw';
+import { tokenPairs } from '../../../lib/contrast';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
 
-// WCAG contrast, computed at build time so the guide can never lie.
-const lum = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const ratio = (a: string, b: string) => {
-  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
-const pairs = [
-  { name: 'Text', token: '--c-ink', fg: '#1b2340', bg: '#f6f8ff' },
-  { name: 'Muted text', token: '--c-muted', fg: '#4f5878', bg: '#f6f8ff' },
-  { name: 'Brand button', token: '--c-brand', fg: '#ffffff', bg: '#2d5be3' },
-  { name: 'Accent / highlight', token: '--c-accent', fg: '#1b2340', bg: '#ffc24b' },
-  { name: 'Maths', token: '--c-math', fg: '#ffffff', bg: '#2d5be3' },
-  { name: 'Physics', token: '--c-physics', fg: '#ffffff', bg: '#7545d6' },
-  { name: 'Science', token: '--c-nature', fg: '#ffffff', bg: '#0f7f58' },
-  { name: 'World studies', token: '--c-society', fg: '#ffffff', bg: '#b0245f' },
-  { name: 'Lithuanian', token: '--c-lithuanian', fg: '#ffffff', bg: '#c2410c' },
-  { name: 'Success', token: '--c-success', fg: '#0f7f58', bg: '#ffffff' },
-  { name: 'Error', token: '--c-error', fg: '#b3261e', bg: '#ffffff' },
-].map((p) => ({ ...p, r: ratio(p.fg, p.bg) }));
+// WCAG contrast of every token pair, computed at build time from tokens.css, so the guide can never lie.
+const pairs = tokenPairs(tokens);
 const iconNames = Object.keys(icons) as IconName[];
 ---
 <Layout lang={lang} title="Design system" noindex>
