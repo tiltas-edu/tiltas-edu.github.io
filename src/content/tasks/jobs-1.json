@@ -1,0 +1,57 @@
+{
+  "subject": "society",
+  "topic": "people-together",
+  "group": "people-together",
+  "grade": 2,
+  "level": 1,
+  "lt": "Ką daro šie žmonės? Sujunk kiekvieną profesiją su darbu.",
+  "translation": {
+    "ru": "Что делают эти люди? Соедини каждую профессию с работой.",
+    "en": "What do these people do? Match each job with the work."
+  },
+  "pairs": [
+    {
+      "lt": "Mokytojas",
+      "to": "moko vaikus"
+    },
+    {
+      "lt": "Gydytojas",
+      "to": "gydo žmones"
+    },
+    {
+      "lt": "Ugniagesys",
+      "to": "gesina gaisrus"
+    },
+    {
+      "lt": "Pardavėjas",
+      "to": "parduoda prekes"
+    }
+  ],
+  "answer": "Mokytojas → moko vaikus; Gydytojas → gydo žmones; Ugniagesys → gesina gaisrus; Pardavėjas → parduoda prekes",
+  "steps": {
+    "ru": [
+      "Mokytojas — учитель: moko vaikus (учит детей).",
+      "Gydytojas — врач: gydo žmones (лечит людей).",
+      "Ugniagesys — пожарный: gesina gaisrus (тушит пожары). Pardavėjas — продавец: parduoda prekes (продаёт товары)."
+    ],
+    "en": [
+      "Mokytojas is a teacher: moko vaikus (teaches children).",
+      "Gydytojas is a doctor: gydo žmones (treats people).",
+      "Ugniagesys is a firefighter: gesina gaisrus (puts out fires). Pardavėjas is a shop assistant: parduoda prekes (sells goods)."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "profesiją",
+    "darbu"
+  ],
+  "mistakes": [
+    {
+      "value": "Gydytojas → moko vaikus",
+      "hint": {
+        "ru": "«Moko» — учит, это mokytojas (учитель). Gydytojas лечит: «gydo».",
+        "en": "\"Moko\" means teaches: that is mokytojas (teacher). Gydytojas heals: \"gydo\"."
+      }
+    }
+  ]
+}

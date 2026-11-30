@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hintFor, isCorrect, norm, same } from './answer';
+import { answerOf, hintForLinks, wrongOnes, type Pair } from './pairs';
 
 describe('norm', () => {
   it('takes the first number and drops spaces and units', () => {
@@ -47,6 +48,7 @@ interface Task {
   answer: string;
   check: string[];
   choices?: string[];
+  pairs?: Pair[];
   mistakes?: { value: string }[];
 }
 const files = import.meta.glob<Omit<Task, 'id'>>('../content/tasks/*.json', { eager: true, import: 'default' });
@@ -54,7 +56,31 @@ const tasks: Task[] = Object.entries(files).map(([path, data]) => ({ id: path.sp
 
 it('finds the tasks', () => expect(tasks.length).toBeGreaterThan(20));
 
-describe.each(tasks)('task $id', (task: Task) => {
+const matchTasks = tasks.filter((t) => t.pairs);
+const plain = tasks.filter((t) => !t.pairs);
+
+describe.each(matchTasks)('match task $id', (task: Task) => {
+  const pairs = task.pairs!;
+  it('shows every link as the answer and checks with links only', () => {
+    expect(task.answer).toBe(answerOf(pairs));
+    expect(task.check ?? []).toEqual([]);
+    expect(task.choices).toBeUndefined();
+  });
+  it('has distinct left items', () => expect(new Set(pairs.map((p) => p.lt)).size).toBe(pairs.length));
+  it('lists only wrong links that can be made', () => {
+    const right = new Set(pairs.map((p) => p.to));
+    for (const m of task.mistakes ?? []) {
+      const [l, r] = m.value.split(' → ');
+      const i = pairs.findIndex((p) => p.lt === l);
+      expect(i, m.value).toBeGreaterThanOrEqual(0);
+      expect(right.has(r), m.value).toBe(true);
+      expect(wrongOnes(pairs, { [i]: r }), m.value).toContain(i);
+      expect(hintForLinks([{ value: m.value, hint: 'x' }], pairs, { [i]: r })).toBe('x');
+    }
+  });
+});
+
+describe.each(plain)('task $id', (task: Task) => {
   it('has answers to check', () => expect(task.check.length).toBeGreaterThan(0));
   it('accepts the shown answer', () => {
     if (task.choices) expect(task.choices).toContain(task.answer);

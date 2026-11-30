@@ -1,0 +1,61 @@
+{
+  "subject": "math",
+  "topic": "triangles",
+  "group": "triangles",
+  "grade": 3,
+  "level": 2,
+  "lt": "Sujunk kiekvienos figūros aprašymą su figūros pavadinimu.",
+  "translation": {
+    "ru": "Соедини описание каждой фигуры с её названием.",
+    "en": "Match the description of each shape with its name."
+  },
+  "pairs": [
+    {
+      "lt": "Turi 3 kraštines ir 3 kampus",
+      "to": "Trikampis"
+    },
+    {
+      "lt": "Turi 4 lygias kraštines ir 4 stačius kampus",
+      "to": "Kvadratas"
+    },
+    {
+      "lt": "Turi 4 stačius kampus, dvi kraštinės ilgesnės už kitas dvi",
+      "to": "Stačiakampis"
+    },
+    {
+      "lt": "Neturi kampų",
+      "to": "Apskritimas"
+    }
+  ],
+  "answer": "Turi 3 kraštines ir 3 kampus → Trikampis; Turi 4 lygias kraštines ir 4 stačius kampus → Kvadratas; Turi 4 stačius kampus, dvi kraštinės ilgesnės už kitas dvi → Stačiakampis; Neturi kampų → Apskritimas",
+  "steps": {
+    "ru": [
+      "«Turi» — «имеет», «kraštinė» — сторона, «kampas» — угол, «statusis» — прямой.",
+      "3 стороны и 3 угла — trikampis (треугольник). Нет углов — apskritimas (круг).",
+      "4 прямых угла и все стороны равны — kvadratas. Две стороны длиннее двух других — stačiakampis (прямоугольник)."
+    ],
+    "en": [
+      "\"Turi\" means \"has\", \"kraštinė\" is a side, \"kampas\" an angle, \"statusis\" right (angle).",
+      "3 sides and 3 angles: trikampis (triangle). No angles: apskritimas (circle).",
+      "4 right angles and all sides equal: kvadratas (square). Two sides longer than the other two: stačiakampis (rectangle)."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "figūros",
+    "aprašymą",
+    "pavadinimu"
+  ],
+  "mistakes": [
+    {
+      "value": "Turi 4 stačius kampus, dvi kraštinės ilgesnės už kitas dvi → Kvadratas",
+      "hint": {
+        "ru": "У квадрата все 4 стороны равны. Если две стороны длиннее — это прямоугольник (stačiakampis).",
+        "en": "A square has all 4 sides equal. If two sides are longer, it is a rectangle (stačiakampis)."
+      }
+    }
+  ],
+  "see": [
+    "formulas"
+  ]
+}

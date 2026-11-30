@@ -1,0 +1,67 @@
+{
+  "subject": "math",
+  "topic": "expressions",
+  "group": "expressions",
+  "grade": 3,
+  "level": 1,
+  "lt": "Sujunk kiekvieną veiksmą su jo atsakymu.",
+  "translation": {
+    "ru": "Соедини каждое действие с его ответом.",
+    "en": "Match each operation with its answer."
+  },
+  "pairs": [
+    {
+      "lt": "6 · 7",
+      "to": "42"
+    },
+    {
+      "lt": "6 + 7",
+      "to": "13"
+    },
+    {
+      "lt": "42 : 6",
+      "to": "7"
+    },
+    {
+      "lt": "42 − 6",
+      "to": "36"
+    }
+  ],
+  "answer": "6 · 7 → 42; 6 + 7 → 13; 42 : 6 → 7; 42 − 6 → 36",
+  "steps": {
+    "ru": [
+      "«Sujunk» — «соедини»: для каждой строки слева найди ответ справа.",
+      "6 · 7 = 42, 6 + 7 = 13.",
+      "42 : 6 = 7, 42 − 6 = 36."
+    ],
+    "en": [
+      "\"Sujunk\" means \"match\": find the answer on the right for each line on the left.",
+      "6 · 7 = 42, 6 + 7 = 13.",
+      "42 : 6 = 7, 42 − 6 = 36."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "veiksmą",
+    "atsakymu"
+  ],
+  "mistakes": [
+    {
+      "value": "6 + 7 → 42",
+      "hint": {
+        "ru": "Здесь «+» — сложение: 6 + 7 = 13. 42 получается при умножении 6 · 7.",
+        "en": "Here \"+\" is addition: 6 + 7 = 13. 42 comes from multiplying 6 · 7."
+      }
+    },
+    {
+      "value": "42 : 6 → 36",
+      "hint": {
+        "ru": "«:» — деление: 42 : 6 = 7. 36 — это 42 − 6.",
+        "en": "\":\" is division: 42 : 6 = 7. 36 is 42 − 6."
+      }
+    }
+  ],
+  "see": [
+    "times-table"
+  ]
+}
