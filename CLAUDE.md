@@ -21,7 +21,7 @@ Open-source site (Astro 7 + React islands, GitHub Pages) that helps RU/EN-speaki
 - Math example logic: rectangle b = P:2 − a, S = a·b; square side = P:4; 4 notebook cells = 1 cm².
 
 ## Design rules (see DESIGN.md)
-- Use tokens from `src/styles/tokens.css`; no hard-coded colours or sizes in components.
+- Use tokens from `src/styles/tokens.css`; no hard-coded colours or sizes in components. Pastel is the default palette; extra palettes (`src/lib/palettes.ts`, picked in the footer) only override `--c-*` tokens in `src/styles/palettes.css`, light block then dark block, and must pass the same AA test.
 - Friendly "soft game" style, no mascot, logo and icons only (`components/icons.ts`, no emoji in UI).
 - Two bands via `data-band` (junior 1–4, senior 5–8); components must not branch on band.
 - Keep WCAG AA contrast (see `/ru/design/`), visible focus, tap targets ≥ 44px, respect reduced motion.

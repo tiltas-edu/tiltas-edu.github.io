@@ -106,6 +106,13 @@ input[type='text']:focus-visible { border-color: var(--c-brand); }
 
 /* ---- Footer -------------------------------------------------------------------- */
 .site-footer { border-top: var(--border-w) solid var(--c-line); color: var(--c-muted); font-size: var(--fs-small); padding-block: var(--s-5); }
+.footer-row { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; justify-content: space-between; }
+.palette-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.palette-pick .seg button { gap: var(--s-2); }
+.swatch { inline-size: 0.9em; block-size: 0.9em; border-radius: 50%; border: 2px solid var(--c-surface); flex: none; }
+.swatch--pastel { background: var(--swatch-pastel); }
+.swatch--juicy { background: var(--swatch-juicy); }
+.swatch--neon { background: var(--swatch-neon); }
 
 /* ---- Resource links ------------------------------------------------------------- */
 .link-card { display: flex; flex-direction: column; gap: var(--s-2); }

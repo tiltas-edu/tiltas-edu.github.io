@@ -9,9 +9,10 @@ export const ratio = (a: string, b: string) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-/** `--c-*` hex values of the block that starts at `from` (up to its first closing brace). */
-const block = (css: string, from: string): Record<string, string> => {
-  const i = css.indexOf(from);
+/** `--c-*` hex values of the `nth` block that starts at `from` (up to its first closing brace). */
+const block = (css: string, from: string, nth = 0): Record<string, string> => {
+  let i = css.indexOf(from);
+  for (let k = 0; k < nth && i >= 0; k++) i = css.indexOf(from, i + from.length);
   if (i < 0) return {};
   return Object.fromEntries([...css.slice(i, css.indexOf('}', i)).matchAll(/--c-([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]]));
 };
@@ -27,10 +28,17 @@ const ROWS: [string, string, string][] = [
   ['Success', 'success', 'surface'], ['Error', 'error', 'surface'],
 ];
 
-/** Every text/background pair in the light and the dark theme, with its contrast ratio. */
-export function tokenPairs(css: string) {
-  const light = block(css, ':root {');
-  const dark = { ...light, ...block(css, '@media (prefers-color-scheme: dark)') };
+/**
+ * Every text/background pair in the light and the dark theme, with its contrast ratio.
+ * With `palette`, its blocks from `extra` (palettes.css: light first, then dark) override the default,
+ * as the cascade does: `[data-palette]` wins over the plain `:root`, in both themes.
+ */
+export function tokenPairs(css: string, extra = '', palette?: string) {
+  const sel = `:root[data-palette='${palette}'] {`;
+  const own = palette ? [block(extra, sel, 0), block(extra, sel, 1)] : [{}, {}];
+  const base = block(css, ':root {');
+  const light = { ...base, ...own[0] };
+  const dark = { ...base, ...block(css, '@media (prefers-color-scheme: dark)'), ...own[0], ...own[1] };
   return (['light', 'dark'] as const).flatMap((mode) => {
     const c = mode === 'light' ? light : dark;
     return ROWS.map(([name, f, b]) => ({ name: `${name} (${mode})`, token: `--c-${f} on --c-${b}`, fg: c[f], bg: c[b], r: ratio(c[f], c[b]) }));

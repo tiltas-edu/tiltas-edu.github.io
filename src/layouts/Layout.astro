@@ -7,6 +7,7 @@ import { version } from '../../package.json';
 import MedalRail from '../components/MedalRail';
 import { BADGES, type BadgeId } from '../lib/achievements';
 import type { BadgeText } from '../components/MedalRail';
+import { PALETTES, DEFAULT_PALETTE } from '../lib/palettes';
 
 interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean; wide?: boolean }
 const { lang, title, description, noindex, wide } = Astro.props;
@@ -39,6 +40,9 @@ const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases
         if (b === 'junior' || b === 'senior') document.documentElement.dataset.band = b;
         // The "Hide translation" choice (NativeToggle).
         if (localStorage.getItem('tiltas-native') === 'hidden') document.documentElement.dataset.native = 'hidden';
+        // The colour palette picked in the footer (palettes.css); none means the default pastel.
+        var pal = localStorage.getItem('tiltas-palette');
+        if (pal === 'juicy' || pal === 'neon') document.documentElement.dataset.palette = pal;
       } catch (e) {}
     </script>
   </head>
@@ -68,7 +72,19 @@ const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases
     </header>
     <main class:list={['wrap', { 'wrap--wide': wide }]}><slot /></main>
     <footer class="site-footer">
-      <div class="wrap">{tr.footer} <a href={tr.licenseUrl} rel="license">{tr.contentLicense}</a> · <a href={releasesUrl} title={tr.whatsNew}>v{version}</a></div>
+      <div class="wrap footer-row">
+        <span>{tr.footer} <a href={tr.licenseUrl} rel="license">{tr.contentLicense}</a> · <a href={releasesUrl} title={tr.whatsNew}>v{version}</a></span>
+        <span class="palette-pick">
+          <span id="palette-label">{tr.paletteLabel}</span>
+          <span class="seg" role="group" aria-labelledby="palette-label">
+            {PALETTES.map((p) => (
+              <button type="button" data-palette-btn={p} data-default={p === DEFAULT_PALETTE ? '' : undefined} aria-pressed={p === DEFAULT_PALETTE ? "true" : "false"}>
+                <span class={`swatch swatch--${p}`} aria-hidden="true"></span>{tr[`palette_${p}`]}
+              </button>
+            ))}
+          </span>
+        </span>
+      </div>
     </footer>
     <script is:inline>
       (function () {
@@ -87,6 +103,23 @@ const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases
           });
         });
         sync();
+        // Palette switch: the default palette removes the attribute, so tokens.css applies.
+        function syncPalette() {
+          var cur = root.dataset.palette;
+          document.querySelectorAll('[data-palette-btn]').forEach(function (btn) {
+            var p = btn.getAttribute('data-palette-btn');
+            btn.setAttribute('aria-pressed', String(cur ? p === cur : btn.hasAttribute('data-default')));
+          });
+        }
+        document.querySelectorAll('[data-palette-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (btn.hasAttribute('data-default')) delete root.dataset.palette;
+            else root.dataset.palette = btn.getAttribute('data-palette-btn');
+            try { localStorage.setItem('tiltas-palette', root.dataset.palette || ''); } catch (e) {}
+            syncPalette();
+          });
+        });
+        syncPalette();
       })();
     </script>
   </body>

@@ -1,0 +1,104 @@
+/* Extra palettes, picked in the footer (<html data-palette="juicy|neon">, remembered in this browser).
+   Without the attribute the site uses the default pastel colours from tokens.css.
+   Order per palette: the light block first, then its dark block (contrast.ts reads them in this order). */
+
+:root {
+  /* Swatches for the palette switch: each palette's brand colour. */
+  --swatch-pastel: #29705f;
+  --swatch-juicy: #6633ee;
+  --swatch-neon: #c4006b;
+}
+
+:root[data-palette='juicy'] {
+  --c-bg: #efe8ff;
+  --c-surface: #ffffff;
+  --c-surface-2: #e4daff;
+  --c-ink: #1d1838;
+  --c-muted: #57507a;
+  --c-line: #ddd3fa;
+  --c-brand: #6633ee;
+  --c-on-brand: #ffffff;
+  --c-accent: #c4f03c;
+  --c-on-accent: #1d1838;
+  --c-success: #0b7a43;
+  --c-success-bg: #ddf9e7;
+  --c-error: #c22a35;
+  --c-error-bg: #ffe4e6;
+  --c-hint-bg: #f2fcc9;
+  --c-math: #6633ee;
+  --c-physics: #9b2fc9;
+  --c-nature: #0b7a43;
+  --c-society: #d0236b;
+  --c-lithuanian: #c4440c;
+  --c-lang-lt: #c4440c;
+  --c-lang-ru: #9b2fc9;
+  --c-lang-en: #6633ee;
+  --shadow-pop: 0 8px 20px rgb(102 51 238 / 0.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='juicy'] {
+    --c-bg: #130e2b;
+    --c-surface: #1e1744;
+    --c-surface-2: #2a215e;
+    --c-ink: #f2eeff;
+    --c-muted: #bbb2e6;
+    --c-line: #3a2f74;
+    --c-brand: #b49dff;
+    --c-on-brand: #130e2b;
+    --c-accent: #c4f03c;
+    --c-on-accent: #130e2b;
+    --c-success: #72e8a0;
+    --c-success-bg: #123a25;
+    --c-error: #ff8f97;
+    --c-error-bg: #4a1a26;
+    --c-hint-bg: #33380f;
+    --shadow-pop: 0 8px 22px rgb(0 0 0 / 0.5);
+  }
+}
+
+:root[data-palette='neon'] {
+  --c-bg: #e6f6ff;
+  --c-surface: #ffffff;
+  --c-surface-2: #d2efff;
+  --c-ink: #0c1a2b;
+  --c-muted: #46596e;
+  --c-line: #cbe4f3;
+  --c-brand: #c4006b;
+  --c-on-brand: #ffffff;
+  --c-accent: #2ee6ff;
+  --c-on-accent: #0c1a2b;
+  --c-success: #00784f;
+  --c-success-bg: #d9fbee;
+  --c-error: #c0213a;
+  --c-error-bg: #ffe3e8;
+  --c-hint-bg: #dcfaff;
+  --c-math: #0063d1;
+  --c-physics: #7a2ee0;
+  --c-nature: #00784f;
+  --c-society: #c4006b;
+  --c-lithuanian: #c24200;
+  --c-lang-lt: #c24200;
+  --c-lang-ru: #7a2ee0;
+  --c-lang-en: #0063d1;
+  --shadow-pop: 0 8px 22px rgb(196 0 107 / 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='neon'] {
+    --c-bg: #0a0c19;
+    --c-surface: #131731;
+    --c-surface-2: #1c2147;
+    --c-ink: #eaf6ff;
+    --c-muted: #a0b2d0;
+    --c-line: #2b3266;
+    --c-brand: #ff5cd6;
+    --c-on-brand: #0a0c19;
+    --c-accent: #2ee6ff;
+    --c-on-accent: #0a0c19;
+    --c-success: #3dffa0;
+    --c-success-bg: #0d3326;
+    --c-error: #ff6e88;
+    --c-error-bg: #3d1323;
+    --c-hint-bg: #0e3240;
+    --shadow-pop: 0 0 22px rgb(255 92 214 / 0.35);
+  }
+}

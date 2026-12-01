@@ -4,7 +4,9 @@ import Icon from '../../../components/Icon.astro';
 import { icons, type IconName } from '../../../components/icons';
 import { languages, type Lang } from '../../../i18n/ui';
 import tokens from '../../../styles/tokens.css?raw';
+import extra from '../../../styles/palettes.css?raw';
 import { tokenPairs } from '../../../lib/contrast';
+import { DEFAULT_PALETTE, PALETTES } from '../../../lib/palettes';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -13,11 +15,16 @@ const lang = Astro.params.lang as Lang;
 
 // WCAG contrast of every token pair, computed at build time from tokens.css, so the guide can never lie.
 const pairs = tokenPairs(tokens);
+// The other palettes (footer switch): their weakest pair, light or dark.
+const others = PALETTES.filter((p) => p !== DEFAULT_PALETTE).map((p) => {
+  const worst = tokenPairs(tokens, extra, p).sort((a, b) => a.r - b.r)[0];
+  return { p, worst };
+});
 const iconNames = Object.keys(icons) as IconName[];
 ---
 <Layout lang={lang} title="Design system" noindex>
   <h1>Tiltas design system</h1>
-  <p class="lead">Friendly like a soft game. Two bands: <strong>1–4</strong> (big, round, chunky) and <strong>5–8</strong> (denser, calmer). Use the 1–4 / 5–8 switch in the header to compare. Dark mode follows the device.</p>
+  <p class="lead">Friendly like a soft game. Two bands: <strong>1–4</strong> (big, round, chunky) and <strong>5–8</strong> (denser, calmer). Use the 1–4 / 5–8 switch in the header to compare. Dark mode follows the device. The palette switch is in the footer.</p>
 
   <h2>Colour and contrast (WCAG AA ≥ 4.5)</h2>
   <div class="grid">
@@ -28,6 +35,13 @@ const iconNames = Object.keys(icons) as IconName[];
       </div>
     ))}
   </div>
+
+  <p>Default palette: <strong>{DEFAULT_PALETTE}</strong> (above). The footer switch offers the others; every one is tested the same way.</p>
+  <ul>
+    {others.map(({ p, worst }) => (
+      <li><strong>{p}</strong>: weakest pair {worst.name}, <code>{worst.token}</code> · {worst.r.toFixed(2)}:1 {worst.r >= 4.5 ? '✓ AA' : '✗ FAIL'}</li>
+    ))}
+  </ul>
 
   <h2>Typography: Nunito</h2>
   <div class="card stack">
