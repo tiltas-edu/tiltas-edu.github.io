@@ -1,0 +1,112 @@
+{
+  "subject": "math",
+  "topic": "units",
+  "group": "units",
+  "grade": 4,
+  "level": 2,
+  "lt": "Pirmo maišelio masė – 2 kg 300 g, o antras maišelis sveria 700 g mažiau. Kiek gramų sveria abu maišeliai kartu?",
+  "translation": {
+    "ru": "Масса первого мешочка — 2 кг 300 г, а второй мешочек весит на 700 г меньше. Сколько граммов весят оба мешочка вместе?",
+    "en": "The first bag has a mass of 2 kg 300 g, and the second bag weighs 700 g less. How many grams do both bags weigh together?"
+  },
+  "steps": {
+    "ru": [
+      "Первый мешочек: 2 кг 300 г = 2 300 г.",
+      "Второй мешочек: 2 300 − 700 = 1 600 (г).",
+      "Вместе: 2 300 + 1 600 = 3 900 (г)."
+    ],
+    "en": [
+      "First bag: 2 kg 300 g = 2 300 g.",
+      "Second bag: 2 300 − 700 = 1 600 (g).",
+      "Together: 2 300 + 1 600 = 3 900 (g)."
+    ]
+  },
+  "answer": "3 900 g",
+  "check": [
+    "3900"
+  ],
+  "keywords": [
+    "Pirmo",
+    "antras",
+    "sveria",
+    "mažiau",
+    "kartu"
+  ],
+  "mistakes": [
+    {
+      "value": "1600",
+      "hint": {
+        "ru": "1 600 г весит только второй мешочек. Спрашивают про оба вместе.",
+        "en": "1 600 g is only the second bag. The task asks about both together."
+      }
+    },
+    {
+      "value": "5300",
+      "hint": {
+        "ru": "«Mažiau» значит «меньше»: второй мешочек легче, 700 г надо вычесть.",
+        "en": "\"Mažiau\" means \"less\": the second bag is lighter, so subtract 700 g."
+      }
+    },
+    {
+      "value": "3000",
+      "hint": {
+        "ru": "2 300 + 700 — это не второй мешочек. Сначала найди его: 2 300 − 700.",
+        "en": "2 300 + 700 is not the second bag. Find it first: 2 300 − 700."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "abu maišeliai",
+        "ru": "оба мешочка",
+        "en": "both bags",
+        "value": "3 900 g",
+        "find": true
+      },
+      "op": "+",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "pirmas",
+            "ru": "первый",
+            "en": "first",
+            "value": "2 300 g"
+          }
+        },
+        {
+          "lbl": {
+            "lt": "antras",
+            "ru": "второй",
+            "en": "second",
+            "value": "1 600 g",
+            "find": true
+          },
+          "op": "−",
+          "kids": [
+            {
+              "lbl": {
+                "lt": "pirmas",
+                "ru": "первый",
+                "en": "first",
+                "value": "2 300 g"
+              }
+            },
+            {
+              "lbl": {
+                "lt": "mažiau",
+                "ru": "меньше",
+                "en": "less",
+                "value": "700 g"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "see": [
+    "units"
+  ]
+}

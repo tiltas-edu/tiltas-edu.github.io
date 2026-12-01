@@ -1,0 +1,82 @@
+{
+  "subject": "math",
+  "topic": "word-problems",
+  "group": "word-problems",
+  "grade": 3,
+  "level": 1,
+  "lt": "Ignui iki šimto kortelių trūksta 35. Kiek kortelių Ignas jau turi?",
+  "translation": {
+    "ru": "Игнасу до ста карточек не хватает 35. Сколько карточек у Игнаса уже есть?",
+    "en": "Ignas is 35 cards short of a hundred. How many cards does Ignas already have?"
+  },
+  "steps": {
+    "ru": [
+      "До 100 не хватает 35, значит, у него на 35 меньше, чем 100.",
+      "100 − 35 = 65."
+    ],
+    "en": [
+      "He is 35 short of 100, so he has 35 fewer than 100.",
+      "100 − 35 = 65."
+    ]
+  },
+  "answer": "65 kortelės",
+  "check": [
+    "65"
+  ],
+  "keywords": [
+    "iki šimto",
+    "trūksta",
+    "turi"
+  ],
+  "mistakes": [
+    {
+      "value": "135",
+      "hint": {
+        "ru": "«Trūksta» значит «не хватает»: карточек меньше ста, а не больше. Вычти.",
+        "en": "\"Trūksta\" means \"is missing\": he has fewer than a hundred, not more. Subtract."
+      }
+    },
+    {
+      "value": "35",
+      "hint": {
+        "ru": "35 — это сколько не хватает. Спрашивают, сколько уже есть.",
+        "en": "35 is how many are missing. The task asks how many he already has."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "bar",
+    "total": {
+      "lt": "šimtas kortelių",
+      "ru": "сто карточек",
+      "en": "a hundred cards",
+      "value": "100"
+    },
+    "parts": [
+      {
+        "w": 65,
+        "lbl": {
+          "lt": "jau turi",
+          "ru": "уже есть",
+          "en": "already has",
+          "value": "65",
+          "find": true
+        },
+        "mark": true
+      },
+      {
+        "w": 35,
+        "lbl": {
+          "lt": "trūksta",
+          "ru": "не хватает",
+          "en": "missing",
+          "value": "35"
+        },
+        "mark": false
+      }
+    ]
+  },
+  "see": [
+    "column"
+  ]
+}

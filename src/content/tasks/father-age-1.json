@@ -1,0 +1,108 @@
+{
+  "subject": "math",
+  "topic": "word-problems",
+  "group": "word-problems",
+  "grade": 4,
+  "level": 2,
+  "lt": "Šiais metais sūnui sukako 9 metai, o tėtis yra 4 kartus vyresnis už sūnų. Kiek metų bus tėčiui po 2 metų?",
+  "translation": {
+    "ru": "В этом году сыну исполнилось 9 лет, а папа в 4 раза старше сына. Сколько лет будет папе через 2 года?",
+    "en": "This year the son turned 9, and the father is 4 times older than the son. How old will the father be in 2 years?"
+  },
+  "steps": {
+    "ru": [
+      "Папе сейчас: 9 · 4 = 36 (лет).",
+      "Через 2 года: 36 + 2 = 38 (лет)."
+    ],
+    "en": [
+      "The father now: 9 · 4 = 36 (years).",
+      "In 2 years: 36 + 2 = 38 (years)."
+    ]
+  },
+  "answer": "38 metai",
+  "check": [
+    "38"
+  ],
+  "keywords": [
+    "Šiais metais",
+    "4 kartus vyresnis",
+    "po 2 metų"
+  ],
+  "mistakes": [
+    {
+      "value": "36",
+      "hint": {
+        "ru": "36 лет папе сейчас. Спрашивают, сколько будет через 2 года.",
+        "en": "36 is the father’s age now. The task asks about 2 years later."
+      }
+    },
+    {
+      "value": "11",
+      "hint": {
+        "ru": "9 + 2 — это возраст сына через 2 года. Спрашивают про папу.",
+        "en": "9 + 2 is the son’s age in 2 years. The task asks about the father."
+      }
+    },
+    {
+      "value": "13",
+      "hint": {
+        "ru": "«4 kartus vyresnis» значит «в 4 раза старше»: умножь 9 на 4, а не прибавляй.",
+        "en": "\"4 kartus vyresnis\" means \"4 times older\": multiply 9 by 4, do not add."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "po 2 metų",
+        "ru": "через 2 года",
+        "en": "in 2 years",
+        "value": "38",
+        "find": true
+      },
+      "op": "+",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "tėtis dabar",
+            "ru": "папа сейчас",
+            "en": "father now",
+            "value": "36",
+            "find": true
+          },
+          "op": "·",
+          "kids": [
+            {
+              "lbl": {
+                "lt": "sūnus",
+                "ru": "сын",
+                "en": "son",
+                "value": "9"
+              }
+            },
+            {
+              "lbl": {
+                "lt": "kartus",
+                "ru": "раз",
+                "en": "times",
+                "value": "4"
+              }
+            }
+          ]
+        },
+        {
+          "lbl": {
+            "lt": "metai",
+            "ru": "года",
+            "en": "years",
+            "value": "2"
+          }
+        }
+      ]
+    }
+  },
+  "see": [
+    "times-table"
+  ]
+}

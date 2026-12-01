@@ -1,0 +1,81 @@
+{
+  "subject": "math",
+  "topic": "multiplication",
+  "group": "word-problems",
+  "grade": 3,
+  "level": 1,
+  "lt": "Ugnė per dieną nupiešia 4 paveikslėlius. Sužinok, per kiek dienų ji nupieš 28 paveikslėlius.",
+  "translation": {
+    "ru": "Угне за день рисует 4 картинки. Узнай, за сколько дней она нарисует 28 картинок.",
+    "en": "Ugnė draws 4 pictures a day. Find out in how many days she will draw 28 pictures."
+  },
+  "steps": {
+    "ru": [
+      "Каждый день — по 4 картинки.",
+      "Сколько раз по 4 в 28? 28 : 4 = 7 (дней)."
+    ],
+    "en": [
+      "Every day she draws 4 pictures.",
+      "How many fours are in 28? 28 : 4 = 7 (days)."
+    ]
+  },
+  "answer": "7 dienos",
+  "check": [
+    "7"
+  ],
+  "keywords": [
+    "per dieną",
+    "Sužinok",
+    "per kiek dienų"
+  ],
+  "mistakes": [
+    {
+      "value": "112",
+      "hint": {
+        "ru": "28 · 4 — столько картинок было бы за 28 дней. Спрашивают число дней: раздели.",
+        "en": "28 · 4 is the pictures in 28 days. The task asks for the number of days: divide."
+      }
+    },
+    {
+      "value": "24",
+      "hint": {
+        "ru": "28 − 4 — это одна вычтенная порция. Узнай, сколько раз по 4 помещается в 28.",
+        "en": "28 − 4 takes away one day only. Find how many fours fit in 28."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "dienų",
+        "ru": "дней",
+        "en": "days",
+        "value": "7",
+        "find": true
+      },
+      "op": ":",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "visi paveikslėliai",
+            "ru": "все картинки",
+            "en": "all pictures",
+            "value": "28"
+          }
+        },
+        {
+          "lbl": {
+            "lt": "per dieną",
+            "ru": "за день",
+            "en": "a day",
+            "value": "4"
+          }
+        }
+      ]
+    }
+  },
+  "see": [
+    "times-table"
+  ]
+}

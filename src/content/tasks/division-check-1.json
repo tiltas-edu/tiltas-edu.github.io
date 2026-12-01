@@ -1,0 +1,92 @@
+{
+  "subject": "math",
+  "topic": "multiplication",
+  "group": "expressions",
+  "grade": 3,
+  "level": 1,
+  "lt": "Atlik dalybą 96 : 8. Remkis daugybos ir dalybos ryšiu: patikrink atsakymą daugyba.",
+  "translation": {
+    "ru": "Выполни деление 96 : 8. Опирайся на связь умножения и деления: проверь ответ умножением.",
+    "en": "Do the division 96 : 8. Use the link between multiplication and division: check the answer by multiplying."
+  },
+  "steps": {
+    "ru": [
+      "80 : 8 = 10, остаётся 16.",
+      "16 : 8 = 2, значит 96 : 8 = 10 + 2 = 12.",
+      "Проверка: 12 · 8 = 96."
+    ],
+    "en": [
+      "80 : 8 = 10, 16 is left.",
+      "16 : 8 = 2, so 96 : 8 = 10 + 2 = 12.",
+      "Check: 12 · 8 = 96."
+    ]
+  },
+  "answer": "12",
+  "check": [
+    "12"
+  ],
+  "keywords": [
+    "Atlik",
+    "Remkis",
+    "dalybą",
+    "patikrink"
+  ],
+  "mistakes": [
+    {
+      "value": "11",
+      "hint": {
+        "ru": "Проверь умножением: 11 · 8 = 88, а не 96. Не хватает ещё одной восьмёрки.",
+        "en": "Check by multiplying: 11 · 8 = 88, not 96. One more eight is missing."
+      }
+    },
+    {
+      "value": "13",
+      "hint": {
+        "ru": "Проверь умножением: 13 · 8 = 104, это больше 96.",
+        "en": "Check by multiplying: 13 · 8 = 104, more than 96."
+      }
+    },
+    {
+      "value": "768",
+      "hint": {
+        "ru": "96 · 8 = 768 — это умножение. «Dalyba» значит деление.",
+        "en": "96 · 8 = 768 is a multiplication. \"Dalyba\" means division."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "dalmuo",
+        "ru": "частное",
+        "en": "quotient",
+        "value": "12",
+        "find": true
+      },
+      "op": ":",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "dalinys",
+            "ru": "делимое",
+            "en": "dividend",
+            "value": "96"
+          }
+        },
+        {
+          "lbl": {
+            "lt": "daliklis",
+            "ru": "делитель",
+            "en": "divisor",
+            "value": "8"
+          }
+        }
+      ]
+    }
+  },
+  "see": [
+    "times-table",
+    "column"
+  ]
+}

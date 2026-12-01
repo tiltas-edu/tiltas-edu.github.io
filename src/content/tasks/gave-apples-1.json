@@ -1,0 +1,103 @@
+{
+  "subject": "math",
+  "topic": "fractions",
+  "group": "fractions",
+  "grade": 4,
+  "level": 2,
+  "lt": "Močiutė davė anūkams 24 obuolius. Pirmą dieną jie suvalgė trečdalį obuolių, o antrą dieną – 5 obuolius. Kiek obuolių liko?",
+  "translation": {
+    "ru": "Бабушка дала внукам 24 яблока. В первый день они съели треть яблок, а во второй день — 5 яблок. Сколько яблок осталось?",
+    "en": "Grandma gave her grandchildren 24 apples. On the first day they ate a third of the apples, and on the second day 5 apples. How many apples are left?"
+  },
+  "steps": {
+    "ru": [
+      "Треть от 24: 24 : 3 = 8 (яблок) — съели в первый день.",
+      "Всего съели: 8 + 5 = 13.",
+      "Осталось: 24 − 13 = 11 (яблок)."
+    ],
+    "en": [
+      "A third of 24: 24 : 3 = 8 (apples) eaten on the first day.",
+      "Eaten in all: 8 + 5 = 13.",
+      "Left: 24 − 13 = 11 (apples)."
+    ]
+  },
+  "answer": "11 obuolių",
+  "check": [
+    "11"
+  ],
+  "keywords": [
+    "davė",
+    "Pirmą dieną",
+    "trečdalį",
+    "antrą dieną",
+    "liko"
+  ],
+  "mistakes": [
+    {
+      "value": "16",
+      "hint": {
+        "ru": "16 осталось после первого дня. Во второй день съели ещё 5.",
+        "en": "16 were left after the first day. On the second day they ate 5 more."
+      }
+    },
+    {
+      "value": "19",
+      "hint": {
+        "ru": "Вычли только 5 яблок второго дня. В первый день съели ещё треть: 24 : 3.",
+        "en": "Only the 5 apples of the second day were taken away. On the first day they also ate a third: 24 : 3."
+      }
+    },
+    {
+      "value": "13",
+      "hint": {
+        "ru": "13 яблок съели. Спрашивают, сколько осталось.",
+        "en": "13 apples were eaten. The task asks how many are left."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "bar",
+    "total": {
+      "lt": "davė",
+      "ru": "дала",
+      "en": "gave",
+      "value": "24"
+    },
+    "parts": [
+      {
+        "w": 8,
+        "lbl": {
+          "lt": "trečdalis",
+          "ru": "треть",
+          "en": "a third",
+          "value": "8"
+        },
+        "mark": false
+      },
+      {
+        "w": 5,
+        "lbl": {
+          "lt": "antrą",
+          "ru": "во второй",
+          "en": "second",
+          "value": "5"
+        },
+        "mark": false
+      },
+      {
+        "w": 11,
+        "lbl": {
+          "lt": "liko",
+          "ru": "осталось",
+          "en": "left",
+          "value": "11",
+          "find": true
+        },
+        "mark": true
+      }
+    ]
+  },
+  "see": [
+    "fractions"
+  ]
+}

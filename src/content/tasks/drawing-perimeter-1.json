@@ -1,0 +1,74 @@
+{
+  "subject": "math",
+  "topic": "area-perimeter",
+  "group": "area-from-perimeter",
+  "grade": 3,
+  "level": 1,
+  "lt": "Brėžinyje nurodytas stačiakampis, kurio ilgis 9 cm, o plotis 4 cm. Perskaityk uždavinį ir atsakyk į klausimą: kokį stačiakampio perimetrą gauname?",
+  "translation": {
+    "ru": "На чертеже показан прямоугольник длиной 9 см и шириной 4 см. Прочитай задачу и ответь на вопрос: какой периметр прямоугольника получаем?",
+    "en": "The drawing shows a rectangle 9 cm long and 4 cm wide. Read the task and answer the question: what perimeter does the rectangle have?"
+  },
+  "steps": {
+    "ru": [
+      "Периметр — сумма всех четырёх сторон.",
+      "(9 + 4) · 2 = 26 (см)."
+    ],
+    "en": [
+      "The perimeter is the sum of all four sides.",
+      "(9 + 4) · 2 = 26 (cm)."
+    ]
+  },
+  "answer": "26 cm",
+  "check": [
+    "26"
+  ],
+  "keywords": [
+    "Brėžinyje",
+    "nurodytas",
+    "ilgis",
+    "plotis",
+    "perimetrą"
+  ],
+  "mistakes": [
+    {
+      "value": "36",
+      "hint": {
+        "ru": "9 · 4 = 36 — это площадь (plotas). Perimetras — сумма сторон.",
+        "en": "9 · 4 = 36 is the area (plotas). The perimeter is the sum of the sides."
+      }
+    },
+    {
+      "value": "13",
+      "hint": {
+        "ru": "9 + 4 — только две стороны. У прямоугольника их четыре: умножь на 2.",
+        "en": "9 + 4 is only two sides. A rectangle has four: multiply by 2."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "shape",
+    "around": {
+      "lt": "perimetras",
+      "ru": "периметр",
+      "en": "perimeter",
+      "value": "26 cm",
+      "find": true
+    },
+    "bottom": {
+      "lt": "ilgis",
+      "ru": "длина",
+      "en": "length",
+      "value": "9 cm"
+    },
+    "side": {
+      "lt": "plotis",
+      "ru": "ширина",
+      "en": "width",
+      "value": "4 cm"
+    }
+  },
+  "see": [
+    "formulas"
+  ]
+}
