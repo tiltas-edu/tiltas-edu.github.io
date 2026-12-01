@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { tokenize } from './lookup';
+import { base, bases, tokenize } from './lookup';
 import { frequency } from './frequency';
 import type { RankedWord } from './pos';
 
-const w = (lemma: string, forms: string[], tasks = 5): RankedWord => ({ lemma, pos: 'verb', ru: lemma + '-ru', en: lemma + '-en', forms, tasks, bySubject: {} });
+const w = (lemma: string, forms: string[], tasks = 5, pos = 'verb'): RankedWord => ({ lemma, pos, ru: lemma + '-ru', en: lemma + '-en', forms, tasks, bySubject: {} });
 
 describe('tokenize', () => {
   const words = [w('būti', ['yra', 'būti'], 40), w('kiek', ['kiek'], 55)];
@@ -39,5 +39,46 @@ describe('every task text', () => {
     const toks = all.flatMap((x) => x.tokens).filter((t) => /\p{L}/u.test(t.t));
     const known = toks.filter((t) => t.w !== undefined).length;
     expect(known / toks.length).toBeGreaterThan(0.5);
+  });
+});
+
+describe('forms the textbooks did not use', () => {
+  const words = [
+    w('gauti', ['gauname', 'gavo'], 9), w('pirmas', ['pirmo', 'pirmą'], 7, 'num'), w('metai', ['metais', 'metus'], 5, 'noun'),
+    w('dar', ['dar'], 30, 'adv'), w('pas', ['pas'], 4, 'prep'), w('daryti', ['daryk'], 6),
+  ];
+  const lemma = (text: string, word: string) => {
+    const { tokens, entries } = tokenize(text, words, [{ lt: 'vakar', ru: 'вчера', en: 'yesterday' }]);
+    const t = tokens.find((x) => x.t === word)!;
+    return t.w === undefined ? null : entries[t.w].lemma;
+  };
+
+  it('strips a known ending', () => {
+    expect(base('metų')).toBe('met');
+    expect(base('pirmasis')).toBe('pirm');
+    expect(bases(words[0])).toContain('gaus');
+    expect(bases(words[5])).toContain('darys');
+  });
+  it('finds the dictionary form itself, other cases, definite adjectives and the future', () => {
+    expect(lemma('Ką gauti?', 'gauti')).toBe('gauti');
+    expect(lemma('Po dvejų metų.', 'metų')).toBe('metai');
+    expect(lemma('Pirmasis traukinys.', 'Pirmasis')).toBe('pirmas');
+    expect(lemma('Kiek gausime?', 'gausime')).toBe('gauti');
+    expect(lemma('Ką darysi?', 'darysi')).toBe('daryti');
+  });
+  it('never adds endings to words that do not change', () => {
+    expect(lemma('Ką jis daro?', 'daro')).toBeNull();
+    expect(lemma('Pametei pasą.', 'pasą')).toBeNull();
+    expect(lemma('Vieną vakarą.', 'vakarą')).toBeNull();
+    expect(lemma('Tai buvo vakar.', 'vakar')).toBe('vakar');
+  });
+  it('leaves names inside a sentence plain', () => {
+    expect(lemma('Taip. Pirmasis traukinys.', 'Pirmasis')).toBe('pirmas');
+    expect(lemma('Draugas Metas atėjo.', 'Metas')).toBeNull();
+  });
+  it('explains a unit only after a number', () => {
+    const { tokens, entries } = tokenize('Ilgis 20 cm, masė 3 kg, kaina 50 ct. Kas yra cm?', [], []);
+    const units = tokens.filter((t) => t.w !== undefined).map((t) => `${t.t}:${entries[t.w!].lemma}`);
+    expect(units).toEqual(['cm:centimetras', 'kg:kilogramas', 'ct:centas']);
   });
 });
