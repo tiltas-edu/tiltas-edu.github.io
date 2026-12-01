@@ -1,6 +1,7 @@
 // Tap-a-word: the task text split into words, each with its dictionary entry when one is known.
 // Built at build time per task, so a page ships only the words of its own text. Pure, tested in lookup.test.ts.
 import type { RankedWord } from './pos';
+import { LADDERS } from './units';
 
 export interface Entry {
   /** Dictionary form ("būti") or the glossary term ("perimetras"). */
@@ -31,6 +32,67 @@ export const matches = (word: string, token: string) => {
 
 const WORD = /([\p{L}\p{M}]+)/u;
 
+// A Lithuanian word that changes its ending ends in a vowel or -s (namas, upė, skaityti); one that ends in another
+// consonant (vakar, dar, pas) never changes, so it matches only as written ("vakarą" is not "vakar").
+const termMatches = (term: string, token: string) =>
+  /[aąeęėiįyouųū]$|s$/i.test(term) ? matches(term, token) : fold(term) === fold(token);
+
+// Lithuanian endings (folded), longest first: noun and adjective cases (also the definite "pirmasis" forms)
+// and verb persons, tenses and participles. A word the textbooks used in other forms is still recognised
+// as base + one of these, so "pirmasis", "gausime" and "metų" open "pirmas", "gauti" and "metai".
+const ENDINGS = [
+  // definite adjectives
+  'iesiems', 'osioms', 'osiose', 'ajame', 'ajai', 'asis', 'osios', 'ojoje', 'ieji', 'ojo', 'ajam', 'aji', 'uoju', 'aja', 'asias', 'uju', 'oji', 'iuoju', 'esis',
+  // verbs: future (after the base), conditional, imperative, participles, persons
+  'sime', 'site', 'siu', 'si', 'čiau', 'tume', 'tumei', 'tum', 'tu', 'kime', 'kite', 'k', 'damas', 'dama', 'dami', 'antis', 'ant', 'ęs', 'usi', 'tas', 'ta', 'tos', 'ti', 'tis',
+  'ame', 'ate', 'ome', 'ote', 'ime', 'ite', 'ėme', 'ėte', 'davo', 'dav',
+  // nouns and adjectives
+  'iuose', 'uose', 'omis', 'imis', 'ėmis', 'iams', 'ėms', 'oms', 'ams', 'ims', 'ėje', 'oje', 'yje', 'uje', 'iui', 'iai', 'ius', 'ais', 'ose', 'ėse', 'ims',
+  'as', 'is', 'ys', 'us', 'ūs', 'ai', 'ei', 'ui', 'ės', 'os', 'io', 'iu', 'ių', 'ia', 'ią', 'au', 'ią',
+  'a', 'ą', 'e', 'ė', 'ę', 'i', 'į', 'o', 'u', 'ų', 'y', 's', '',
+].map((e) => fold(e)).filter((e, i, all) => all.indexOf(e) === i).sort((a, b) => b.length - a.length);
+
+/** The word without its ending (folded), at least 3 letters long; null when nothing is left to compare. */
+export function base(w: string) {
+  const f = fold(w);
+  const e = ENDINGS.find((x) => x && f.endsWith(x) && f.length - x.length >= 3);
+  return e ? f.slice(0, f.length - e.length) : f.length >= 3 ? f : null;
+}
+
+/**
+ * Bases of a ranked word: its dictionary form and every form seen in the textbooks, plus the future
+ * stem of a verb ("gauti" → "gaus", "daryti" → "darys"; "piešti" → "pieš").
+ */
+export function bases(w: { lemma: string; forms: string[] }) {
+  const out = new Set<string>();
+  for (const f of [w.lemma, ...w.forms]) {
+    const b = base(f);
+    if (b) out.add(b);
+  }
+  const l = fold(w.lemma.toLowerCase());
+  if (l.endsWith('ti') && l.length >= 5) {
+    const v = l.replace(/tis?$/, '');
+    out.add(/[sšzž]$/.test(v) ? v : `${v}s`);
+  }
+  return [...out];
+}
+
+const INFLECTED = new Set(['noun', 'verb', 'adj', 'num', 'pron']);
+
+/** True when `token` is `b` followed by one known ending. */
+const endsLike = (b: string, token: string) => {
+  const t = fold(token);
+  return t.startsWith(b) && ENDINGS.includes(t.slice(b.length));
+};
+
+// Units after a number ("20 cm", "3 h"): their Lithuanian names from the units ladder, plus money.
+const UNITS = new Map<string, Entry>([
+  ...Object.values(LADDERS).flat().map((u) => [u.sym.lt, { lemma: u.name.lt, ru: u.name.ru, en: u.name.en }] as [string, Entry]),
+  ['ct', { lemma: 'centas', ru: 'цент', en: 'cent' }],
+  ['Eur', { lemma: 'euras', ru: 'евро', en: 'euro' }],
+  ['eur', { lemma: 'euras', ru: 'евро', en: 'euro' }],
+]);
+
 /** Character ranges of the keywords in the text (case-insensitive). */
 function markRanges(text: string, keywords: string[]) {
   const out: [number, number][] = [];
@@ -56,27 +118,40 @@ export function tokenize(text: string, words: RankedWord[], terms: GlossaryTerm[
     return index.get(key)!;
   };
   const byForm = new Map<string, RankedWord>();
-  for (const w of words) for (const f of w.forms) if (!byForm.has(f.toLowerCase())) byForm.set(f.toLowerCase(), w);
+  for (const w of words) for (const f of [...w.forms, w.lemma]) if (!byForm.has(f.toLowerCase())) byForm.set(f.toLowerCase(), w);
+  // Bases of the ranked words, most frequent word first (the list is ranked), computed once per text.
+  let byBase: [string, RankedWord][] | null = null;
+  const guess = (token: string) => {
+    // Only words that change their endings: adverbs, prepositions and the like match as written.
+    byBase ??= words.filter((w) => INFLECTED.has(w.pos)).flatMap((w) => bases(w).map((b) => [b, w] as [string, RankedWord]));
+    return byBase.find(([b]) => endsLike(b, token.toLowerCase()))?.[1];
+  };
   const single = terms.filter((g) => WORD.test(g.lt) && g.lt.split(' / ')[0].replace(/\(.*?\)/g, '').trim().split(/\s+/).length === 1);
   const ranges = markRanges(text, keywords);
 
   const tokens: Token[] = [];
   let at = 0;
+  let prev = '';
   for (const part of text.split(WORD)) {
     if (!part) continue;
     const tok: Token = { t: part };
     if (WORD.test(part)) {
       const f = byForm.get(part.toLowerCase());
-      if (f) tok.w = add({ lemma: f.lemma, ru: f.ru, en: f.en, tasks: f.tasks });
-      else {
-        const g = single.find((x) => matches(x.lt.split(' / ')[0].replace(/\(.*?\)/g, '').trim(), part));
-        if (g) tok.w = add({ lemma: g.lt, ru: g.ru, en: g.en });
-      }
+      const g = f ? null : single.find((x) => termMatches(x.lt.split(' / ')[0].replace(/\(.*?\)/g, '').trim(), part));
+      // A capitalised word inside a sentence is a name (Ugnė, Tomas): left as plain text.
+      const before = text.slice(0, at).trimEnd();
+      const name = /^\p{Lu}/u.test(part) && before !== '' && !/[.!?:„"«]$/.test(before);
+      const unit = /\d\s*$/.test(prev) ? UNITS.get(part) : undefined;
+      const r = f ?? (g || name || unit || part.length < 4 ? undefined : guess(part));
+      if (f || r) tok.w = add({ lemma: (f ?? r)!.lemma, ru: (f ?? r)!.ru, en: (f ?? r)!.en, tasks: (f ?? r)!.tasks });
+      else if (g) tok.w = add({ lemma: g.lt, ru: g.ru, en: g.en });
+      else if (unit) tok.w = add(unit);
     }
     // A word is marked when it touches a keyword; the space inside "kiek atpigo" only when fully inside one.
     const end = at + part.length;
     if (ranges.some(([a, b]) => (tok.t.match(WORD) ? at < b && end > a : at >= a && end <= b))) tok.mark = true;
     tokens.push(tok);
+    prev = part;
     at += part.length;
   }
   return { tokens, entries };
