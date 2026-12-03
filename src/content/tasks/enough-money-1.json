@@ -1,0 +1,124 @@
+{
+  "subject": "math",
+  "topic": "word-problems",
+  "group": "word-problems",
+  "grade": 4,
+  "level": 2,
+  "lt": "Mama turi 50 Eur. Ji nori nupirkti 3 knygas po 14 Eur ir žaislą už 9 Eur. Ar mamai užteks pinigų?",
+  "translation": {
+    "ru": "У мамы 50 €. Она хочет купить 3 книги по 14 € и игрушку за 9 €. Хватит ли маме денег?",
+    "en": "Mum has 50 Eur. She wants to buy 3 books at 14 Eur each and a toy for 9 Eur. Will Mum have enough money?"
+  },
+  "steps": {
+    "ru": [
+      "Книги: 3 · 14 = 42 (€).",
+      "Все покупки: 42 + 9 = 51 (€).",
+      "51 € больше, чем 50 €: денег не хватит."
+    ],
+    "en": [
+      "Books: 3 · 14 = 42 (Eur).",
+      "Everything: 42 + 9 = 51 (Eur).",
+      "51 Eur is more than 50 Eur: the money is not enough."
+    ]
+  },
+  "answer": "Ne, neužteks",
+  "check": [
+    "Ne, neužteks"
+  ],
+  "keywords": [
+    "užteks",
+    "po 14 Eur",
+    "nupirkti"
+  ],
+  "mistakes": [
+    {
+      "value": "Taip, užteks",
+      "hint": {
+        "ru": "42 € — это только книги. Прибавь игрушку: 42 + 9 = 51 €, а это больше 50 €.",
+        "en": "42 Eur is only the books. Add the toy: 42 + 9 = 51 Eur, and that is more than 50 Eur."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "visi pirkiniai",
+        "ru": "все покупки",
+        "en": "everything",
+        "value": "51 Eur > 50 Eur",
+        "find": true
+      },
+      "op": "+",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "knygos",
+            "ru": "книги",
+            "en": "books",
+            "value": "42 Eur",
+            "find": true
+          },
+          "op": "·",
+          "kids": [
+            {
+              "lbl": {
+                "lt": "knygų",
+                "ru": "книг",
+                "en": "books",
+                "value": "3"
+              }
+            },
+            {
+              "lbl": {
+                "lt": "vienos kaina",
+                "ru": "цена одной",
+                "en": "price of one",
+                "value": "14 Eur"
+              }
+            }
+          ]
+        },
+        {
+          "lbl": {
+            "lt": "žaislas",
+            "ru": "игрушка",
+            "en": "toy",
+            "value": "9 Eur"
+          }
+        }
+      ]
+    }
+  },
+  "see": [
+    "column"
+  ],
+  "choices": [
+    "Taip, užteks",
+    "Ne, neužteks"
+  ],
+  "asked": {
+    "what": {
+      "ru": "хватит ли денег: да или нет",
+      "en": "whether the money is enough: yes or no"
+    },
+    "traps": [
+      {
+        "ru": "сколько стоят все покупки",
+        "en": "how much everything costs",
+        "hint": {
+          "ru": "Сумму 51 € посчитать нужно, но спрашивают «Ar užteks?» — ответ «да» или «нет».",
+          "en": "You do need the sum 51 Eur, but the task asks \"Ar užteks?\": the answer is yes or no."
+        }
+      },
+      {
+        "ru": "сколько денег останется",
+        "en": "how much money will be left",
+        "hint": {
+          "ru": "Слова «liks» (останется) в вопросе нет. Спрашивают, хватит ли.",
+          "en": "The word \"liks\" (will be left) is not in the question. It asks whether it is enough."
+        }
+      }
+    ]
+  }
+}

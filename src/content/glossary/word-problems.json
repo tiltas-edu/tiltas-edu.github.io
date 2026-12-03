@@ -102,6 +102,46 @@
       "lt": "reiškiniu",
       "ru": "выражением",
       "en": "as an expression"
+    },
+    {
+      "lt": "liko",
+      "ru": "осталось",
+      "en": "was left"
+    },
+    {
+      "lt": "keliais daugiau",
+      "ru": "на сколько больше",
+      "en": "how many more"
+    },
+    {
+      "lt": "kiek kartų",
+      "ru": "во сколько раз",
+      "en": "how many times"
+    },
+    {
+      "lt": "prireiks",
+      "ru": "понадобится",
+      "en": "will be needed"
+    },
+    {
+      "lt": "kelintą valandą",
+      "ru": "в котором часу",
+      "en": "at what time"
+    },
+    {
+      "lt": "truko",
+      "ru": "длилось",
+      "en": "lasted"
+    },
+    {
+      "lt": "prieš akciją",
+      "ru": "до акции",
+      "en": "before the sale"
+    },
+    {
+      "lt": "daugiausia",
+      "ru": "больше всего",
+      "en": "the most"
     }
   ]
 }

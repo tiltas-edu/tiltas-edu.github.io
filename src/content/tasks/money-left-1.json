@@ -1,0 +1,132 @@
+{
+  "subject": "math",
+  "topic": "word-problems",
+  "group": "word-problems",
+  "grade": 4,
+  "level": 1,
+  "lt": "Jonas turėjo 20 Eur. Jis nupirko sąsiuvinių už 6 Eur ir rašiklį už 3 Eur. Kiek eurų Jonui liko?",
+  "translation": {
+    "ru": "У Йонаса было 20 €. Он купил тетради за 6 € и ручку за 3 €. Сколько евро у Йонаса осталось?",
+    "en": "Jonas had 20 Eur. He bought exercise books for 6 Eur and a pen for 3 Eur. How many euros did Jonas have left?"
+  },
+  "steps": {
+    "ru": [
+      "Потратил: 6 + 3 = 9 (€).",
+      "Осталось: 20 − 9 = 11 (€)."
+    ],
+    "en": [
+      "Spent: 6 + 3 = 9 (Eur).",
+      "Left: 20 − 9 = 11 (Eur)."
+    ]
+  },
+  "answer": "11 Eur",
+  "check": [
+    "11"
+  ],
+  "keywords": [
+    "turėjo",
+    "liko",
+    "nupirko"
+  ],
+  "mistakes": [
+    {
+      "value": "9",
+      "hint": {
+        "ru": "9 € — это потрачено. «Liko» — осталось: 20 − 9.",
+        "en": "9 Eur is what he spent. \"Liko\" means was left: 20 − 9."
+      }
+    },
+    {
+      "value": "14",
+      "hint": {
+        "ru": "14 € остаётся, если купить только тетради. Ручку тоже купили.",
+        "en": "14 Eur is left after the exercise books only. He bought the pen too."
+      }
+    },
+    {
+      "value": "29",
+      "hint": {
+        "ru": "Деньги потратили, значит их стало меньше: вычитай.",
+        "en": "Money was spent, so there is less: subtract."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "bar",
+    "total": {
+      "lt": "turėjo",
+      "ru": "было",
+      "en": "had",
+      "value": "20 Eur"
+    },
+    "parts": [
+      {
+        "w": 6,
+        "mark": false,
+        "lbl": {
+          "lt": "sąsiuviniai",
+          "ru": "тетради",
+          "en": "exercise books",
+          "value": "6 Eur"
+        }
+      },
+      {
+        "w": 3,
+        "mark": false,
+        "lbl": {
+          "lt": "rašiklis",
+          "ru": "ручка",
+          "en": "pen",
+          "value": "3 Eur"
+        }
+      },
+      {
+        "w": 11,
+        "mark": true,
+        "lbl": {
+          "lt": "liko",
+          "ru": "осталось",
+          "en": "left",
+          "value": "11 Eur",
+          "find": true
+        }
+      }
+    ]
+  },
+  "see": [
+    "column"
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько денег осталось у Йонаса",
+      "en": "how much money Jonas had left"
+    },
+    "traps": [
+      {
+        "ru": "сколько денег он потратил",
+        "en": "how much money he spent",
+        "hint": {
+          "ru": "Потраченные 9 € — шаг решения. «Liko» — осталось.",
+          "en": "The 9 Eur spent is a step. \"Liko\" means was left."
+        }
+      },
+      {
+        "ru": "сколько стоят тетради",
+        "en": "how much the exercise books cost",
+        "hint": {
+          "ru": "Цена тетрадей дана: 6 €.",
+          "en": "The price of the exercise books is given: 6 Eur."
+        }
+      }
+    ],
+    "unit": "Eur",
+    "units": [
+      "Eur",
+      "ct"
+    ],
+    "unitHint": {
+      "ru": "«Kiek eurų» — сколько евро.",
+      "en": "\"Kiek eurų\" means how many euros."
+    }
+  }
+}

@@ -79,8 +79,10 @@ describe('pack and code', () => {
     const link = `https://tiltas-edu.github.io/ru/transfer/#p=${await encode(few, dict)}`;
     expect(qr(link, { ecc: 'L', maxVersion: QR_MAX_VERSION }).version).toBeLessThanOrEqual(QR_MAX_VERSION);
   });
+  // Every task tried: grows with the content. 4 096 characters is one Telegram message; when this fails,
+  // make the code shorter (src/lib/transfer.ts) rather than raising the limit.
   it('a heavy user still gets a link short enough for a messenger', async () => {
-    expect((await encode(heavy(), dict)).length).toBeLessThan(3000);
+    expect((await encode(heavy(), dict)).length).toBeLessThan(4096);
   });
 });
 

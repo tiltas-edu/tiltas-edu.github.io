@@ -1,0 +1,129 @@
+{
+  "subject": "math",
+  "topic": "word-problems",
+  "group": "word-problems",
+  "grade": 4,
+  "level": 1,
+  "lt": "Mokiniai rinko klasės spalvą. Už mėlyną balsavo 9 mokiniai, už žalią – 7, už geltoną – 11. Kokia spalva surinko daugiausia balsų?",
+  "translation": {
+    "ru": "Ученики выбирали цвет класса. За синий проголосовали 9 учеников, за зелёный — 7, за жёлтый — 11. Какой цвет набрал больше всего голосов?",
+    "en": "The pupils chose a class colour. 9 pupils voted for blue, 7 for green and 11 for yellow. Which colour got the most votes?"
+  },
+  "steps": {
+    "ru": [
+      "Сравни: 9, 7 и 11. Больше всего — 11.",
+      "11 голосов у жёлтого: ответ — geltona."
+    ],
+    "en": [
+      "Compare 9, 7 and 11. The most is 11.",
+      "Yellow has 11 votes: the answer is geltona."
+    ]
+  },
+  "answer": "geltona",
+  "check": [
+    "geltona"
+  ],
+  "keywords": [
+    "kokia spalva",
+    "daugiausia",
+    "balsų"
+  ],
+  "mistakes": [
+    {
+      "value": "11",
+      "hint": {
+        "ru": "11 — это число голосов. «Kokia spalva» — какой цвет: ответ словом.",
+        "en": "11 is a number of votes. \"Kokia spalva\" asks which colour: answer with a word."
+      }
+    },
+    {
+      "value": "mėlyna",
+      "hint": {
+        "ru": "За синий 9 голосов, а за жёлтый 11. Найди самое большое число.",
+        "en": "Blue has 9 votes, yellow has 11. Find the biggest number."
+      }
+    },
+    {
+      "value": "žalia",
+      "hint": {
+        "ru": "За зелёный 7 голосов — это меньше всех. «Daugiausia» — больше всего.",
+        "en": "Green has 7 votes, the fewest. \"Daugiausia\" means the most."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "bar",
+    "total": {
+      "lt": "visi balsai",
+      "ru": "все голоса",
+      "en": "all votes",
+      "value": "27"
+    },
+    "parts": [
+      {
+        "w": 9,
+        "mark": false,
+        "lbl": {
+          "lt": "mėlyna",
+          "ru": "синий",
+          "en": "blue",
+          "value": "9"
+        }
+      },
+      {
+        "w": 7,
+        "mark": false,
+        "lbl": {
+          "lt": "žalia",
+          "ru": "зелёный",
+          "en": "green",
+          "value": "7"
+        }
+      },
+      {
+        "w": 11,
+        "mark": true,
+        "lbl": {
+          "lt": "geltona",
+          "ru": "жёлтый",
+          "en": "yellow",
+          "value": "11",
+          "find": true
+        }
+      }
+    ]
+  },
+  "see": [
+    "column"
+  ],
+  "choices": [
+    "mėlyna",
+    "žalia",
+    "geltona",
+    "11"
+  ],
+  "asked": {
+    "what": {
+      "ru": "какой цвет набрал больше всего голосов",
+      "en": "which colour got the most votes"
+    },
+    "traps": [
+      {
+        "ru": "сколько голосов у победителя",
+        "en": "how many votes the winner got",
+        "hint": {
+          "ru": "Число 11 подскажет ответ, но спрашивают «kokia spalva» — цвет.",
+          "en": "The number 11 leads to the answer, but the task asks \"kokia spalva\", a colour."
+        }
+      },
+      {
+        "ru": "сколько всего голосов",
+        "en": "how many votes in total",
+        "hint": {
+          "ru": "«Iš viso» (всего) в вопросе нет.",
+          "en": "\"Iš viso\" (in total) is not in the question."
+        }
+      }
+    ]
+  }
+}

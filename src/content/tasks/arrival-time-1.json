@@ -1,0 +1,119 @@
+{
+  "subject": "math",
+  "topic": "word-problems",
+  "group": "word-problems",
+  "grade": 4,
+  "level": 2,
+  "lt": "Autobusas išvyko 9 val. 40 min. Kelionė truko 2 val. 35 min. Kelintą valandą autobusas atvyko?",
+  "translation": {
+    "ru": "Автобус выехал в 9 ч 40 мин. Поездка длилась 2 ч 35 мин. В котором часу автобус приехал?",
+    "en": "The bus left at 9:40. The trip lasted 2 h 35 min. At what time did the bus arrive?"
+  },
+  "steps": {
+    "ru": [
+      "9 ч 40 мин + 2 ч = 11 ч 40 мин.",
+      "11 ч 40 мин + 20 мин = 12 ч 00 мин, и ещё 15 мин: 12 ч 15 мин."
+    ],
+    "en": [
+      "9:40 + 2 h = 11:40.",
+      "11:40 + 20 min = 12:00, and 15 min more: 12:15."
+    ]
+  },
+  "answer": "12 val. 15 min.",
+  "check": [
+    "12 val. 15 min."
+  ],
+  "keywords": [
+    "kelintą valandą",
+    "truko",
+    "išvyko",
+    "atvyko"
+  ],
+  "mistakes": [
+    {
+      "value": "2 val. 35 min.",
+      "hint": {
+        "ru": "Это время в пути, оно дано. «Kelintą valandą» — в котором часу приехал.",
+        "en": "That is the trip time, it is given. \"Kelintą valandą\" asks at what time it arrived."
+      }
+    },
+    {
+      "value": "11 val. 15 min.",
+      "hint": {
+        "ru": "9:40 + 2 ч = 11:40. Добавь 35 мин: 20 мин до 12:00 и ещё 15 мин.",
+        "en": "9:40 + 2 h = 11:40. Add 35 min: 20 min to 12:00 and 15 min more."
+      }
+    },
+    {
+      "value": "7 val. 05 min.",
+      "hint": {
+        "ru": "Время отняли. Автобус приехал позже, чем выехал: прибавляй.",
+        "en": "The time was subtracted. The bus arrived later than it left: add."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "atvyko",
+        "ru": "приехал",
+        "en": "arrived",
+        "value": "12 val. 15 min.",
+        "find": true
+      },
+      "op": "+",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "išvyko",
+            "ru": "выехал",
+            "en": "left",
+            "value": "9 val. 40 min."
+          }
+        },
+        {
+          "lbl": {
+            "lt": "kelionė truko",
+            "ru": "поездка длилась",
+            "en": "the trip lasted",
+            "value": "2 val. 35 min."
+          }
+        }
+      ]
+    }
+  },
+  "see": [
+    "units"
+  ],
+  "choices": [
+    "11 val. 15 min.",
+    "12 val. 15 min.",
+    "2 val. 35 min.",
+    "7 val. 05 min."
+  ],
+  "asked": {
+    "what": {
+      "ru": "в котором часу приехал автобус",
+      "en": "at what time the bus arrived"
+    },
+    "traps": [
+      {
+        "ru": "сколько времени автобус был в пути",
+        "en": "how long the bus was on the way",
+        "hint": {
+          "ru": "Время в пути дано: 2 ч 35 мин.",
+          "en": "The trip time is given: 2 h 35 min."
+        }
+      },
+      {
+        "ru": "в котором часу автобус выехал",
+        "en": "at what time the bus left",
+        "hint": {
+          "ru": "Время отправления дано: 9 ч 40 мин.",
+          "en": "The leaving time is given: 9:40."
+        }
+      }
+    ]
+  }
+}

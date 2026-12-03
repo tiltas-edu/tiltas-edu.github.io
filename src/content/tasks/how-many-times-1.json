@@ -1,0 +1,104 @@
+{
+  "subject": "math",
+  "topic": "word-problems",
+  "group": "word-problems",
+  "grade": 4,
+  "level": 2,
+  "lt": "Sesei 7 metai, o močiutei – 63 metai. Kiek kartų močiutė vyresnė už sesę?",
+  "translation": {
+    "ru": "Сестре 7 лет, а бабушке 63 года. Во сколько раз бабушка старше сестры?",
+    "en": "The sister is 7 and Grandma is 63. How many times older than the sister is Grandma?"
+  },
+  "steps": {
+    "ru": [
+      "«Kiek kartų» — во сколько раз: делим.",
+      "63 : 7 = 9."
+    ],
+    "en": [
+      "\"Kiek kartų\" means how many times: divide.",
+      "63 : 7 = 9."
+    ]
+  },
+  "answer": "9 kartus",
+  "check": [
+    "9"
+  ],
+  "keywords": [
+    "kiek kartų",
+    "vyresnė už"
+  ],
+  "mistakes": [
+    {
+      "value": "56",
+      "hint": {
+        "ru": "56 лет — на сколько бабушка старше. «Kiek kartų» — во сколько раз: 63 : 7.",
+        "en": "56 years is how much older. \"Kiek kartų\" means how many times: 63 : 7."
+      }
+    },
+    {
+      "value": "70",
+      "hint": {
+        "ru": "Возраст складывать не нужно. «Kiek kartų» — делим: 63 : 7.",
+        "en": "Do not add the ages. \"Kiek kartų\": divide 63 : 7."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "kiek kartų",
+        "ru": "во сколько раз",
+        "en": "how many times",
+        "value": "9",
+        "find": true
+      },
+      "op": ":",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "močiutės metai",
+            "ru": "лет бабушке",
+            "en": "Grandma's age",
+            "value": "63"
+          }
+        },
+        {
+          "lbl": {
+            "lt": "sesės metai",
+            "ru": "лет сестре",
+            "en": "sister's age",
+            "value": "7"
+          }
+        }
+      ]
+    }
+  },
+  "see": [
+    "times-table"
+  ],
+  "asked": {
+    "what": {
+      "ru": "во сколько раз бабушка старше сестры",
+      "en": "how many times older Grandma is"
+    },
+    "traps": [
+      {
+        "ru": "на сколько лет бабушка старше",
+        "en": "how many years older Grandma is",
+        "hint": {
+          "ru": "«Kiek kartų» — во сколько раз, а не на сколько лет.",
+          "en": "\"Kiek kartų\" means how many times, not how many years."
+        }
+      },
+      {
+        "ru": "сколько лет бабушке",
+        "en": "how old Grandma is",
+        "hint": {
+          "ru": "Возраст бабушки дан: 63 года.",
+          "en": "Grandma's age is given: 63."
+        }
+      }
+    ]
+  }
+}

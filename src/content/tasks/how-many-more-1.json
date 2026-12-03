@@ -1,0 +1,113 @@
+{
+  "subject": "math",
+  "topic": "word-problems",
+  "group": "word-problems",
+  "grade": 4,
+  "level": 2,
+  "lt": "Sode auga 6 obelys, o kriaušių – 3 kartus daugiau. Keliais medžiais kriaušių daugiau nei obelų?",
+  "translation": {
+    "ru": "В саду растут 6 яблонь, а груш — в 3 раза больше. На сколько деревьев груш больше, чем яблонь?",
+    "en": "There are 6 apple trees in the garden and 3 times as many pear trees. How many more pear trees are there than apple trees?"
+  },
+  "steps": {
+    "ru": [
+      "Груш: 6 · 3 = 18.",
+      "На сколько больше: 18 − 6 = 12."
+    ],
+    "en": [
+      "Pear trees: 6 · 3 = 18.",
+      "How many more: 18 − 6 = 12."
+    ]
+  },
+  "answer": "12 medžių",
+  "check": [
+    "12"
+  ],
+  "keywords": [
+    "keliais",
+    "daugiau nei",
+    "kartus daugiau"
+  ],
+  "mistakes": [
+    {
+      "value": "18",
+      "hint": {
+        "ru": "18 — это сколько груш. «Keliais daugiau» — на сколько больше: 18 − 6.",
+        "en": "18 is the number of pear trees. \"Keliais daugiau\" means how many more: 18 − 6."
+      }
+    },
+    {
+      "value": "3",
+      "hint": {
+        "ru": "«3 kartus» уже дано. Спрашивают разницу: сколько деревьев лишних.",
+        "en": "\"3 kartus\" is given. The task asks for the difference in trees."
+      }
+    },
+    {
+      "value": "24",
+      "hint": {
+        "ru": "24 — все деревья вместе. Спрашивают, на сколько груш больше.",
+        "en": "24 is all the trees together. The task asks how many more pear trees."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "bar",
+    "total": {
+      "lt": "kriaušės",
+      "ru": "груши",
+      "en": "pear trees",
+      "value": "6 · 3 = 18"
+    },
+    "parts": [
+      {
+        "w": 1,
+        "mark": false,
+        "lbl": {
+          "lt": "kaip obelų",
+          "ru": "как яблонь",
+          "en": "as many as apple trees",
+          "value": "6"
+        }
+      },
+      {
+        "w": 2,
+        "mark": true,
+        "lbl": {
+          "lt": "daugiau",
+          "ru": "больше на",
+          "en": "more by",
+          "value": "12",
+          "find": true
+        }
+      }
+    ]
+  },
+  "see": [
+    "times-table"
+  ],
+  "asked": {
+    "what": {
+      "ru": "на сколько груш больше, чем яблонь",
+      "en": "how many more pear trees than apple trees"
+    },
+    "traps": [
+      {
+        "ru": "сколько всего груш",
+        "en": "how many pear trees there are",
+        "hint": {
+          "ru": "18 груш — шаг решения. «Keliais daugiau» спрашивает разницу.",
+          "en": "18 pear trees is a step. \"Keliais daugiau\" asks for the difference."
+        }
+      },
+      {
+        "ru": "во сколько раз груш больше",
+        "en": "how many times more pear trees",
+        "hint": {
+          "ru": "«3 kartus» уже дано в условии.",
+          "en": "\"3 kartus\" is already given."
+        }
+      }
+    ]
+  }
+}

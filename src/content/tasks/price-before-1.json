@@ -1,0 +1,122 @@
+{
+  "subject": "math",
+  "topic": "word-problems",
+  "group": "word-problems",
+  "grade": 4,
+  "level": 2,
+  "lt": "Per akciją kuprinė atpigo 8 Eur ir dabar kainuoja 27 Eur. Kiek eurų kuprinė kainavo prieš akciją?",
+  "translation": {
+    "ru": "Во время акции рюкзак подешевел на 8 € и теперь стоит 27 €. Сколько евро стоил рюкзак до акции?",
+    "en": "In a sale the backpack got 8 Eur cheaper and now costs 27 Eur. How many euros did it cost before the sale?"
+  },
+  "steps": {
+    "ru": [
+      "До акции цена была больше на 8 €.",
+      "27 + 8 = 35 (€)."
+    ],
+    "en": [
+      "Before the sale the price was 8 Eur higher.",
+      "27 + 8 = 35 (Eur)."
+    ]
+  },
+  "answer": "35 Eur",
+  "check": [
+    "35"
+  ],
+  "keywords": [
+    "prieš akciją",
+    "atpigo",
+    "dabar"
+  ],
+  "mistakes": [
+    {
+      "value": "19",
+      "hint": {
+        "ru": "До акции рюкзак стоил дороже, чем сейчас: к 27 прибавь 8.",
+        "en": "Before the sale it cost more than now: add 8 to 27."
+      }
+    },
+    {
+      "value": "27",
+      "hint": {
+        "ru": "27 € — цена сейчас («dabar»). Спрашивают «prieš akciją» — до акции.",
+        "en": "27 Eur is the price now (\"dabar\"). The task asks \"prieš akciją\", before the sale."
+      }
+    },
+    {
+      "value": "8",
+      "hint": {
+        "ru": "8 € — на сколько подешевел. Спрашивают старую цену.",
+        "en": "8 Eur is how much cheaper it got. The task asks for the old price."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "bar",
+    "total": {
+      "lt": "kaina prieš akciją",
+      "ru": "цена до акции",
+      "en": "price before the sale",
+      "value": "35 Eur",
+      "find": true
+    },
+    "parts": [
+      {
+        "w": 27,
+        "mark": false,
+        "lbl": {
+          "lt": "dabar",
+          "ru": "сейчас",
+          "en": "now",
+          "value": "27 Eur"
+        }
+      },
+      {
+        "w": 8,
+        "mark": false,
+        "lbl": {
+          "lt": "atpigo",
+          "ru": "подешевел на",
+          "en": "cheaper by",
+          "value": "8 Eur"
+        }
+      }
+    ]
+  },
+  "see": [
+    "column"
+  ],
+  "asked": {
+    "what": {
+      "ru": "цена рюкзака до акции",
+      "en": "the price of the backpack before the sale"
+    },
+    "traps": [
+      {
+        "ru": "цена рюкзака сейчас",
+        "en": "the price of the backpack now",
+        "hint": {
+          "ru": "Она дана: «dabar kainuoja 27 Eur».",
+          "en": "It is given: \"dabar kainuoja 27 Eur\"."
+        }
+      },
+      {
+        "ru": "на сколько подешевел рюкзак",
+        "en": "how much cheaper the backpack got",
+        "hint": {
+          "ru": "«Atpigo 8 Eur» уже дано.",
+          "en": "\"Atpigo 8 Eur\" is already given."
+        }
+      }
+    ],
+    "unit": "Eur",
+    "units": [
+      "Eur",
+      "ct"
+    ],
+    "unitHint": {
+      "ru": "«Kiek eurų» — сколько евро.",
+      "en": "\"Kiek eurų\" means how many euros."
+    }
+  }
+}

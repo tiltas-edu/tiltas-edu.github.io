@@ -1,0 +1,112 @@
+{
+  "subject": "math",
+  "topic": "word-problems",
+  "group": "word-problems",
+  "grade": 4,
+  "level": 3,
+  "lt": "Bibliotekininkė 50 knygų sudeda į dėžes. Į vieną dėžę telpa 8 knygos. Kiek dėžių jai prireiks?",
+  "translation": {
+    "ru": "Библиотекарь складывает 50 книг в коробки. В одну коробку помещается 8 книг. Сколько коробок ей понадобится?",
+    "en": "The librarian packs 50 books into boxes. One box holds 8 books. How many boxes will she need?"
+  },
+  "steps": {
+    "ru": [
+      "50 : 8 = 6 (ост. 2): 6 полных коробок, 2 книги не поместились.",
+      "Для 2 книг нужна ещё одна коробка: 6 + 1 = 7."
+    ],
+    "en": [
+      "50 : 8 = 6 remainder 2: 6 full boxes, 2 books do not fit.",
+      "The 2 books need one more box: 6 + 1 = 7."
+    ]
+  },
+  "answer": "7 dėžių",
+  "check": [
+    "7"
+  ],
+  "keywords": [
+    "prireiks",
+    "telpa",
+    "sudeda"
+  ],
+  "mistakes": [
+    {
+      "value": "6",
+      "hint": {
+        "ru": "В 6 коробок войдут 48 книг, а 2 книги останутся. Для них нужна ещё одна коробка.",
+        "en": "6 boxes hold 48 books and 2 books are left over. They need one more box."
+      }
+    },
+    {
+      "value": "2",
+      "hint": {
+        "ru": "2 — это книги, которые не поместились. Спрашивают, сколько коробок.",
+        "en": "2 is the books that did not fit. The task asks how many boxes."
+      }
+    },
+    {
+      "value": "400",
+      "hint": {
+        "ru": "Умножать не нужно: 50 книг раскладывают по 8 — делим.",
+        "en": "No multiplying: 50 books go 8 to a box, so divide."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "dėžių",
+        "ru": "коробок",
+        "en": "boxes",
+        "value": "7",
+        "find": true
+      },
+      "op": "+",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "pilnos dėžės",
+            "ru": "полные коробки",
+            "en": "full boxes",
+            "value": "50 : 8 = 6 (liek. 2)"
+          }
+        },
+        {
+          "lbl": {
+            "lt": "likusioms knygoms",
+            "ru": "для оставшихся книг",
+            "en": "for the books left",
+            "value": "1"
+          }
+        }
+      ]
+    }
+  },
+  "see": [
+    "times-table"
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько коробок нужно для всех книг",
+      "en": "how many boxes are needed for all the books"
+    },
+    "traps": [
+      {
+        "ru": "сколько книг в одной коробке",
+        "en": "how many books go in one box",
+        "hint": {
+          "ru": "8 книг в коробке дано в условии.",
+          "en": "8 books in a box is given."
+        }
+      },
+      {
+        "ru": "сколько книг не поместится в полные коробки",
+        "en": "how many books do not fit in the full boxes",
+        "hint": {
+          "ru": "Остаток 2 подсказывает, что нужна ещё коробка. Спрашивают число коробок.",
+          "en": "The remainder 2 shows one more box is needed. The task asks for the number of boxes."
+        }
+      }
+    ]
+  }
+}
