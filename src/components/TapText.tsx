@@ -29,18 +29,27 @@ export default function TapText({ tokens, entries, lang, total, myWordsHref, lab
     return () => { window.removeEventListener('tiltas:words', sync); window.removeEventListener('storage', sync); };
   }, [e]);
 
-  const word = (tok: Token, i: number) => {
-    if (tok.w === undefined) return tok.mark ? <mark key={i}>{tok.t}</mark> : tok.t;
-    const btn = (
+  const word = (tok: Token, i: number) =>
+    tok.w === undefined ? tok.t : (
       <button key={i} type="button" className="tap-word" aria-pressed={open === tok.w} aria-controls="word-card"
         onClick={() => setOpen(open === tok.w ? null : tok.w!)}>{tok.t}</button>
     );
-    return tok.mark ? <mark key={i}>{btn}</mark> : btn;
-  };
+
+  // A key phrase ("Kai buvome maži") is one highlight, spaces included, not a pill per word and per space.
+  const runs: { mark: boolean; toks: [Token, number][] }[] = [];
+  tokens.forEach((tok, i) => {
+    const last = runs[runs.length - 1];
+    if (last && last.mark === !!tok.mark) last.toks.push([tok, i]);
+    else runs.push({ mark: !!tok.mark, toks: [[tok, i]] });
+  });
+  const text = runs.map((r, k) => {
+    const inner = r.toks.map(([tok, i]) => word(tok, i));
+    return r.mark ? <mark key={`m${k}`}>{inner}</mark> : inner;
+  });
 
   return (
     <>
-      <p className="task-lt" lang="lt">{tokens.map(word)}</p>
+      <p className="task-lt" lang="lt">{text}</p>
       <p className="note tap-hint">{labels.tapHint}</p>
       <div id="word-card" aria-live="polite">
         {e && (
