@@ -93,6 +93,9 @@ const UNITS = new Map<string, Entry>([
   ['eur', { lemma: 'euras', ru: 'евро', en: 'euro' }],
 ]);
 
+/** Unit and money words a tap can show (for the transfer dictionary). */
+export const unitEntries = () => [...UNITS.values()];
+
 /** Character ranges of the keywords in the text (case-insensitive). */
 function markRanges(text: string, keywords: string[]) {
   const out: [number, number][] = [];

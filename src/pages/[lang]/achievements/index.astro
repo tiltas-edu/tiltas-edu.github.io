@@ -20,5 +20,5 @@ const names = Object.fromEntries(BADGES.map((b) => [b.id, { name: tr[`badge_${b.
     knowTop: tr.knowTop, knowTopLead: tr.knowTopLead, weekGoal: tr.weekGoal, weekGoalLead: tr.weekGoalLead,
     got: tr.medalGot, progress: tr.medalProgress, myWords: tr.myWords,
   }} />
-  <p class="note">{tr.storedHere}</p>
+  <p class="note">{tr.storedHere} <a href={`${base}/${lang}/transfer/`}>{tr.transferTitle}</a></p>
 </Layout>

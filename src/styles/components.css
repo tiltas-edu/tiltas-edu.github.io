@@ -483,3 +483,9 @@ mark .tap-word { text-decoration-color: currentColor; }
 .medal-grid .badge { margin-top: auto; }
 
 @media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+
+/* Progress transfer: QR of the link, black on white whatever the theme. */
+.qr { display: block; width: min(100%, 26rem); height: auto; background: var(--qr-bg); color: var(--qr-ink); border-radius: var(--radius-sm); padding: var(--s-2); }
+.transfer-box { margin-block: var(--s-5); }
+.transfer-box ul { margin-block: var(--s-2); }
+.btn:has(input[type='file']:focus-visible) { box-shadow: var(--focus); }

@@ -57,6 +57,10 @@ export function markAsked(id: string) {
   } catch { /* nothing to remember */ }
 }
 
+export function saveAsked(ids: string[]) {
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch { /* nothing to remember */ }
+}
+
 export function clearAsked() {
   try { localStorage.removeItem(KEY); } catch { /* nothing remembered */ }
 }

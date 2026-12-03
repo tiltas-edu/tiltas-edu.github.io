@@ -57,7 +57,7 @@ export function loadWords(): Record<string, MyWord> {
   return {};
 }
 
-function store(all: Record<string, MyWord>) {
+export function saveWords(all: Record<string, MyWord>) {
   try {
     localStorage.setItem(KEY, JSON.stringify(all));
   } catch { /* nothing to remember */ }
@@ -70,17 +70,17 @@ export const hasWord = (lemma: string) => key(lemma) in loadWords();
 export function addWord(e: { lemma: string; ru: string; en: string }) {
   const all = loadWords();
   if (!all[key(e.lemma)]) all[key(e.lemma)] = newWord(e, Date.now());
-  store(all);
+  saveWords(all);
 }
 
 export function putWord(w: MyWord) {
   const all = loadWords();
   all[key(w.lemma)] = w;
-  store(all);
+  saveWords(all);
 }
 
 export function removeWord(lemma: string) {
   const all = loadWords();
   delete all[key(lemma)];
-  store(all);
+  saveWords(all);
 }

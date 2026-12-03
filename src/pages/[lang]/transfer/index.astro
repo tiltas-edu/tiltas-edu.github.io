@@ -1,0 +1,36 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
+import Transfer from '../../../components/Transfer';
+import { getCollection } from 'astro:content';
+import { languages, t, type Lang, base } from '../../../i18n/ui';
+import { frequency } from '../../../lib/frequency';
+import { unitEntries } from '../../../lib/lookup';
+import type { Dict } from '../../../lib/transfer';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+
+// Every word a tap can add with its translation, so "My words" travel as bare lemmas (src/lib/transfer.ts).
+// Same order as tokenize: frequency words win over glossary terms, glossary terms over units.
+const dict: Dict = {};
+const put = (lemma: string, ru: string, en: string) => { dict[lemma.toLowerCase()] ??= [ru, en]; };
+for (const w of frequency.words) put(w.lemma, w.ru, w.en);
+for (const g of await getCollection('glossary')) for (const x of g.data.terms) put(x.lt, x.ru, x.en);
+for (const u of unitEntries()) put(u.lemma, u.ru, u.en);
+---
+<Layout lang={lang} title={tr.transferTitle} description={tr.transferLead}>
+  <h1><Icon name="devices" /> {tr.transferTitle}</h1>
+  <p class="lead">{tr.transferLead}</p>
+  <Transfer client:only="react" path={`${base}/${lang}/transfer/`} dict={dict} labels={{
+    fromHere: tr.transferFromHere, fromHereLead: tr.transferFromHereLead, nothing: tr.transferNothing, scan: tr.transferScan,
+    tooBig: tr.transferTooBig, copy: tr.transferCopy, copied: tr.transferCopied, share: tr.transferShare, download: tr.transferDownload,
+    toHere: tr.transferToHere, toHereLead: tr.transferToHereLead, upload: tr.transferUpload, found: tr.transferFound,
+    add: tr.transferAdd, added: tr.transferAdded, bad: tr.transferBad, cancel: tr.cancel,
+    tasks: tr.transferTasks, words: tr.transferWords, asked: tr.transferAsked, days: tr.transferDays,
+  }} />
+  <p class="note">{tr.transferPrivate}</p>
+</Layout>

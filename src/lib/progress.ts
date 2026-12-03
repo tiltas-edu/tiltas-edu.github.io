@@ -108,6 +108,14 @@ export function save(id: string, log: Log) {
   } catch { /* nothing to remember */ }
 }
 
+/** Ids of every task with a log in this browser (also the keys of the first version). */
+export function storedIds(): string[] {
+  try {
+    const ids = Object.keys(localStorage).flatMap((k) => [PREFIX, OLD_SOLVED, OLD_MISTAKE].filter((p) => k.startsWith(p)).map((p) => k.slice(p.length)));
+    return [...new Set(ids)];
+  } catch { return []; }
+}
+
 export const loadAll = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, load(id)]));
 
 export function clearAll() {

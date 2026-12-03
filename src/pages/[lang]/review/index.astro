@@ -57,7 +57,7 @@ const items = tasks.map((x) => ({ id: x.id, subject: x.data.subject, group: x.da
   </template>
 
   <div class="reset" data-reset>
-    <p class="note">{tr.storedHere}</p>
+    <p class="note">{tr.storedHere} <a href={`${base}/${lang}/transfer/`}>{tr.transferTitle}</a></p>
     <button type="button" class="btn btn--soft" data-reset-ask>{tr.resetProgress}</button>
     <div class="callout callout--bad" data-reset-confirm hidden>
       <p>{tr.resetAsk}</p>

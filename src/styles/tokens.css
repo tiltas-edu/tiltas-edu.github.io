@@ -16,6 +16,9 @@
   --c-ink: #24303a;
   --c-muted: #5a6570;
   --c-line: #e4ded3;
+  /* QR code: always black on white, in every palette and theme (phone cameras read that best). */
+  --qr-ink: #000000;
+  --qr-bg: #ffffff;
 
   --c-brand: #29705f; /* deep teal */
   --c-on-brand: #ffffff;

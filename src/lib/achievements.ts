@@ -100,6 +100,10 @@ export function markDay(now = Date.now()) {
   } catch { /* nothing to remember */ }
 }
 
+export function saveDays(days: string[]) {
+  try { localStorage.setItem(DAYS, JSON.stringify(days)); } catch { /* nothing to remember */ }
+}
+
 /** Badges the child has already been told about; null before the first visit with achievements. */
 export function loadSeen(): BadgeId[] | null {
   try {
