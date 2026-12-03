@@ -9,10 +9,13 @@ import { base } from '../i18n/ui';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tiltas</title>
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${base}/manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <meta name="theme-color" content="#29705f" />
     <script is:inline define:vars={{ base }}>
-      // Pick a sensible language on first visit.
+      // The language used last time (also the start page of the home-screen app), else the browser's.
       try {
-        var l = (navigator.language || 'ru').slice(0, 2);
+        var l = localStorage.getItem('tiltas-lang') || (navigator.language || 'ru').slice(0, 2);
         if (l === 'ru' || l === 'en') location.replace(base + '/' + l + '/');
       } catch (e) {}
     </script>

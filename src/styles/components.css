@@ -107,6 +107,9 @@ input[type='text']:focus-visible { border-color: var(--c-brand); }
 /* ---- Footer -------------------------------------------------------------------- */
 .site-footer { border-top: var(--border-w) solid var(--c-line); color: var(--c-muted); font-size: var(--fs-small); padding-block: var(--s-5); }
 .footer-row { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; justify-content: space-between; }
+.offline-ready { display: inline-flex; align-items: center; gap: var(--s-2); }
+/* No internet: a calm strip under the header (the site keeps working). */
+.offline-note { display: flex; align-items: center; gap: var(--s-2); margin-block: var(--s-3) 0; padding: var(--s-3) var(--s-4); border-radius: var(--radius); background: var(--c-hint-bg); border-left: 6px solid var(--c-accent); }
 .palette-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
 .palette-pick .seg button { gap: var(--s-2); }
 .swatch { inline-size: 0.9em; block-size: 0.9em; border-radius: 50%; border: 2px solid var(--c-surface); flex: none; }

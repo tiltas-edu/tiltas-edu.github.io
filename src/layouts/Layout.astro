@@ -19,6 +19,8 @@ const section = rest.split('/')[0];
 const medalNames = Object.fromEntries(BADGES.map((b) => [b.id, { name: tr[`badge_${b.id}`], how: tr[`badge_${b.id}_how`] }])) as Record<BadgeId, BadgeText>;
 // Set by the Release workflow; the releases page lists what changed in each version.
 const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases';
+// The service worker (scripts/offline.mjs) exists only in the build, not in `astro dev`.
+const offline = import.meta.env.PROD;
 ---
 <!doctype html>
 <html lang={lang} data-band="junior">
@@ -30,6 +32,9 @@ const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases
     <meta name="description" content={description ?? tr.intro} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${base}/manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <meta name="theme-color" content="#29705f" />
     {Object.keys(languages).map((l) => (
       <link rel="alternate" hreflang={l} href={`${base}/${l}/${rest}`} />
     ))}
@@ -43,6 +48,8 @@ const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases
         // The colour palette picked in the footer (palettes.css); none means the default pastel.
         var pal = localStorage.getItem('tiltas-palette');
         if (pal === 'juicy' || pal === 'neon') document.documentElement.dataset.palette = pal;
+        // The language last used, for the start page of the home-screen app.
+        localStorage.setItem('tiltas-lang', document.documentElement.lang);
       } catch (e) {}
     </script>
   </head>
@@ -70,10 +77,12 @@ const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases
         </div>
       </div>
     </header>
+    <div class="wrap" data-offline-now hidden role="status"><p class="offline-note"><Icon name="offline" /> {tr.offlineNow}</p></div>
     <main class:list={['wrap', { 'wrap--wide': wide }]}><slot /></main>
     <footer class="site-footer">
       <div class="wrap footer-row">
         <span>{tr.footer} <a href={tr.licenseUrl} rel="license">{tr.contentLicense}</a> · <a href={releasesUrl} title={tr.whatsNew}>v{version}</a></span>
+        <span class="offline-ready" data-offline-ready hidden><Icon name="download" /> {tr.offlineReady}</span>
         <span class="palette-pick">
           <span id="palette-label">{tr.paletteLabel}</span>
           <span class="seg" role="group" aria-labelledby="palette-label">
@@ -86,6 +95,25 @@ const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases
         </span>
       </div>
     </footer>
+    <script is:inline define:vars={{ base, offline }}>
+      // Offline: register the service worker; say when the site is saved and when there is no internet.
+      (function () {
+        if (!offline || !('serviceWorker' in navigator)) return;
+        var sw = navigator.serviceWorker;
+        function ready() {
+          if (sw.controller) document.querySelectorAll('[data-offline-ready]').forEach(function (el) { el.hidden = false; });
+        }
+        function net() {
+          document.querySelectorAll('[data-offline-now]').forEach(function (el) { el.hidden = navigator.onLine; });
+        }
+        sw.register(base + '/sw.js', { scope: base + '/' }).catch(function () {});
+        sw.addEventListener('controllerchange', ready);
+        window.addEventListener('online', net);
+        window.addEventListener('offline', net);
+        ready();
+        net();
+      })();
+    </script>
     <script is:inline>
       (function () {
         var root = document.documentElement;
