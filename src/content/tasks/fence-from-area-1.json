@@ -83,5 +83,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "длина забора",
+      "en": "the length of the fence"
+    },
+    "traps": [
+      {
+        "ru": "площадь сада",
+        "en": "the area of the garden",
+        "hint": {
+          "ru": "Площадь дана: 1200 m². «Kokio ilgio yra tvora» — какой длины забор.",
+          "en": "The area is given: 1200 m². \"Kokio ilgio yra tvora\" means how long the fence is."
+        }
+      },
+      {
+        "ru": "ширина сада",
+        "en": "the width of the garden",
+        "hint": {
+          "ru": "Ширина — шаг. Забор идёт вокруг всего сада.",
+          "en": "The width is a step. The fence goes around the whole garden."
+        }
+      }
+    ],
+    "unit": "m",
+    "units": [
+      "m",
+      "m²"
+    ],
+    "unitHint": {
+      "ru": "Забор — это длина, в метрах. m² — для площади.",
+      "en": "A fence is a length, in metres. m² is for area."
+    }
+  }
 }

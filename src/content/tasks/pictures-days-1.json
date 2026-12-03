@@ -77,5 +77,29 @@
   },
   "see": [
     "times-table"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "за сколько дней она нарисует 28 картинок",
+      "en": "in how many days she draws 28 pictures"
+    },
+    "traps": [
+      {
+        "ru": "сколько картинок за день",
+        "en": "how many pictures a day",
+        "hint": {
+          "ru": "Это дано: 4. «per kiek dienų» — за сколько дней.",
+          "en": "That is given: 4. \"per kiek dienų\" means in how many days."
+        }
+      },
+      {
+        "ru": "сколько картинок за 28 дней",
+        "en": "how many pictures in 28 days",
+        "hint": {
+          "ru": "28 — это картинки, а не дни.",
+          "en": "28 is pictures, not days."
+        }
+      }
+    ]
+  }
 }

@@ -88,5 +88,39 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "скорость самолёта",
+      "en": "the speed of the plane"
+    },
+    "traps": [
+      {
+        "ru": "сколько километров пролетел самолёт",
+        "en": "how far the plane flew",
+        "hint": {
+          "ru": "Расстояние дано: 2 400 km. «Kokiu greičiu» — с какой скоростью.",
+          "en": "The distance is given: 2 400 km. \"Kokiu greičiu\" means at what speed."
+        }
+      },
+      {
+        "ru": "сколько часов летел самолёт",
+        "en": "how long the plane flew",
+        "hint": {
+          "ru": "Время дано: 3 h.",
+          "en": "The time is given: 3 h."
+        }
+      }
+    ],
+    "unit": "km/h",
+    "units": [
+      "km",
+      "h",
+      "km/h"
+    ],
+    "unitHint": {
+      "ru": "Скорость — в km/h: сколько километров за час.",
+      "en": "A speed is in km/h: kilometres per hour."
+    }
+  }
 }

@@ -81,5 +81,38 @@
   "see": [
     "formulas",
     "times-table"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "длина стороны одного участка",
+      "en": "the side of one plot"
+    },
+    "traps": [
+      {
+        "ru": "площадь одного участка",
+        "en": "the area of one plot",
+        "hint": {
+          "ru": "Площадь одного — шаг. «kraštinės ilgis» — длина стороны.",
+          "en": "The area of one is a step. \"kraštinės ilgis\" means the length of the side."
+        }
+      },
+      {
+        "ru": "площадь всех четырёх участков",
+        "en": "the area of all four plots",
+        "hint": {
+          "ru": "Она дана: 196 m².",
+          "en": "It is given: 196 m²."
+        }
+      }
+    ],
+    "unit": "m",
+    "units": [
+      "m",
+      "m²"
+    ],
+    "unitHint": {
+      "ru": "Это длина, а не площадь: единица без квадрата.",
+      "en": "This is a length, not an area: a unit without the square."
+    }
+  }
 }

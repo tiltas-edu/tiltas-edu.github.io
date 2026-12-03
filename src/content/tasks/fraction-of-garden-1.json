@@ -95,5 +95,38 @@
   "see": [
     "fractions",
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "площадь под яблонями",
+      "en": "the area the apple trees take"
+    },
+    "traps": [
+      {
+        "ru": "площадь всего сада",
+        "en": "the area of the whole garden",
+        "hint": {
+          "ru": "Весь сад — шаг. «obelys užima» — сколько занимают яблони.",
+          "en": "The whole garden is a step. \"obelys užima\" means what the apple trees take."
+        }
+      },
+      {
+        "ru": "сторона сада",
+        "en": "the side of the garden",
+        "hint": {
+          "ru": "Сторона — шаг. «kokį plotą» — какую площадь.",
+          "en": "The side is a step. \"kokį plotą\" means what area."
+        }
+      }
+    ],
+    "unit": "m²",
+    "units": [
+      "m",
+      "m²"
+    ],
+    "unitHint": {
+      "ru": "Площадь считают в квадратных единицах: m², cm².",
+      "en": "Area is counted in square units: m², cm²."
+    }
+  }
 }

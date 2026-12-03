@@ -67,5 +67,38 @@
   },
   "see": [
     "fractions"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "на сколько евро подешевел велосипед",
+      "en": "by how many euros the bike got cheaper"
+    },
+    "traps": [
+      {
+        "ru": "новая цена велосипеда",
+        "en": "the new price of the bike",
+        "hint": {
+          "ru": "«Kiek eurų atpigo» — на сколько подешевел, а не сколько стоит теперь.",
+          "en": "\"Kiek eurų atpigo\" means how much cheaper, not what it costs now."
+        }
+      },
+      {
+        "ru": "старая цена велосипеда",
+        "en": "the old price of the bike",
+        "hint": {
+          "ru": "Она дана: 1 248 Eur.",
+          "en": "It is given: 1 248 Eur."
+        }
+      }
+    ],
+    "unit": "Eur",
+    "units": [
+      "Eur",
+      "ct"
+    ],
+    "unitHint": {
+      "ru": "«Kiek eurų» — сколько евро.",
+      "en": "\"Kiek eurų\" means how many euros."
+    }
+  }
 }

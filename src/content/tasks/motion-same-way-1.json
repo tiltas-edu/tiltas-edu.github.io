@@ -91,5 +91,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "расстояние между Иевой и Томасом через 3 часа",
+      "en": "the distance between Ieva and Tomas after 3 hours"
+    },
+    "traps": [
+      {
+        "ru": "сколько пройдёт Томас за 3 часа",
+        "en": "how far Tomas walks in 3 hours",
+        "hint": {
+          "ru": "«tarp jų» — между ними, а не путь одного.",
+          "en": "\"tarp jų\" means between them, not one walker's way."
+        }
+      },
+      {
+        "ru": "на сколько Томас идёт быстрее",
+        "en": "how much faster Tomas walks",
+        "hint": {
+          "ru": "Разница скоростей — шаг. «Koks atstumas» — расстояние.",
+          "en": "The speed difference is a step. \"Koks atstumas\" means the distance."
+        }
+      }
+    ],
+    "unit": "km",
+    "units": [
+      "km",
+      "km/h"
+    ],
+    "unitHint": {
+      "ru": "Расстояние — в km. km/h — это скорость.",
+      "en": "A distance is in km. km/h is a speed."
+    }
+  }
 }

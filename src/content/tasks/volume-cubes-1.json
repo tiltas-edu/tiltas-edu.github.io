@@ -76,5 +76,39 @@
   },
   "see": [
     "times-table"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "объём постройки",
+      "en": "the volume of the building"
+    },
+    "traps": [
+      {
+        "ru": "объём одного кубика",
+        "en": "the volume of one cube",
+        "hint": {
+          "ru": "Он дан: 8 cm³. «statinio» — всей постройки.",
+          "en": "It is given: 8 cm³. \"statinio\" means of the whole building."
+        }
+      },
+      {
+        "ru": "сколько кубиков в постройке",
+        "en": "how many cubes the building has",
+        "hint": {
+          "ru": "Это дано: 14.",
+          "en": "That is given: 14."
+        }
+      }
+    ],
+    "unit": "cm³",
+    "units": [
+      "cm",
+      "cm²",
+      "cm³"
+    ],
+    "unitHint": {
+      "ru": "Объём — в кубических единицах: cm³.",
+      "en": "Volume is in cubic units: cm³."
+    }
+  }
 }

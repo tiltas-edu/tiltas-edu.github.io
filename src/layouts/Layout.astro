@@ -52,7 +52,7 @@ const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases
         <Logo href={`${base}/${lang}/`} />
         <nav class="nav" aria-label="Main">
           <a class="nav-link" href={`${base}/${lang}/words/`} aria-current={['words', 'glossary', 'my-words'].includes(section) ? 'page' : undefined}><Icon name="book" />{tr.navWords}</a>
-          <a class="nav-link" href={`${base}/${lang}/math/`} aria-current={section === 'math' ? 'page' : undefined}><Icon name="math" />{tr.math}</a>
+          <a class="nav-link" href={`${base}/${lang}/math/`} aria-current={['math', 'asked'].includes(section) ? 'page' : undefined}><Icon name="math" />{tr.math}</a>
           <a class="nav-link" href={`${base}/${lang}/links/`} aria-current={section === 'links' ? 'page' : undefined}><Icon name="link" />{tr.links}</a>
         </nav>
         <div class="prefs">

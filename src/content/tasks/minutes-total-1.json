@@ -94,5 +94,38 @@
   },
   "see": [
     "units"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько минут Эма читала и рисовала вместе",
+      "en": "how many minutes Ema read and drew in all"
+    },
+    "traps": [
+      {
+        "ru": "сколько минут Эма читала",
+        "en": "how many minutes Ema read",
+        "hint": {
+          "ru": "«skaitė ir piešė» — читала и рисовала, вместе.",
+          "en": "\"skaitė ir piešė\" means read and drew, together."
+        }
+      },
+      {
+        "ru": "на сколько дольше она читала",
+        "en": "how much longer she read",
+        "hint": {
+          "ru": "«iš viso» — всего: это сумма.",
+          "en": "\"iš viso\" means in all: it is a sum."
+        }
+      }
+    ],
+    "unit": "min",
+    "units": [
+      "h",
+      "min"
+    ],
+    "unitHint": {
+      "ru": "«Kiek … minučių» — сколько минут.",
+      "en": "\"Kiek … minučių\" means how many minutes."
+    }
+  }
 }

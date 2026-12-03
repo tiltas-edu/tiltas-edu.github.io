@@ -97,5 +97,29 @@
   },
   "see": [
     "column"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько книг взяли за четыре дня",
+      "en": "how many books were taken in four days"
+    },
+    "traps": [
+      {
+        "ru": "сколько книг взяли в понедельник",
+        "en": "how many books were taken on Monday",
+        "hint": {
+          "ru": "Понедельник — один день. «per šias keturias dienas» — за четыре дня.",
+          "en": "Monday is one day. \"per šias keturias dienas\" means in these four days."
+        }
+      },
+      {
+        "ru": "в какой день взяли больше всего",
+        "en": "which day had the most books",
+        "hint": {
+          "ru": "«Kiek knygų» — сколько книг, а не какой день.",
+          "en": "\"Kiek knygų\" means how many books, not which day."
+        }
+      }
+    ]
+  }
 }

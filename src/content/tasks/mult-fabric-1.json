@@ -80,5 +80,38 @@
   "see": [
     "column",
     "units"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько ткани нужно на 16 платьев",
+      "en": "how much fabric 16 dresses need"
+    },
+    "traps": [
+      {
+        "ru": "сколько ткани на одно платье",
+        "en": "how much fabric one dress needs",
+        "hint": {
+          "ru": "Это дано. «16 tokių suknelių» — 16 таких платьев.",
+          "en": "That is given. \"16 tokių suknelių\" means 16 such dresses."
+        }
+      },
+      {
+        "ru": "сколько платьев можно сшить",
+        "en": "how many dresses can be sewn",
+        "hint": {
+          "ru": "Платьев 16 — это дано.",
+          "en": "16 dresses is given."
+        }
+      }
+    ],
+    "unit": "cm",
+    "units": [
+      "m",
+      "cm"
+    ],
+    "unitHint": {
+      "ru": "«Kiek centimetrų» — сколько сантиметров.",
+      "en": "\"Kiek centimetrų\" means how many centimetres."
+    }
+  }
 }

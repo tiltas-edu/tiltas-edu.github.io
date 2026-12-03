@@ -39,7 +39,7 @@ export default function MedalRail({ base, lang, href, rail, names, labels }: Pro
       }
     };
     update();
-    const evs = ['tiltas:check', 'tiltas:words', 'storage'];
+    const evs = ['tiltas:check', 'tiltas:words', 'tiltas:asked', 'storage'];
     for (const e of evs) window.addEventListener(e, update);
     return () => { alive = false; for (const e of evs) window.removeEventListener(e, update); };
   }, [base]);

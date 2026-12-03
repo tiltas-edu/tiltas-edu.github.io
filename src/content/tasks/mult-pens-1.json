@@ -107,5 +107,38 @@
   },
   "see": [
     "column"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько Угне заплатила за все ручки",
+      "en": "how much Ugnė paid for all the pens"
+    },
+    "traps": [
+      {
+        "ru": "цена одной ручки",
+        "en": "the price of one pen",
+        "hint": {
+          "ru": "Она дана: 38 ct. «už visus rašiklius» — за все ручки.",
+          "en": "It is given: 38 ct. \"už visus rašiklius\" means for all the pens."
+        }
+      },
+      {
+        "ru": "сколько ручек она купила",
+        "en": "how many pens she bought",
+        "hint": {
+          "ru": "Это шаг: 1 + 1 + 23. Спрашивают «Kiek centų».",
+          "en": "That is a step: 1 + 1 + 23. The task asks \"Kiek centų\"."
+        }
+      }
+    ],
+    "unit": "ct",
+    "units": [
+      "Eur",
+      "ct"
+    ],
+    "unitHint": {
+      "ru": "«Kiek centų» — сколько центов.",
+      "en": "\"Kiek centų\" means how many cents."
+    }
+  }
 }

@@ -83,5 +83,29 @@
   },
   "see": [
     "column"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько ростков нужно на 34 грядки",
+      "en": "how many seedlings 34 beds need"
+    },
+    "traps": [
+      {
+        "ru": "сколько ростков на одной грядке",
+        "en": "how many seedlings one bed has",
+        "hint": {
+          "ru": "Это дано: 156. «34 tokioms lysvėms» — на 34 грядки.",
+          "en": "That is given: 156. \"34 tokioms lysvėms\" means for 34 beds."
+        }
+      },
+      {
+        "ru": "сколько грядок",
+        "en": "how many beds",
+        "hint": {
+          "ru": "Грядок 34 — это дано.",
+          "en": "34 beds is given."
+        }
+      }
+    ]
+  }
 }

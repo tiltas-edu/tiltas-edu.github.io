@@ -30,7 +30,7 @@ export function hintForLinks(mistakes: { value: string; hint: string }[], pairs:
 }
 
 // Small seeded generator, so the server and the browser show the same order (no hydration jump).
-function seeded(seed: string) {
+export function seeded(seed: string) {
   let h = 2166136261;
   for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   return () => {

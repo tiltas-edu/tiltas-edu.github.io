@@ -84,5 +84,38 @@
   "see": [
     "formulas",
     "times-table"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "периметр квадрата",
+      "en": "the perimeter of the square"
+    },
+    "traps": [
+      {
+        "ru": "площадь квадрата",
+        "en": "the area of the square",
+        "hint": {
+          "ru": "Она дана: 36 cm². «perimetras» — периметр.",
+          "en": "It is given: 36 cm². \"perimetras\" means the perimeter."
+        }
+      },
+      {
+        "ru": "сторона квадрата",
+        "en": "the side of the square",
+        "hint": {
+          "ru": "Сторона — шаг.",
+          "en": "The side is a step."
+        }
+      }
+    ],
+    "unit": "cm",
+    "units": [
+      "cm",
+      "cm²"
+    ],
+    "unitHint": {
+      "ru": "Это длина, а не площадь: единица без квадрата.",
+      "en": "This is a length, not an area: a unit without the square."
+    }
+  }
 }

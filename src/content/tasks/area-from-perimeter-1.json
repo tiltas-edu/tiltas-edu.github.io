@@ -86,5 +86,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "площадь участка",
+      "en": "the area of the garden"
+    },
+    "traps": [
+      {
+        "ru": "ширина участка",
+        "en": "the width of the garden",
+        "hint": {
+          "ru": "Ширину найдёшь по дороге, но спрашивают «plotą» — площадь.",
+          "en": "You find the width on the way, but the task asks for \"plotą\", the area."
+        }
+      },
+      {
+        "ru": "периметр участка",
+        "en": "the perimeter of the garden",
+        "hint": {
+          "ru": "Периметр уже дан: 60 m.",
+          "en": "The perimeter is already given: 60 m."
+        }
+      }
+    ],
+    "unit": "m²",
+    "units": [
+      "m",
+      "m²"
+    ],
+    "unitHint": {
+      "ru": "Площадь считают в квадратных единицах: m², cm².",
+      "en": "Area is counted in square units: m², cm²."
+    }
+  }
 }

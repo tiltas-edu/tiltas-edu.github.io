@@ -99,5 +99,38 @@
   "see": [
     "column",
     "units"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "цена одной тетради в центах",
+      "en": "the price of one exercise book in cents"
+    },
+    "traps": [
+      {
+        "ru": "сколько заплатили за все тетради",
+        "en": "how much all the books cost",
+        "hint": {
+          "ru": "Это дано: 4 Eur 16 ct. «vienas sąsiuvinis» — одна тетрадь.",
+          "en": "That is given: 4 Eur 16 ct. \"vienas sąsiuvinis\" means one book."
+        }
+      },
+      {
+        "ru": "сколько тетрадей купили",
+        "en": "how many books were bought",
+        "hint": {
+          "ru": "8 тетрадей — это дано.",
+          "en": "8 books is given."
+        }
+      }
+    ],
+    "unit": "ct",
+    "units": [
+      "Eur",
+      "ct"
+    ],
+    "unitHint": {
+      "ru": "«kiek centų» — сколько центов.",
+      "en": "\"kiek centų\" means how many cents."
+    }
+  }
 }

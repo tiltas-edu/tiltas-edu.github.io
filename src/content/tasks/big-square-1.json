@@ -89,5 +89,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "площадь одного маленького квадрата",
+      "en": "the area of one small square"
+    },
+    "traps": [
+      {
+        "ru": "площадь большого квадрата",
+        "en": "the area of the big square",
+        "hint": {
+          "ru": "«vieno mažo kvadrato» — одного маленького квадрата, не большого.",
+          "en": "\"vieno mažo kvadrato\" means of one small square, not the big one."
+        }
+      },
+      {
+        "ru": "сторона маленького квадрата",
+        "en": "the side of a small square",
+        "hint": {
+          "ru": "Сторона — шаг решения. «plotą» — площадь.",
+          "en": "The side is a step. \"plotą\" means the area."
+        }
+      }
+    ],
+    "unit": "cm²",
+    "units": [
+      "cm",
+      "cm²"
+    ],
+    "unitHint": {
+      "ru": "Площадь считают в квадратных единицах: m², cm².",
+      "en": "Area is counted in square units: m², cm²."
+    }
+  }
 }

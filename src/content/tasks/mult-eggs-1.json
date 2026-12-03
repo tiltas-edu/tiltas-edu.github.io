@@ -101,5 +101,29 @@
   "see": [
     "column",
     "times-table"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько всего яиц привезли",
+      "en": "how many eggs were brought in all"
+    },
+    "traps": [
+      {
+        "ru": "сколько яиц в одной коробке",
+        "en": "how many eggs one box holds",
+        "hint": {
+          "ru": "Одна коробка — шаг. «iš viso» — всего.",
+          "en": "One box is a step. \"iš viso\" means in all."
+        }
+      },
+      {
+        "ru": "сколько всего лотков",
+        "en": "how many trays there are",
+        "hint": {
+          "ru": "Лотки — шаг. «Kiek … kiaušinių» — сколько яиц.",
+          "en": "Trays are a step. \"Kiek … kiaušinių\" means how many eggs."
+        }
+      }
+    ]
+  }
 }

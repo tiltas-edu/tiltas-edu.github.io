@@ -97,5 +97,39 @@
   },
   "see": [
     "column"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько проволоки ушло на все кубы",
+      "en": "how much wire all the cubes took"
+    },
+    "traps": [
+      {
+        "ru": "сколько проволоки на один куб",
+        "en": "how much wire one cube takes",
+        "hint": {
+          "ru": "Один куб — только шаг. Кубов 8, спрашивают про всю проволоку.",
+          "en": "One cube is only a step. There are 8 cubes, and the task asks about all the wire."
+        }
+      },
+      {
+        "ru": "длина ребра куба",
+        "en": "the length of a cube edge",
+        "hint": {
+          "ru": "Ребро уже дано: 35 cm.",
+          "en": "The edge is already given: 35 cm."
+        }
+      }
+    ],
+    "unit": "cm",
+    "units": [
+      "m",
+      "cm",
+      "cm²"
+    ],
+    "unitHint": {
+      "ru": "«Kiek centimetrų» — сколько сантиметров.",
+      "en": "\"Kiek centimetrų\" means how many centimetres."
+    }
+  }
 }

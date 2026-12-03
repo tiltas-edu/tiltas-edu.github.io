@@ -87,5 +87,38 @@
   },
   "see": [
     "fractions"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "длина всей ленточки",
+      "en": "the length of the whole ribbon"
+    },
+    "traps": [
+      {
+        "ru": "длина одной шестой части",
+        "en": "the length of one sixth",
+        "hint": {
+          "ru": "Она дана: 9 cm. «visa juostelė» — вся ленточка.",
+          "en": "It is given: 9 cm. \"visa juostelė\" means the whole ribbon."
+        }
+      },
+      {
+        "ru": "на сколько частей разрезали ленточку",
+        "en": "into how many parts the ribbon is cut",
+        "hint": {
+          "ru": "6 частей — шаг. «Kokio ilgio» — какой длины.",
+          "en": "6 parts is a step. \"Kokio ilgio\" means how long."
+        }
+      }
+    ],
+    "unit": "cm",
+    "units": [
+      "cm",
+      "m"
+    ],
+    "unitHint": {
+      "ru": "Ответ в тех же единицах, что и часть: cm.",
+      "en": "The answer is in the same unit as the part: cm."
+    }
+  }
 }

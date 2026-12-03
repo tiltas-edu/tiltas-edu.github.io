@@ -73,5 +73,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "площадь прямоугольника",
+      "en": "the area of the rectangle"
+    },
+    "traps": [
+      {
+        "ru": "площадь одного квадрата",
+        "en": "the area of one square",
+        "hint": {
+          "ru": "«stačiakampio plotą» — площадь всего прямоугольника.",
+          "en": "\"stačiakampio plotą\" means the area of the whole rectangle."
+        }
+      },
+      {
+        "ru": "периметр прямоугольника",
+        "en": "the perimeter of the rectangle",
+        "hint": {
+          "ru": "«plotą» — площадь, а не периметр.",
+          "en": "\"plotą\" means area, not perimeter."
+        }
+      }
+    ],
+    "unit": "cm²",
+    "units": [
+      "cm",
+      "cm²"
+    ],
+    "unitHint": {
+      "ru": "Площадь считают в квадратных единицах: m², cm².",
+      "en": "Area is counted in square units: m², cm²."
+    }
+  }
 }

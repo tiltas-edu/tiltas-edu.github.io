@@ -5,7 +5,7 @@ import type { MyWord } from './mywords';
 
 const log = (l: Partial<Log>): Log => ({ state: 'solved', wrong: [], mistakes: 0, first: true, day: '', at: 0, ...l });
 const word = (lemma: string, box: number): MyWord => ({ lemma, ru: '', en: '', box, due: '2026-11-29', added: 0 });
-const none: Facts = { tasks: [], words: [], top: [], days: [] };
+const none: Facts = { tasks: [], words: [], top: [], days: [], asked: [] };
 
 describe('weeks', () => {
   it('starts a week on Monday', () => {
@@ -60,5 +60,12 @@ describe('badges', () => {
       expect(b.goal, b.id).toBeGreaterThan(0);
     }
     expect(new Set(BADGES.map((b) => b.id)).size).toBe(BADGES.length);
+  });
+});
+
+describe('understanding the question', () => {
+  it('ten tasks of the trainer right at the first try', () => {
+    expect(earned({ ...none, asked: Array.from({ length: 9 }, (_, i) => `t${i}`) })).not.toContain('asked');
+    expect(earned({ ...none, asked: Array.from({ length: 10 }, (_, i) => `t${i}`) })).toContain('asked');
   });
 });

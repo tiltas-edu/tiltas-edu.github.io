@@ -16,6 +16,8 @@ const glossary = (await getCollection('glossary')).filter((g) => g.data.subject 
 const tasks = (await getCollection('tasks'))
   .filter((x) => x.data.subject === subject)
   .sort((a, b) => a.data.level - b.data.level || a.id.localeCompare(b.id));
+// The "What is asked?" trainer card, on the page of a subject that has trainer tasks.
+const asked = tasks.some((x) => x.data.asked);
 const v = visual[lang];
 // Visual reference pages, maths only for now.
 const pictures = subject === 'math'
@@ -60,6 +62,12 @@ const groups = subjects[subject]
   </div>
 
   <h2>{tr.tasks}</h2>
+  {asked && (
+    <a class="card" href={`${base}/${lang}/asked/`}>
+      <strong><Icon name="tasks" /> {tr.askedTitle}</strong>
+      <div class="note">{tr.askedCardLead}</div>
+    </a>
+  )}
   <p><a href={`${base}/${lang}/review/`}><Icon name="bulb" /> {tr.myMistakes}</a></p>
   {groups.map((g) => (
     <>

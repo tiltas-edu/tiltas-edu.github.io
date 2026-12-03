@@ -77,5 +77,29 @@
   },
   "see": [
     "fractions"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько учеников ходят на баскетбол",
+      "en": "how many pupils go to basketball"
+    },
+    "traps": [
+      {
+        "ru": "сколько учеников в классе",
+        "en": "how many pupils the class has",
+        "hint": {
+          "ru": "Это дано: 28.",
+          "en": "That is given: 28."
+        }
+      },
+      {
+        "ru": "сколько учеников не ходят на баскетбол",
+        "en": "how many pupils do not go to basketball",
+        "hint": {
+          "ru": "«lanko» — ходят. Спрашивают про тех, кто ходит.",
+          "en": "\"lanko\" means go to. The task asks about those who go."
+        }
+      }
+    ]
+  }
 }

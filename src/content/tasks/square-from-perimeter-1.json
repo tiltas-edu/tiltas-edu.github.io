@@ -78,5 +78,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "площадь ковра",
+      "en": "the area of the carpet"
+    },
+    "traps": [
+      {
+        "ru": "сторона ковра",
+        "en": "the side of the carpet",
+        "hint": {
+          "ru": "Сторона — шаг. «plotą» — площадь.",
+          "en": "The side is a step. \"plotą\" means the area."
+        }
+      },
+      {
+        "ru": "периметр ковра",
+        "en": "the perimeter of the carpet",
+        "hint": {
+          "ru": "Он дан: 20 m.",
+          "en": "It is given: 20 m."
+        }
+      }
+    ],
+    "unit": "m²",
+    "units": [
+      "m",
+      "m²"
+    ],
+    "unitHint": {
+      "ru": "Площадь считают в квадратных единицах: m², cm².",
+      "en": "Area is counted in square units: m², cm²."
+    }
+  }
 }

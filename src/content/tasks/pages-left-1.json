@@ -80,5 +80,29 @@
   },
   "see": [
     "fractions"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько страниц осталось прочитать",
+      "en": "how many pages are left to read"
+    },
+    "traps": [
+      {
+        "ru": "сколько страниц Рута прочитала",
+        "en": "how many pages Rūta read",
+        "hint": {
+          "ru": "Прочитанные — шаг. «dar liko» — ещё осталось.",
+          "en": "The read pages are a step. \"dar liko\" means are still left."
+        }
+      },
+      {
+        "ru": "сколько страниц в книге",
+        "en": "how many pages the book has",
+        "hint": {
+          "ru": "Это дано: 120.",
+          "en": "That is given: 120."
+        }
+      }
+    ]
+  }
 }

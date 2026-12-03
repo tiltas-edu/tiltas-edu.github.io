@@ -84,5 +84,38 @@
   },
   "see": [
     "column"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько килограммов в одном ящике",
+      "en": "how many kilograms one box holds"
+    },
+    "traps": [
+      {
+        "ru": "сколько всего картошки",
+        "en": "how many potatoes in all",
+        "hint": {
+          "ru": "Это дано: 4 236 kg. «vienoje dėžėje» — в одном ящике.",
+          "en": "That is given: 4 236 kg. \"vienoje dėžėje\" means in one box."
+        }
+      },
+      {
+        "ru": "сколько ящиков",
+        "en": "how many boxes",
+        "hint": {
+          "ru": "Ящиков 6 — это дано.",
+          "en": "6 boxes is given."
+        }
+      }
+    ],
+    "unit": "kg",
+    "units": [
+      "kg",
+      "g"
+    ],
+    "unitHint": {
+      "ru": "«Kiek kilogramų» — сколько килограммов.",
+      "en": "\"Kiek kilogramų\" means how many kilograms."
+    }
+  }
 }

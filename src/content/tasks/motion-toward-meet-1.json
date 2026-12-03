@@ -94,5 +94,39 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "через сколько часов они встретятся",
+      "en": "after how many hours they meet"
+    },
+    "traps": [
+      {
+        "ru": "расстояние между деревнями",
+        "en": "the distance between the villages",
+        "hint": {
+          "ru": "Оно дано: 70 km. «Po kiek valandų» — через сколько часов.",
+          "en": "It is given: 70 km. \"Po kiek valandų\" means after how many hours."
+        }
+      },
+      {
+        "ru": "скорость сближения",
+        "en": "how fast they get closer",
+        "hint": {
+          "ru": "Скорость сближения — шаг.",
+          "en": "The closing speed is a step."
+        }
+      }
+    ],
+    "unit": "h",
+    "units": [
+      "km",
+      "h",
+      "km/h"
+    ],
+    "unitHint": {
+      "ru": "«Po kiek valandų» — через сколько часов.",
+      "en": "\"Po kiek valandų\" means after how many hours."
+    }
+  }
 }

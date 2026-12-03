@@ -1,0 +1,50 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import AskedTrainer, { type AskedItem } from '../../../components/AskedTrainer';
+import { getCollection } from 'astro:content';
+import { languages, t, type Lang, base } from '../../../i18n/ui';
+import { frequency } from '../../../lib/frequency';
+import { tokenize } from '../../../lib/lookup';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+
+// Every task with an `asked` block, its text split for tap-a-word like on the task page.
+const glossaries = await getCollection('glossary');
+const general = ['task-wording', 'small-words'];
+const items: AskedItem[] = (await getCollection('tasks'))
+  .filter((x) => x.data.asked)
+  .map(({ id, data: d }) => {
+    const terms = glossaries
+      .filter((g) => g.id === d.topic || general.includes(g.id))
+      .sort((a, b) => Number(b.id === d.topic) - Number(a.id === d.topic))
+      .flatMap((g) => g.data.terms);
+    const a = d.asked!;
+    return {
+      id,
+      href: `${base}/${lang}/tasks/${id}/`,
+      ...tokenize(d.lt, frequency.words, terms),
+      translation: d.translation[lang],
+      what: a.what[lang],
+      traps: a.traps.map((x) => ({ text: x[lang], hint: x.hint[lang] })),
+      unit: a.unit,
+      units: a.units,
+      unitHint: a.unitHint?.[lang],
+    };
+  });
+---
+<Layout lang={lang} title={tr.askedTitle} description={tr.askedLead}>
+  <p><a href={`${base}/${lang}/math/`}>← {tr.math}</a></p>
+  <h1>{tr.askedTitle}</h1>
+  <p class="lead">{tr.askedLead}</p>
+  <AskedTrainer client:only="react" items={items} lang={lang} total={frequency.tasks} myWordsHref={`${base}/${lang}/my-words/`}
+    tapLabels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close }}
+    labels={{
+      what: tr.askedWhat, unit: tr.askedUnit, unitHint: tr.askedUnitHint, of: tr.askedOf, next: tr.askedNext, done: tr.askedDone,
+      doneLead: tr.askedDoneLead, again: tr.askedAgain, solve: tr.askedSolve, correct: tr.correct, showTranslation: tr.showTranslation, options: tr.options,
+    }} />
+  <p class="note">{tr.askedStored}</p>
+</Layout>

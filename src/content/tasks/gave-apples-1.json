@@ -99,5 +99,29 @@
   },
   "see": [
     "fractions"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько яблок осталось",
+      "en": "how many apples are left"
+    },
+    "traps": [
+      {
+        "ru": "сколько яблок съели за два дня",
+        "en": "how many apples were eaten in two days",
+        "hint": {
+          "ru": "Съеденные — шаг. «liko» — осталось.",
+          "en": "The eaten ones are a step. \"liko\" means are left."
+        }
+      },
+      {
+        "ru": "сколько яблок съели в первый день",
+        "en": "how many apples were eaten on day one",
+        "hint": {
+          "ru": "Треть — только шаг. «Kiek … liko» — сколько осталось.",
+          "en": "The third is only a step. \"Kiek … liko\" means how many are left."
+        }
+      }
+    ]
+  }
 }

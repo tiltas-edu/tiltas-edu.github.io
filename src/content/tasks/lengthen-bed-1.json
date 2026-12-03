@@ -86,5 +86,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "площадь грядки после удлинения",
+      "en": "the area of the bed after it is lengthened"
+    },
+    "traps": [
+      {
+        "ru": "площадь грядки сейчас",
+        "en": "the area of the bed now",
+        "hint": {
+          "ru": "«jeigu ją pailginsime» — если её удлиним. Нужна новая площадь.",
+          "en": "\"jeigu ją pailginsime\" means if we lengthen it. The new area is asked."
+        }
+      },
+      {
+        "ru": "ширина грядки",
+        "en": "the width of the bed",
+        "hint": {
+          "ru": "Ширина — шаг. «plotas» — площадь.",
+          "en": "The width is a step. \"plotas\" means area."
+        }
+      }
+    ],
+    "unit": "m²",
+    "units": [
+      "m",
+      "m²"
+    ],
+    "unitHint": {
+      "ru": "Площадь считают в квадратных единицах: m², cm².",
+      "en": "Area is counted in square units: m², cm²."
+    }
+  }
 }

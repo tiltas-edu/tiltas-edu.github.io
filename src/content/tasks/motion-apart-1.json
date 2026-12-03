@@ -88,5 +88,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "расстояние между поездами через 2 часа",
+      "en": "the distance between the trains after 2 hours"
+    },
+    "traps": [
+      {
+        "ru": "скорость, с которой поезда удаляются",
+        "en": "how fast the trains move apart",
+        "hint": {
+          "ru": "Скорость — шаг. «Koks atstumas» — какое расстояние.",
+          "en": "The speed is a step. \"Koks atstumas\" means what distance."
+        }
+      },
+      {
+        "ru": "путь одного поезда за 2 часа",
+        "en": "how far one train goes in 2 hours",
+        "hint": {
+          "ru": "«tarp traukinių» — между поездами: нужны оба.",
+          "en": "\"tarp traukinių\" means between the trains: both count."
+        }
+      }
+    ],
+    "unit": "km",
+    "units": [
+      "km",
+      "km/h"
+    ],
+    "unitHint": {
+      "ru": "Расстояние — в km. km/h — это скорость.",
+      "en": "A distance is in km. km/h is a speed."
+    }
+  }
 }

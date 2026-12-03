@@ -77,5 +77,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "ширина прямоугольника",
+      "en": "the width of the rectangle"
+    },
+    "traps": [
+      {
+        "ru": "площадь прямоугольника",
+        "en": "the area of the rectangle",
+        "hint": {
+          "ru": "«plotį» — ширину. Площадь — «plotą»: слова отличаются одной буквой.",
+          "en": "\"plotį\" means the width. Area is \"plotą\": the words differ by one letter."
+        }
+      },
+      {
+        "ru": "длина прямоугольника",
+        "en": "the length of the rectangle",
+        "hint": {
+          "ru": "Она дана: 16 cm.",
+          "en": "It is given: 16 cm."
+        }
+      }
+    ],
+    "unit": "cm",
+    "units": [
+      "cm",
+      "cm²"
+    ],
+    "unitHint": {
+      "ru": "Это длина, а не площадь: единица без квадрата.",
+      "en": "This is a length, not an area: a unit without the square."
+    }
+  }
 }

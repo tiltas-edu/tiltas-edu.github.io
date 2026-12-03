@@ -97,5 +97,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "длина боковой стороны",
+      "en": "the length of a side (leg)"
+    },
+    "traps": [
+      {
+        "ru": "длина основания",
+        "en": "the length of the base",
+        "hint": {
+          "ru": "Основание дано: 10 cm. «šoninės kraštinės» — боковой стороны.",
+          "en": "The base is given: 10 cm. \"šoninės kraštinės\" means of the side."
+        }
+      },
+      {
+        "ru": "две боковые стороны вместе",
+        "en": "both sides together",
+        "hint": {
+          "ru": "Боковых сторон две, они равны. Спрашивают длину одной.",
+          "en": "There are two equal sides. The task asks for one."
+        }
+      }
+    ],
+    "unit": "cm",
+    "units": [
+      "cm",
+      "cm²"
+    ],
+    "unitHint": {
+      "ru": "Это длина, а не площадь: единица без квадрата.",
+      "en": "This is a length, not an area: a unit without the square."
+    }
+  }
 }

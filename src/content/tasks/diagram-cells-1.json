@@ -97,5 +97,29 @@
   },
   "see": [
     "times-table"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько учеников в двух кружках вместе",
+      "en": "how many pupils the two clubs have together"
+    },
+    "traps": [
+      {
+        "ru": "сколько учеников в футбольном кружке",
+        "en": "how many pupils the football club has",
+        "hint": {
+          "ru": "Футбол — только часть. «iš viso … šiuos du būrelius» — оба кружка вместе.",
+          "en": "Football is only a part. \"iš viso … šiuos du būrelius\" means both clubs together."
+        }
+      },
+      {
+        "ru": "сколько клеточек в двух столбиках",
+        "en": "how many cells the two bars have",
+        "hint": {
+          "ru": "Клеточки — не ученики: одна клеточка — 5 учеников.",
+          "en": "Cells are not pupils: one cell is 5 pupils."
+        }
+      }
+    ]
+  }
 }

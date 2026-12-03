@@ -54,6 +54,7 @@ const soon = [
   <p>{tr.reviewLead}</p>
   <div class="row">
     <a class="btn" href={`${base}/${lang}/review/`}><Icon name="bulb" /> {tr.myMistakes}</a>
+    <a class="btn btn--soft" href={`${base}/${lang}/asked/`}><Icon name="tasks" /> {tr.askedTitle}</a>
     <a class="btn btn--soft" href={`${base}/${lang}/achievements/`}><Icon name="medal" /> {tr.achievements}</a>
   </div>
   <script type="application/json" id="home-tasks" data-of={tr.progressOf} set:html={JSON.stringify(tasks)} />

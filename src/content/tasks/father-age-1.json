@@ -104,5 +104,29 @@
   },
   "see": [
     "times-table"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько лет будет папе через 2 года",
+      "en": "how old the father will be in 2 years"
+    },
+    "traps": [
+      {
+        "ru": "сколько лет папе сейчас",
+        "en": "how old the father is now",
+        "hint": {
+          "ru": "Сейчас — это шаг. «po 2 metų» — через 2 года.",
+          "en": "Now is a step. \"po 2 metų\" means in 2 years."
+        }
+      },
+      {
+        "ru": "сколько лет будет сыну через 2 года",
+        "en": "how old the son will be in 2 years",
+        "hint": {
+          "ru": "«tėčiui» — папе, а не сыну.",
+          "en": "\"tėčiui\" means to the father, not the son."
+        }
+      }
+    ]
+  }
 }

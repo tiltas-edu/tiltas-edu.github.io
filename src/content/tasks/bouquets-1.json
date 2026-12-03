@@ -126,5 +126,29 @@
   },
   "see": [
     "column"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько листьев нужно на 25 букетов",
+      "en": "how many leaves 25 bouquets need"
+    },
+    "traps": [
+      {
+        "ru": "сколько листьев на один букет",
+        "en": "how many leaves one bouquet needs",
+        "hint": {
+          "ru": "Один букет — шаг. «25 puokštėms» — на 25 букетов.",
+          "en": "One bouquet is a step. \"25 puokštėms\" means for 25 bouquets."
+        }
+      },
+      {
+        "ru": "сколько листьев на один цветок",
+        "en": "how many leaves one flower needs",
+        "hint": {
+          "ru": "12 листьев на цветок уже даны.",
+          "en": "12 leaves per flower is already given."
+        }
+      }
+    ]
+  }
 }

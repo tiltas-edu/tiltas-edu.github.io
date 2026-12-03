@@ -99,5 +99,29 @@
   },
   "see": [
     "times-table"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько печенья осталось в той коробочке",
+      "en": "how many cookies are left in that box"
+    },
+    "traps": [
+      {
+        "ru": "сколько печенья во всех коробочках",
+        "en": "how many cookies all the boxes hold",
+        "hint": {
+          "ru": "«toje dėžutėje» — в той одной коробочке.",
+          "en": "\"toje dėžutėje\" means in that one box."
+        }
+      },
+      {
+        "ru": "сколько печенья было в коробочке сначала",
+        "en": "how many cookies the box had at first",
+        "hint": {
+          "ru": "Это шаг. Брат взял 4: «liko» — осталось.",
+          "en": "That is a step. The brother took 4: \"liko\" means are left."
+        }
+      }
+    ]
+  }
 }

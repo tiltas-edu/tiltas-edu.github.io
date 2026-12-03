@@ -83,5 +83,39 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько часов будет идти пешеход",
+      "en": "how many hours the walker needs"
+    },
+    "traps": [
+      {
+        "ru": "скорость пешехода",
+        "en": "the walker's speed",
+        "hint": {
+          "ru": "Скорость дана: 5 km/h. «Per kiek valandų» — за сколько часов.",
+          "en": "The speed is given: 5 km/h. \"Per kiek valandų\" means in how many hours."
+        }
+      },
+      {
+        "ru": "какое расстояние он пройдёт",
+        "en": "how far he walks",
+        "hint": {
+          "ru": "Расстояние дано: 20 km.",
+          "en": "The distance is given: 20 km."
+        }
+      }
+    ],
+    "unit": "h",
+    "units": [
+      "km",
+      "h",
+      "km/h"
+    ],
+    "unitHint": {
+      "ru": "«Per kiek valandų» — за сколько часов.",
+      "en": "\"Per kiek valandų\" means in how many hours."
+    }
+  }
 }

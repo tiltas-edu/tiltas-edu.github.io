@@ -79,5 +79,34 @@
   },
   "see": [
     "column"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "на сколько больше собрала лучшая семья, чем худшая",
+      "en": "how much more the best family picked than the weakest"
+    },
+    "traps": [
+      {
+        "ru": "сколько собрали все семьи вместе",
+        "en": "how much all families picked together",
+        "hint": {
+          "ru": "«Keliais … daugiau» — на сколько больше. Это разность, а не сумма.",
+          "en": "\"Keliais … daugiau\" means how much more. It is a difference, not a sum."
+        }
+      },
+      {
+        "ru": "сколько собрала лучшая семья",
+        "en": "how much the best family picked",
+        "hint": {
+          "ru": "60 кг видно на диаграмме. Спрашивают, на сколько больше.",
+          "en": "60 kg is on the chart. The task asks how much more."
+        }
+      }
+    ],
+    "unit": "kg",
+    "units": [
+      "kg",
+      "g"
+    ]
+  }
 }

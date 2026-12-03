@@ -108,5 +108,38 @@
   },
   "see": [
     "units"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько весят оба мешочка вместе",
+      "en": "how much both bags weigh together"
+    },
+    "traps": [
+      {
+        "ru": "сколько весит второй мешочек",
+        "en": "how much the second bag weighs",
+        "hint": {
+          "ru": "Второй мешочек — только шаг решения. «abu maišeliai kartu» — оба мешочка вместе.",
+          "en": "The second bag is only a step. \"abu maišeliai kartu\" means both bags together."
+        }
+      },
+      {
+        "ru": "на сколько второй мешочек легче",
+        "en": "how much lighter the second bag is",
+        "hint": {
+          "ru": "700 г уже даны в задаче. Спрашивают, сколько весят оба.",
+          "en": "700 g is already given. The task asks what both weigh."
+        }
+      }
+    ],
+    "unit": "g",
+    "units": [
+      "kg",
+      "g"
+    ],
+    "unitHint": {
+      "ru": "«Kiek gramų» — сколько граммов.",
+      "en": "\"Kiek gramų\" means how many grams."
+    }
+  }
 }

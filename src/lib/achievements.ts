@@ -2,6 +2,7 @@
 // never for speed and never lost. Pure rules (tested in achievements.test.ts) plus small localStorage wrappers.
 import { day, type Log } from './progress';
 import { addDays, isKnown, type MyWord } from './mywords';
+import { clearAsked } from './asked';
 
 export interface Facts {
   /** Every task of the site with its group, and this browser's log for it (null: never answered). */
@@ -11,9 +12,11 @@ export interface Facts {
   top: string[];
   /** Local days (YYYY-MM-DD) with any practice. */
   days: string[];
+  /** Tasks of the "What is asked?" trainer answered right at the first try. */
+  asked: string[];
 }
 
-export type BadgeId = 'first-task' | 'read-myself' | 'fixed' | 'group-master' | 'first-words' | 'know-10' | 'know-50' | 'three-days';
+export type BadgeId = 'first-task' | 'read-myself' | 'fixed' | 'group-master' | 'first-words' | 'asked' | 'know-10' | 'know-50' | 'three-days';
 export interface Badge {
   id: BadgeId;
   /** Lithuanian name, shown in every language (the translation goes under it). */
@@ -65,6 +68,7 @@ export const BADGES: Badge[] = [
   { id: 'first-task', lt: 'Pirmas uždavinys', color: 'math', icon: 'check', goal: 1, have: (f) => solved(f).length },
   { id: 'first-words', lt: 'Pirmieji žodžiai', color: 'lithuanian', icon: 'book', goal: 10, have: (f) => f.words.length },
   { id: 'read-myself', lt: 'Skaitau savarankiškai', color: 'society', icon: 'lithuanian', goal: 10, have: (f) => f.tasks.filter((t) => t.log?.own).length },
+  { id: 'asked', lt: 'Suprantu klausimą', color: 'math', icon: 'bulb', goal: 10, have: (f) => f.asked.length },
   // A task answered wrong once and later solved on another day without help.
   { id: 'fixed', lt: 'Ištaisiau klaidą', color: 'nature', icon: 'bulb', goal: 1, have: (f) => f.tasks.filter((t) => t.log?.state === 'solved' && t.log.mistakes > 0).length },
   { id: 'three-days', lt: 'Trys dienos', color: 'physics', icon: 'flag', goal: WEEK_GOAL, have: (f) => bestWeek(f.days) },
@@ -110,4 +114,5 @@ export function saveSeen(ids: BadgeId[]) {
 
 export function clearAchievements() {
   try { localStorage.removeItem(DAYS); localStorage.removeItem(SEEN); } catch { /* nothing remembered */ }
+  clearAsked();
 }

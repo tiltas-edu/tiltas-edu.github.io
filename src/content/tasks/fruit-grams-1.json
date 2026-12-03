@@ -76,5 +76,38 @@
   },
   "see": [
     "units"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько граммов фруктов купили всего",
+      "en": "how many grams of fruit were bought in all"
+    },
+    "traps": [
+      {
+        "ru": "сколько граммов яблок",
+        "en": "how many grams of apples",
+        "hint": {
+          "ru": "Яблоки — только часть. «iš viso» — всего.",
+          "en": "Apples are only a part. \"iš viso\" means in all."
+        }
+      },
+      {
+        "ru": "на сколько груш больше, чем яблок",
+        "en": "how many more pears than apples",
+        "hint": {
+          "ru": "«iš viso» — всего: это сумма.",
+          "en": "\"iš viso\" means in all: it is a sum."
+        }
+      }
+    ],
+    "unit": "g",
+    "units": [
+      "kg",
+      "g"
+    ],
+    "unitHint": {
+      "ru": "«Kiek gramų» — сколько граммов.",
+      "en": "\"Kiek gramų\" means how many grams."
+    }
+  }
 }

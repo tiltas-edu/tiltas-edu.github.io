@@ -78,5 +78,29 @@
   },
   "see": [
     "column"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько карточек у Игнаса уже есть",
+      "en": "how many cards Ignas already has"
+    },
+    "traps": [
+      {
+        "ru": "сколько карточек не хватает",
+        "en": "how many cards are missing",
+        "hint": {
+          "ru": "Не хватает 35 — это дано. «jau turi» — уже есть.",
+          "en": "35 missing is given. \"jau turi\" means already has."
+        }
+      },
+      {
+        "ru": "сколько карточек будет всего",
+        "en": "how many cards there will be in all",
+        "hint": {
+          "ru": "Всего будет 100. Спрашивают, сколько уже есть.",
+          "en": "There will be 100. The task asks how many he has now."
+        }
+      }
+    ]
+  }
 }

@@ -95,6 +95,17 @@ const tasks = defineCollection({
     scheme: scheme.optional(),
     // Visual maths pages that show the idea of this task (/<lang>/math/<page>/).
     see: z.array(z.enum(['column', 'formulas', 'times-table', 'units', 'fractions'])).default([]),
+    // "What is asked?" trainer (/<lang>/asked/): the child does not solve, only picks what the question asks
+    // (in the child's language) among typical traps, then the unit of the answer (`units` holds every option).
+    asked: z
+      .object({
+        what: tri,
+        traps: z.array(tri.extend({ hint: tri })).min(2),
+        unit: z.string().optional(),
+        units: z.array(z.string()).default([]),
+        unitHint: tri.optional(),
+      })
+      .optional(),
   }),
 });
 

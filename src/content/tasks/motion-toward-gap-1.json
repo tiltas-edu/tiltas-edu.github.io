@@ -107,5 +107,38 @@
   },
   "see": [
     "formulas"
-  ]
+  ],
+  "asked": {
+    "what": {
+      "ru": "расстояние между машинами через 2 часа",
+      "en": "the distance between the cars after 2 hours"
+    },
+    "traps": [
+      {
+        "ru": "расстояние между городами",
+        "en": "the distance between the towns",
+        "hint": {
+          "ru": "Оно дано: 500 km. «po 2 h» — через 2 часа.",
+          "en": "It is given: 500 km. \"po 2 h\" means after 2 hours."
+        }
+      },
+      {
+        "ru": "сколько машины проедут вместе за 2 часа",
+        "en": "how far the cars go together in 2 hours",
+        "hint": {
+          "ru": "Это шаг. Спрашивают, сколько ещё будет между ними: «tarp automobilių».",
+          "en": "That is a step. The task asks what is still between them: \"tarp automobilių\"."
+        }
+      }
+    ],
+    "unit": "km",
+    "units": [
+      "km",
+      "km/h"
+    ],
+    "unitHint": {
+      "ru": "Расстояние — в km. km/h — это скорость.",
+      "en": "A distance is in km. km/h is a speed."
+    }
+  }
 }
