@@ -4,6 +4,8 @@ import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { topWords } from '../../lib/frequency';
 import { languages, t, type Lang, base } from '../../i18n/ui';
+import Today, { type TodayItem } from '../../components/Today';
+import { groupIds, groupKey } from '../../lib/subjects';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -13,6 +15,16 @@ const tr = t(lang);
 const ready = ['math', 'lithuanian', 'society'] as const;
 // Task ids per subject for the progress line on each tile (filled in the browser).
 const tasks = (await getCollection('tasks')).map((x) => ({ id: x.id, subject: x.data.subject, group: x.data.group }));
+// "For today" (src/lib/today.ts): every task in the order of the subject pages, with a short start of its text.
+const all = await getCollection('tasks');
+const todayTasks: TodayItem[] = all
+  .map(({ id, data: d }) => ({
+    id, group: d.group, level: d.level, href: `${base}/${lang}/tasks/${id}/`,
+    lt: d.lt.length > 80 ? `${d.lt.slice(0, 80).replace(/\s+\S*$/, '')} …` : d.lt,
+    groupTitle: tr[groupKey(d.group) as keyof typeof tr] ?? d.group,
+  }))
+  .sort((a, b) => groupIds.indexOf(a.group as (typeof groupIds)[number]) - groupIds.indexOf(b.group as (typeof groupIds)[number]) || a.level - b.level);
+const askedIds = all.filter((x) => x.data.asked).map((x) => x.id);
 const soon = [
   { id: 'nature', name: tr.nature },
   { id: 'physics', name: tr.physics },
@@ -21,6 +33,12 @@ const soon = [
 <Layout lang={lang}>
   <h1>Tiltas</h1>
   <p class="lead"><strong>{tr.tagline}</strong></p>
+  <Today client:only="react" tasks={todayTasks} askedIds={askedIds}
+    hrefs={{ myWords: `${base}/${lang}/my-words/`, asked: `${base}/${lang}/asked/` }}
+    labels={{
+      title: tr.todayTitle, done: tr.todayDone, words: tr.todayWords, wordsSub: tr.todayWordsSub, firstWords: tr.todayFirstWords,
+      firstWordsSub: tr.todayFirstWordsSub, again: tr.todayAgain, fix: tr.todayFix, asked: tr.todayAsked, askedSub: tr.todayAskedSub, next: tr.todayNext,
+    }} />
   <section class="hero">
     <h2>{tr.topWords}</h2>
     <p>{tr.topWordsLead}</p>

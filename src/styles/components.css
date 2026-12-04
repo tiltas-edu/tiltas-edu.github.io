@@ -104,6 +104,12 @@ input[type='text']:focus-visible { border-color: var(--c-brand); }
 .row { display: flex; gap: var(--s-3); flex-wrap: wrap; align-items: center; margin-top: var(--s-3); }
 .ok { color: var(--c-success); font-weight: 900; } .bad { color: var(--c-error); font-weight: 900; }
 
+/* ---- Today (home page) ------------------------------------------------------------ */
+.today__list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
+.today__step { display: flex; align-items: center; gap: var(--s-4); min-height: var(--tap); }
+.today__icon { display: inline-grid; place-items: center; flex: none; width: var(--tap); height: var(--tap); border-radius: 50%; background: var(--c-surface-2); color: var(--c-brand); }
+.today__sub { display: block; color: var(--c-muted); font-size: var(--fs-small); overflow-wrap: anywhere; }
+
 /* ---- Footer -------------------------------------------------------------------- */
 .site-footer { border-top: var(--border-w) solid var(--c-line); color: var(--c-muted); font-size: var(--fs-small); padding-block: var(--s-5); }
 .footer-row { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; justify-content: space-between; }
