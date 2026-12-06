@@ -61,13 +61,13 @@
       "lt": "ilgis",
       "ru": "длина",
       "en": "length",
-      "value": "4 m = 8 plytelės"
+      "value": "4 m"
     },
     "side": {
       "lt": "plotis",
       "ru": "ширина",
       "en": "width",
-      "value": "2 m = 4 plytelės"
+      "value": "2 m"
     },
     "inside": {
       "lt": "plytelių",
