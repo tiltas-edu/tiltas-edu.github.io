@@ -1,8 +1,8 @@
 {
-  "tasks": 210,
+  "tasks": 236,
   "subjects": {
     "lithuanian": 16,
-    "math": 173,
+    "math": 199,
     "world": 21
   },
   "words": [
@@ -14,24 +14,11 @@
       "forms": [
         "ir"
       ],
-      "tasks": 85,
+      "tasks": 95,
       "bySubject": {
         "lithuanian": 3,
-        "math": 77,
+        "math": 87,
         "world": 5
-      }
-    },
-    {
-      "lemma": "kiek",
-      "pos": "adv",
-      "ru": "сколько",
-      "en": "how many",
-      "forms": [
-        "kiek"
-      ],
-      "tasks": 55,
-      "bySubject": {
-        "math": 55
       }
     },
     {
@@ -44,9 +31,22 @@
         "apskaičiuok",
         "apskaičiuoti"
       ],
-      "tasks": 48,
+      "tasks": 59,
       "bySubject": {
-        "math": 48
+        "math": 59
+      }
+    },
+    {
+      "lemma": "kiek",
+      "pos": "adv",
+      "ru": "сколько",
+      "en": "how many",
+      "forms": [
+        "kiek"
+      ],
+      "tasks": 58,
+      "bySubject": {
+        "math": 58
       }
     },
     {
@@ -61,10 +61,10 @@
         "būtų",
         "yra"
       ],
-      "tasks": 45,
+      "tasks": 49,
       "bySubject": {
         "lithuanian": 1,
-        "math": 39,
+        "math": 43,
         "world": 5
       }
     },
@@ -80,9 +80,25 @@
         "atsakymus",
         "atsakymą"
       ],
-      "tasks": 44,
+      "tasks": 48,
       "bySubject": {
-        "math": 44
+        "math": 48
+      }
+    },
+    {
+      "lemma": "plotas",
+      "pos": "noun",
+      "ru": "площадь",
+      "en": "area",
+      "forms": [
+        "plotas",
+        "ploto",
+        "plotus",
+        "plotą"
+      ],
+      "tasks": 45,
+      "bySubject": {
+        "math": 45
       }
     },
     {
@@ -104,11 +120,49 @@
         "kurių",
         "kurį"
       ],
-      "tasks": 35,
+      "tasks": 42,
       "bySubject": {
         "lithuanian": 4,
-        "math": 23,
+        "math": 30,
         "world": 8
+      }
+    },
+    {
+      "lemma": "koks",
+      "pos": "pron",
+      "ru": "какой",
+      "en": "what",
+      "forms": [
+        "kokia",
+        "kokiais",
+        "kokio",
+        "kokios",
+        "kokiu",
+        "kokius",
+        "kokių",
+        "koks",
+        "kokį"
+      ],
+      "tasks": 41,
+      "bySubject": {
+        "lithuanian": 3,
+        "math": 37,
+        "world": 1
+      }
+    },
+    {
+      "lemma": "pažymėti",
+      "pos": "verb",
+      "ru": "отметить",
+      "en": "mark",
+      "forms": [
+        "pažymėk"
+      ],
+      "tasks": 36,
+      "bySubject": {
+        "lithuanian": 6,
+        "math": 25,
+        "world": 5
       }
     },
     {
@@ -119,32 +173,42 @@
       "forms": [
         "iš"
       ],
-      "tasks": 32,
+      "tasks": 33,
       "bySubject": {
-        "math": 30,
+        "math": 31,
         "world": 2
       }
     },
     {
-      "lemma": "koks",
-      "pos": "pron",
-      "ru": "какой",
-      "en": "what",
+      "lemma": "užrašyti",
+      "pos": "verb",
+      "ru": "записать",
+      "en": "write down",
       "forms": [
-        "kokia",
-        "kokio",
-        "kokios",
-        "kokiu",
-        "kokius",
-        "kokių",
-        "koks",
-        "kokį"
+        "užrašydamas",
+        "užrašyk"
+      ],
+      "tasks": 33,
+      "bySubject": {
+        "math": 33
+      }
+    },
+    {
+      "lemma": "parašyti",
+      "pos": "verb",
+      "ru": "написать",
+      "en": "write",
+      "forms": [
+        "parašyk",
+        "parašyti",
+        "parašytus",
+        "parašytą"
       ],
       "tasks": 32,
       "bySubject": {
-        "lithuanian": 3,
-        "math": 28,
-        "world": 1
+        "lithuanian": 4,
+        "math": 21,
+        "world": 7
       }
     },
     {
@@ -179,6 +243,22 @@
       }
     },
     {
+      "lemma": "ilgis",
+      "pos": "noun",
+      "ru": "длина",
+      "en": "length",
+      "forms": [
+        "ilgio",
+        "ilgis",
+        "ilgių",
+        "ilgį"
+      ],
+      "tasks": 30,
+      "bySubject": {
+        "math": 30
+      }
+    },
+    {
       "lemma": "su",
       "pos": "prep",
       "ru": "с",
@@ -186,10 +266,10 @@
       "forms": [
         "su"
       ],
-      "tasks": 29,
+      "tasks": 30,
       "bySubject": {
         "lithuanian": 5,
-        "math": 20,
+        "math": 21,
         "world": 4
       }
     },
@@ -202,57 +282,11 @@
         "sujungtuose",
         "sujunk"
       ],
-      "tasks": 28,
+      "tasks": 30,
       "bySubject": {
         "lithuanian": 6,
-        "math": 16,
+        "math": 18,
         "world": 6
-      }
-    },
-    {
-      "lemma": "užrašyti",
-      "pos": "verb",
-      "ru": "записать",
-      "en": "write down",
-      "forms": [
-        "užrašyk"
-      ],
-      "tasks": 28,
-      "bySubject": {
-        "math": 28
-      }
-    },
-    {
-      "lemma": "parašyti",
-      "pos": "verb",
-      "ru": "написать",
-      "en": "write",
-      "forms": [
-        "parašyk",
-        "parašyti",
-        "parašytus",
-        "parašytą"
-      ],
-      "tasks": 27,
-      "bySubject": {
-        "lithuanian": 4,
-        "math": 16,
-        "world": 7
-      }
-    },
-    {
-      "lemma": "pažymėti",
-      "pos": "verb",
-      "ru": "отметить",
-      "en": "mark",
-      "forms": [
-        "pažymėk"
-      ],
-      "tasks": 27,
-      "bySubject": {
-        "lithuanian": 6,
-        "math": 16,
-        "world": 5
       }
     },
     {
@@ -268,10 +302,87 @@
         "visus",
         "visų"
       ],
-      "tasks": 25,
+      "tasks": 26,
       "bySubject": {
         "lithuanian": 1,
-        "math": 24
+        "math": 25
+      }
+    },
+    {
+      "lemma": "šis",
+      "pos": "pron",
+      "ru": "этот",
+      "en": "this",
+      "forms": [
+        "ši",
+        "šie",
+        "šiems",
+        "šio",
+        "šioje",
+        "šios",
+        "šis",
+        "šių",
+        "šį"
+      ],
+      "tasks": 26,
+      "bySubject": {
+        "math": 24,
+        "world": 2
+      }
+    },
+    {
+      "lemma": "vienas",
+      "pos": "num",
+      "ru": "один",
+      "en": "one",
+      "forms": [
+        "viena",
+        "vienai",
+        "vienam",
+        "vienas",
+        "vieno",
+        "vienoje",
+        "vienu",
+        "vieną"
+      ],
+      "tasks": 25,
+      "bySubject": {
+        "math": 24,
+        "world": 1
+      }
+    },
+    {
+      "lemma": "išspręsti",
+      "pos": "verb",
+      "ru": "решить",
+      "en": "solve",
+      "forms": [
+        "išsprendė",
+        "išspręsk"
+      ],
+      "tasks": 25,
+      "bySubject": {
+        "math": 25
+      }
+    },
+    {
+      "lemma": "tinkamas",
+      "pos": "adj",
+      "ru": "подходящий",
+      "en": "suitable",
+      "forms": [
+        "tinkama",
+        "tinkamais",
+        "tinkamomis",
+        "tinkamu",
+        "tinkamus",
+        "tinkamą"
+      ],
+      "tasks": 25,
+      "bySubject": {
+        "lithuanian": 5,
+        "math": 16,
+        "world": 4
       }
     },
     {
@@ -293,89 +404,18 @@
       }
     },
     {
-      "lemma": "išspręsti",
-      "pos": "verb",
-      "ru": "решить",
-      "en": "solve",
-      "forms": [
-        "išsprendė",
-        "išspręsk"
-      ],
-      "tasks": 24,
-      "bySubject": {
-        "math": 24
-      }
-    },
-    {
-      "lemma": "tinkamas",
-      "pos": "adj",
-      "ru": "подходящий",
-      "en": "suitable",
-      "forms": [
-        "tinkama",
-        "tinkamais",
-        "tinkamomis",
-        "tinkamu",
-        "tinkamus",
-        "tinkamą"
-      ],
-      "tasks": 24,
-      "bySubject": {
-        "lithuanian": 5,
-        "math": 15,
-        "world": 4
-      }
-    },
-    {
-      "lemma": "ilgis",
+      "lemma": "uždavinys",
       "pos": "noun",
-      "ru": "длина",
-      "en": "length",
+      "ru": "задача",
+      "en": "problem",
       "forms": [
-        "ilgio",
-        "ilgis",
-        "ilgių",
-        "ilgį"
+        "uždavinio",
+        "uždaviniui",
+        "uždavinį"
       ],
       "tasks": 23,
       "bySubject": {
         "math": 23
-      }
-    },
-    {
-      "lemma": "plotas",
-      "pos": "noun",
-      "ru": "площадь",
-      "en": "area",
-      "forms": [
-        "plotas",
-        "ploto",
-        "plotą"
-      ],
-      "tasks": 23,
-      "bySubject": {
-        "math": 23
-      }
-    },
-    {
-      "lemma": "vienas",
-      "pos": "num",
-      "ru": "один",
-      "en": "one",
-      "forms": [
-        "viena",
-        "vienai",
-        "vienam",
-        "vienas",
-        "vieno",
-        "vienoje",
-        "vienu",
-        "vieną"
-      ],
-      "tasks": 23,
-      "bySubject": {
-        "math": 22,
-        "world": 1
       }
     },
     {
@@ -393,14 +433,16 @@
       }
     },
     {
-      "lemma": "uždavinys",
+      "lemma": "figūra",
       "pos": "noun",
-      "ru": "задача",
-      "en": "problem",
+      "ru": "фигура",
+      "en": "shape",
       "forms": [
-        "uždavinio",
-        "uždaviniui",
-        "uždavinį"
+        "figūra",
+        "figūras",
+        "figūros",
+        "figūrą",
+        "figūrų"
       ],
       "tasks": 22,
       "bySubject": {
@@ -408,18 +450,21 @@
       }
     },
     {
-      "lemma": "įrašyti",
-      "pos": "verb",
-      "ru": "вписать",
-      "en": "write in",
+      "lemma": "stačiakampis",
+      "pos": "noun",
+      "ru": "прямоугольник",
+      "en": "rectangle",
       "forms": [
-        "įrašyk"
+        "stačiakampiai",
+        "stačiakampio",
+        "stačiakampis",
+        "stačiakampius",
+        "stačiakampių",
+        "stačiakampį"
       ],
-      "tasks": 21,
+      "tasks": 22,
       "bySubject": {
-        "lithuanian": 1,
-        "math": 18,
-        "world": 2
+        "math": 22
       }
     },
     {
@@ -434,10 +479,39 @@
         "juos",
         "jų"
       ],
-      "tasks": 20,
+      "tasks": 22,
       "bySubject": {
-        "math": 17,
+        "math": 19,
         "world": 3
+      }
+    },
+    {
+      "lemma": "o",
+      "pos": "conj",
+      "ru": "а",
+      "en": "and, but",
+      "forms": [
+        "o"
+      ],
+      "tasks": 22,
+      "bySubject": {
+        "math": 20,
+        "world": 2
+      }
+    },
+    {
+      "lemma": "įrašyti",
+      "pos": "verb",
+      "ru": "вписать",
+      "en": "write in",
+      "forms": [
+        "įrašyk"
+      ],
+      "tasks": 22,
+      "bySubject": {
+        "lithuanian": 1,
+        "math": 19,
+        "world": 2
       }
     },
     {
@@ -450,47 +524,14 @@
         "kiekvienam",
         "kiekviename",
         "kiekvienas",
+        "kiekvieno",
         "kiekvienoje",
         "kiekvienos",
         "kiekvieną"
       ],
-      "tasks": 19,
+      "tasks": 21,
       "bySubject": {
-        "math": 19
-      }
-    },
-    {
-      "lemma": "o",
-      "pos": "conj",
-      "ru": "а",
-      "en": "and, but",
-      "forms": [
-        "o"
-      ],
-      "tasks": 19,
-      "bySubject": {
-        "math": 17,
-        "world": 2
-      }
-    },
-    {
-      "lemma": "šis",
-      "pos": "pron",
-      "ru": "этот",
-      "en": "this",
-      "forms": [
-        "ši",
-        "šiems",
-        "šio",
-        "šios",
-        "šis",
-        "šių",
-        "šį"
-      ],
-      "tasks": 18,
-      "bySubject": {
-        "math": 16,
-        "world": 2
+        "math": 21
       }
     },
     {
@@ -541,23 +582,6 @@
       }
     },
     {
-      "lemma": "figūra",
-      "pos": "noun",
-      "ru": "фигура",
-      "en": "shape",
-      "forms": [
-        "figūra",
-        "figūras",
-        "figūros",
-        "figūrą",
-        "figūrų"
-      ],
-      "tasks": 14,
-      "bySubject": {
-        "math": 14
-      }
-    },
-    {
       "lemma": "jis",
       "pos": "pron",
       "ru": "он",
@@ -567,10 +591,45 @@
         "jis",
         "jo"
       ],
+      "tasks": 14,
+      "bySubject": {
+        "math": 13,
+        "world": 1
+      }
+    },
+    {
+      "lemma": "kvadratas",
+      "pos": "noun",
+      "ru": "квадрат",
+      "en": "square",
+      "forms": [
+        "kvadratas",
+        "kvadrato",
+        "kvadratą",
+        "kvadratų"
+      ],
       "tasks": 13,
       "bySubject": {
-        "math": 12,
-        "world": 1
+        "math": 13
+      }
+    },
+    {
+      "lemma": "langelis",
+      "pos": "noun",
+      "ru": "клетка, окошко, окошко",
+      "en": "box",
+      "forms": [
+        "langeliai",
+        "langeliais",
+        "langeliams",
+        "langelius",
+        "langelių",
+        "langelyje",
+        "langelį"
+      ],
+      "tasks": 13,
+      "bySubject": {
+        "math": 13
       }
     },
     {
@@ -604,22 +663,6 @@
       }
     },
     {
-      "lemma": "stačiakampis",
-      "pos": "noun",
-      "ru": "прямоугольник",
-      "en": "rectangle",
-      "forms": [
-        "stačiakampio",
-        "stačiakampis",
-        "stačiakampių",
-        "stačiakampį"
-      ],
-      "tasks": 12,
-      "bySubject": {
-        "math": 12
-      }
-    },
-    {
       "lemma": "veiksmažodis",
       "pos": "noun",
       "ru": "глагол",
@@ -638,18 +681,67 @@
       }
     },
     {
-      "lemma": "kvadratas",
+      "lemma": "plotis",
       "pos": "noun",
-      "ru": "квадрат",
-      "en": "square",
+      "ru": "ширина",
+      "en": "width",
       "forms": [
-        "kvadratas",
-        "kvadrato",
-        "kvadratų"
+        "plotis",
+        "plotį",
+        "pločio"
       ],
-      "tasks": 11,
+      "tasks": 12,
       "bySubject": {
-        "math": 11
+        "math": 12
+      }
+    },
+    {
+      "lemma": "lygus",
+      "pos": "adj",
+      "ru": "равный",
+      "en": "equal",
+      "forms": [
+        "lygi",
+        "lygias",
+        "lygios",
+        "lygius",
+        "lygus"
+      ],
+      "tasks": 12,
+      "bySubject": {
+        "math": 12
+      }
+    },
+    {
+      "lemma": "pats",
+      "pos": "pron",
+      "ru": "сам, тот же",
+      "en": "same",
+      "forms": [
+        "pat",
+        "patį",
+        "pačia",
+        "pačiu"
+      ],
+      "tasks": 12,
+      "bySubject": {
+        "math": 12
+      }
+    },
+    {
+      "lemma": "teisingas",
+      "pos": "adj",
+      "ru": "правильный",
+      "en": "correct",
+      "forms": [
+        "teisingos",
+        "teisingus",
+        "teisingą"
+      ],
+      "tasks": 12,
+      "bySubject": {
+        "math": 10,
+        "world": 2
       }
     },
     {
@@ -670,15 +762,47 @@
       }
     },
     {
-      "lemma": "pats",
-      "pos": "pron",
-      "ru": "сам, тот же",
-      "en": "same",
+      "lemma": "paveikslėlis",
+      "pos": "noun",
+      "ru": "картинка",
+      "en": "picture",
       "forms": [
-        "pat",
-        "patį",
-        "pačia",
-        "pačiu"
+        "paveikslėliai",
+        "paveikslėliais",
+        "paveikslėliu",
+        "paveikslėliui",
+        "paveikslėlius",
+        "paveikslėlyje",
+        "paveikslėlį"
+      ],
+      "tasks": 11,
+      "bySubject": {
+        "lithuanian": 1,
+        "math": 9,
+        "world": 1
+      }
+    },
+    {
+      "lemma": "jei",
+      "pos": "conj",
+      "ru": "если",
+      "en": "if",
+      "forms": [
+        "jei"
+      ],
+      "tasks": 11,
+      "bySubject": {
+        "math": 11
+      }
+    },
+    {
+      "lemma": "perimetras",
+      "pos": "noun",
+      "ru": "периметр",
+      "en": "perimeter",
+      "forms": [
+        "perimetras",
+        "perimetrą"
       ],
       "tasks": 11,
       "bySubject": {
@@ -732,24 +856,32 @@
       }
     },
     {
-      "lemma": "paveikslėlis",
+      "lemma": "forma",
       "pos": "noun",
-      "ru": "картинка",
-      "en": "picture",
+      "ru": "форма",
+      "en": "shape",
       "forms": [
-        "paveikslėliai",
-        "paveikslėliais",
-        "paveikslėliu",
-        "paveikslėliui",
-        "paveikslėlius",
-        "paveikslėlyje",
-        "paveikslėlį"
+        "formos"
+      ],
+      "tasks": 10,
+      "bySubject": {
+        "math": 10
+      }
+    },
+    {
+      "lemma": "kartas",
+      "pos": "noun",
+      "ru": "раз",
+      "en": "time",
+      "forms": [
+        "kartus",
+        "kartą",
+        "kartų"
       ],
       "tasks": 10,
       "bySubject": {
         "lithuanian": 1,
-        "math": 8,
-        "world": 1
+        "math": 9
       }
     },
     {
@@ -770,16 +902,13 @@
       }
     },
     {
-      "lemma": "lygus",
-      "pos": "adj",
-      "ru": "равный",
-      "en": "equal",
+      "lemma": "kraštinė",
+      "pos": "noun",
+      "ru": "сторона",
+      "en": "side",
       "forms": [
-        "lygi",
-        "lygias",
-        "lygios",
-        "lygius",
-        "lygus"
+        "kraštinių",
+        "kraštinės"
       ],
       "tasks": 10,
       "bySubject": {
@@ -804,20 +933,6 @@
       "bySubject": {
         "math": 9,
         "world": 1
-      }
-    },
-    {
-      "lemma": "perimetras",
-      "pos": "noun",
-      "ru": "периметр",
-      "en": "perimeter",
-      "forms": [
-        "perimetras",
-        "perimetrą"
-      ],
-      "tasks": 10,
-      "bySubject": {
-        "math": 10
       }
     },
     {
@@ -888,64 +1003,6 @@
       "tasks": 9,
       "bySubject": {
         "math": 9
-      }
-    },
-    {
-      "lemma": "forma",
-      "pos": "noun",
-      "ru": "форма",
-      "en": "shape",
-      "forms": [
-        "formos"
-      ],
-      "tasks": 9,
-      "bySubject": {
-        "math": 9
-      }
-    },
-    {
-      "lemma": "kartas",
-      "pos": "noun",
-      "ru": "раз",
-      "en": "time",
-      "forms": [
-        "kartus",
-        "kartą",
-        "kartų"
-      ],
-      "tasks": 9,
-      "bySubject": {
-        "lithuanian": 1,
-        "math": 8
-      }
-    },
-    {
-      "lemma": "jei",
-      "pos": "conj",
-      "ru": "если",
-      "en": "if",
-      "forms": [
-        "jei"
-      ],
-      "tasks": 9,
-      "bySubject": {
-        "math": 9
-      }
-    },
-    {
-      "lemma": "teisingas",
-      "pos": "adj",
-      "ru": "правильный",
-      "en": "correct",
-      "forms": [
-        "teisingos",
-        "teisingus",
-        "teisingą"
-      ],
-      "tasks": 9,
-      "bySubject": {
-        "math": 7,
-        "world": 2
       }
     },
     {
@@ -1051,20 +1108,6 @@
       }
     },
     {
-      "lemma": "kraštinė",
-      "pos": "noun",
-      "ru": "сторона",
-      "en": "side",
-      "forms": [
-        "kraštinių",
-        "kraštinės"
-      ],
-      "tasks": 8,
-      "bySubject": {
-        "math": 8
-      }
-    },
-    {
       "lemma": "turėti",
       "pos": "verb",
       "ru": "иметь, быть должным",
@@ -1078,6 +1121,22 @@
       "bySubject": {
         "math": 5,
         "world": 3
+      }
+    },
+    {
+      "lemma": "vienodas",
+      "pos": "adj",
+      "ru": "одинаковый",
+      "en": "identical",
+      "forms": [
+        "vienodas",
+        "vienodi",
+        "vienodą",
+        "vienodų"
+      ],
+      "tasks": 8,
+      "bySubject": {
+        "math": 8
       }
     },
     {
@@ -1140,6 +1199,36 @@
       }
     },
     {
+      "lemma": "tas",
+      "pos": "pron",
+      "ru": "тот",
+      "en": "that",
+      "forms": [
+        "ta",
+        "tam",
+        "tuo",
+        "tą"
+      ],
+      "tasks": 7,
+      "bySubject": {
+        "math": 6,
+        "world": 1
+      }
+    },
+    {
+      "lemma": "užimti",
+      "pos": "verb",
+      "ru": "занимать",
+      "en": "take up",
+      "forms": [
+        "užima"
+      ],
+      "tasks": 7,
+      "bySubject": {
+        "math": 7
+      }
+    },
+    {
       "lemma": "likti",
       "pos": "verb",
       "ru": "остаться",
@@ -1149,6 +1238,21 @@
         "likusi",
         "likusių",
         "likę"
+      ],
+      "tasks": 7,
+      "bySubject": {
+        "math": 7
+      }
+    },
+    {
+      "lemma": "nubraižyti",
+      "pos": "verb",
+      "ru": "начертить",
+      "en": "draw",
+      "forms": [
+        "nubraižyk",
+        "nubraižyti",
+        "nubraižė"
       ],
       "tasks": 7,
       "bySubject": {
@@ -1189,19 +1293,36 @@
       }
     },
     {
-      "lemma": "vienodas",
-      "pos": "adj",
-      "ru": "одинаковый",
-      "en": "identical",
+      "lemma": "vienetas",
+      "pos": "noun",
+      "ru": "единица",
+      "en": "unit",
       "forms": [
-        "vienodas",
-        "vienodi",
-        "vienodą",
-        "vienodų"
+        "vienetai",
+        "vienetais",
+        "vienetus",
+        "vienetų"
       ],
       "tasks": 7,
       "bySubject": {
         "math": 7
+      }
+    },
+    {
+      "lemma": "metras",
+      "pos": "noun",
+      "ru": "метр",
+      "en": "metre",
+      "forms": [
+        "metrai",
+        "metrais",
+        "metro",
+        "metrus",
+        "metrų"
+      ],
+      "tasks": 6,
+      "bySubject": {
+        "math": 6
       }
     },
     {
@@ -1249,6 +1370,20 @@
       }
     },
     {
+      "lemma": "du",
+      "pos": "num",
+      "ru": "два",
+      "en": "two",
+      "forms": [
+        "du",
+        "dviejų"
+      ],
+      "tasks": 6,
+      "bySubject": {
+        "math": 6
+      }
+    },
+    {
       "lemma": "kas",
       "pos": "pron",
       "ru": "кто, что",
@@ -1281,6 +1416,20 @@
       }
     },
     {
+      "lemma": "metas",
+      "pos": "noun",
+      "ru": "время",
+      "en": "time",
+      "forms": [
+        "metu"
+      ],
+      "tasks": 6,
+      "bySubject": {
+        "math": 5,
+        "world": 1
+      }
+    },
+    {
       "lemma": "sakinys",
       "pos": "noun",
       "ru": "предложение",
@@ -1294,23 +1443,6 @@
       "bySubject": {
         "lithuanian": 5,
         "math": 1
-      }
-    },
-    {
-      "lemma": "tas",
-      "pos": "pron",
-      "ru": "тот",
-      "en": "that",
-      "forms": [
-        "ta",
-        "tam",
-        "tuo",
-        "tą"
-      ],
-      "tasks": 6,
-      "bySubject": {
-        "math": 5,
-        "world": 1
       }
     },
     {
@@ -1344,20 +1476,6 @@
       }
     },
     {
-      "lemma": "plotis",
-      "pos": "noun",
-      "ru": "ширина",
-      "en": "width",
-      "forms": [
-        "plotis",
-        "plotį"
-      ],
-      "tasks": 6,
-      "bySubject": {
-        "math": 6
-      }
-    },
-    {
       "lemma": "remtis",
       "pos": "verb",
       "ru": "опираться",
@@ -1365,6 +1483,22 @@
       "forms": [
         "remdamasis",
         "remkis"
+      ],
+      "tasks": 6,
+      "bySubject": {
+        "math": 6
+      }
+    },
+    {
+      "lemma": "suma",
+      "pos": "noun",
+      "ru": "сумма",
+      "en": "sum",
+      "forms": [
+        "suma",
+        "sumai",
+        "sumos",
+        "sumą"
       ],
       "tasks": 6,
       "bySubject": {
@@ -1478,13 +1612,13 @@
       }
     },
     {
-      "lemma": "du",
-      "pos": "num",
-      "ru": "два",
-      "en": "two",
+      "lemma": "kaina",
+      "pos": "noun",
+      "ru": "цена",
+      "en": "price",
       "forms": [
-        "du",
-        "dviejų"
+        "kaina",
+        "kainą"
       ],
       "tasks": 5,
       "bySubject": {
@@ -1492,32 +1626,22 @@
       }
     },
     {
-      "lemma": "metas",
+      "lemma": "kortelė",
       "pos": "noun",
-      "ru": "время",
-      "en": "time",
+      "ru": "карточка",
+      "en": "card",
       "forms": [
-        "metu"
+        "kortele",
+        "korteles",
+        "kortelėje",
+        "kortelėmis",
+        "kortelės",
+        "kortelę"
       ],
       "tasks": 5,
       "bySubject": {
-        "math": 4,
-        "world": 1
-      }
-    },
-    {
-      "lemma": "metras",
-      "pos": "noun",
-      "ru": "метр",
-      "en": "metre",
-      "forms": [
-        "metrai",
-        "metrais",
-        "metrų"
-      ],
-      "tasks": 5,
-      "bySubject": {
-        "math": 5
+        "lithuanian": 1,
+        "math": 4
       }
     },
     {
@@ -1528,19 +1652,6 @@
       "forms": [
         "sužinok",
         "sužinosi"
-      ],
-      "tasks": 5,
-      "bySubject": {
-        "math": 5
-      }
-    },
-    {
-      "lemma": "užimti",
-      "pos": "verb",
-      "ru": "занимать",
-      "en": "take up",
-      "forms": [
-        "užima"
       ],
       "tasks": 5,
       "bySubject": {
@@ -1609,15 +1720,15 @@
       }
     },
     {
-      "lemma": "langelis",
-      "pos": "noun",
-      "ru": "клетка, окошко, окошко",
-      "en": "box",
+      "lemma": "kvadratinis",
+      "pos": "adj",
+      "ru": "квадратный",
+      "en": "square",
       "forms": [
-        "langelius",
-        "langelių",
-        "langelyje",
-        "langelį"
+        "kvadratiniais",
+        "kvadratinio",
+        "kvadratinėmis",
+        "kvadratinės"
       ],
       "tasks": 5,
       "bySubject": {
@@ -1698,22 +1809,6 @@
       }
     },
     {
-      "lemma": "suma",
-      "pos": "noun",
-      "ru": "сумма",
-      "en": "sum",
-      "forms": [
-        "suma",
-        "sumai",
-        "sumos",
-        "sumą"
-      ],
-      "tasks": 5,
-      "bySubject": {
-        "math": 5
-      }
-    },
-    {
       "lemma": "tai",
       "pos": "pron",
       "ru": "это",
@@ -1735,21 +1830,6 @@
       "forms": [
         "užduotis",
         "užduotį"
-      ],
-      "tasks": 5,
-      "bySubject": {
-        "math": 5
-      }
-    },
-    {
-      "lemma": "vienetas",
-      "pos": "noun",
-      "ru": "единица",
-      "en": "unit",
-      "forms": [
-        "vienetai",
-        "vienetus",
-        "vienetų"
       ],
       "tasks": 5,
       "bySubject": {
@@ -1785,6 +1865,22 @@
       "bySubject": {
         "math": 3,
         "world": 1
+      }
+    },
+    {
+      "lemma": "aikštelė",
+      "pos": "noun",
+      "ru": "площадка",
+      "en": "playground",
+      "forms": [
+        "aikštelių",
+        "aikštelė",
+        "aikštelėje",
+        "aikštelės"
+      ],
+      "tasks": 4,
+      "bySubject": {
+        "math": 4
       }
     },
     {
@@ -1831,38 +1927,6 @@
       }
     },
     {
-      "lemma": "kaina",
-      "pos": "noun",
-      "ru": "цена",
-      "en": "price",
-      "forms": [
-        "kaina",
-        "kainą"
-      ],
-      "tasks": 4,
-      "bySubject": {
-        "math": 4
-      }
-    },
-    {
-      "lemma": "kortelė",
-      "pos": "noun",
-      "ru": "карточка",
-      "en": "card",
-      "forms": [
-        "kortele",
-        "korteles",
-        "kortelėje",
-        "kortelės",
-        "kortelę"
-      ],
-      "tasks": 4,
-      "bySubject": {
-        "lithuanian": 1,
-        "math": 3
-      }
-    },
-    {
       "lemma": "lentelė",
       "pos": "noun",
       "ru": "таблица",
@@ -1892,12 +1956,38 @@
       }
     },
     {
+      "lemma": "surašyti",
+      "pos": "verb",
+      "ru": "записать (по порядку)",
+      "en": "list",
+      "forms": [
+        "surašyk"
+      ],
+      "tasks": 4,
+      "bySubject": {
+        "math": 4
+      }
+    },
+    {
       "lemma": "tarp",
       "pos": "prep",
       "ru": "между",
       "en": "between",
       "forms": [
         "tarp"
+      ],
+      "tasks": 4,
+      "bySubject": {
+        "math": 4
+      }
+    },
+    {
+      "lemma": "tvarka",
+      "pos": "noun",
+      "ru": "порядок",
+      "en": "order",
+      "forms": [
+        "tvarka"
       ],
       "tasks": 4,
       "bySubject": {
@@ -1920,6 +2010,33 @@
       }
     },
     {
+      "lemma": "ant",
+      "pos": "prep",
+      "ru": "на",
+      "en": "on",
+      "forms": [
+        "ant"
+      ],
+      "tasks": 4,
+      "bySubject": {
+        "math": 3,
+        "world": 1
+      }
+    },
+    {
+      "lemma": "centimetras",
+      "pos": "noun",
+      "ru": "сантиметр",
+      "en": "centimetre",
+      "forms": [
+        "centimetrais"
+      ],
+      "tasks": 4,
+      "bySubject": {
+        "math": 4
+      }
+    },
+    {
       "lemma": "dar",
       "pos": "adv",
       "ru": "ещё",
@@ -1933,6 +2050,21 @@
       }
     },
     {
+      "lemma": "daug",
+      "pos": "adv",
+      "ru": "много",
+      "en": "much, many",
+      "forms": [
+        "daug",
+        "daugiausia"
+      ],
+      "tasks": 4,
+      "bySubject": {
+        "lithuanian": 1,
+        "math": 3
+      }
+    },
+    {
       "lemma": "dviveiksmis",
       "pos": "adj",
       "ru": "в два действия",
@@ -1940,6 +2072,20 @@
       "forms": [
         "dviveiksmiu",
         "dviveiksmį"
+      ],
+      "tasks": 4,
+      "bySubject": {
+        "math": 4
+      }
+    },
+    {
+      "lemma": "euras",
+      "pos": "noun",
+      "ru": "евро",
+      "en": "euro",
+      "forms": [
+        "eurus",
+        "eurų"
       ],
       "tasks": 4,
       "bySubject": {
@@ -1985,20 +2131,6 @@
       "forms": [
         "kubelio",
         "kubelių"
-      ],
-      "tasks": 4,
-      "bySubject": {
-        "math": 4
-      }
-    },
-    {
-      "lemma": "nubraižyti",
-      "pos": "verb",
-      "ru": "начертить",
-      "en": "draw",
-      "forms": [
-        "nubraižyk",
-        "nubraižė"
       ],
       "tasks": 4,
       "bySubject": {
@@ -2152,13 +2284,14 @@
       }
     },
     {
-      "lemma": "aikštelė",
+      "lemma": "automobilis",
       "pos": "noun",
-      "ru": "площадка",
-      "en": "playground",
+      "ru": "машина",
+      "en": "car",
       "forms": [
-        "aikštelių",
-        "aikštelės"
+        "automobilio",
+        "automobilių",
+        "automobilį"
       ],
       "tasks": 3,
       "bySubject": {
@@ -2294,16 +2427,19 @@
       }
     },
     {
-      "lemma": "surašyti",
+      "lemma": "skirti",
       "pos": "verb",
-      "ru": "записать (по порядку)",
-      "en": "list",
+      "ru": "выделить, присуждать, отводить, выделять",
+      "en": "allot, set aside, award",
       "forms": [
-        "surašyk"
+        "skiria",
+        "skiriama",
+        "skyrė"
       ],
       "tasks": 3,
       "bySubject": {
-        "math": 3
+        "math": 2,
+        "world": 1
       }
     },
     {
@@ -2314,19 +2450,6 @@
       "forms": [
         "šimtai",
         "šimtų"
-      ],
-      "tasks": 3,
-      "bySubject": {
-        "math": 3
-      }
-    },
-    {
-      "lemma": "tvarka",
-      "pos": "noun",
-      "ru": "порядок",
-      "en": "order",
-      "forms": [
-        "tvarka"
       ],
       "tasks": 3,
       "bySubject": {
@@ -2418,21 +2541,6 @@
       }
     },
     {
-      "lemma": "daug",
-      "pos": "adv",
-      "ru": "много",
-      "en": "much, many",
-      "forms": [
-        "daug",
-        "daugiausia"
-      ],
-      "tasks": 3,
-      "bySubject": {
-        "lithuanian": 1,
-        "math": 2
-      }
-    },
-    {
       "lemma": "dažninis",
       "pos": "adj",
       "ru": "многократный",
@@ -2504,17 +2612,18 @@
       }
     },
     {
-      "lemma": "euras",
-      "pos": "noun",
-      "ru": "евро",
-      "en": "euro",
+      "lemma": "galėti",
+      "pos": "verb",
+      "ru": "мочь",
+      "en": "can",
       "forms": [
-        "eurus",
-        "eurų"
+        "gali",
+        "galėtum"
       ],
       "tasks": 3,
       "bySubject": {
-        "math": 3
+        "math": 2,
+        "world": 1
       }
     },
     {
@@ -2566,6 +2675,19 @@
       "forms": [
         "lygiašonio",
         "lygiašonį"
+      ],
+      "tasks": 3,
+      "bySubject": {
+        "math": 3
+      }
+    },
+    {
+      "lemma": "mažėjimas",
+      "pos": "noun",
+      "ru": "убывание",
+      "en": "decrease",
+      "forms": [
+        "mažėjimo"
       ],
       "tasks": 3,
       "bySubject": {
@@ -2632,6 +2754,34 @@
       }
     },
     {
+      "lemma": "padidinti",
+      "pos": "verb",
+      "ru": "увеличить",
+      "en": "increase",
+      "forms": [
+        "padidink",
+        "padidinsime",
+        "padidintum"
+      ],
+      "tasks": 3,
+      "bySubject": {
+        "math": 3
+      }
+    },
+    {
+      "lemma": "pagal",
+      "pos": "prep",
+      "ru": "по",
+      "en": "according to",
+      "forms": [
+        "pagal"
+      ],
+      "tasks": 3,
+      "bySubject": {
+        "math": 3
+      }
+    },
+    {
       "lemma": "pareiga",
       "pos": "noun",
       "ru": "обязанность",
@@ -2643,6 +2793,20 @@
       "tasks": 3,
       "bySubject": {
         "world": 3
+      }
+    },
+    {
+      "lemma": "pavadinimas",
+      "pos": "noun",
+      "ru": "название",
+      "en": "name",
+      "forms": [
+        "pavadinimus"
+      ],
+      "tasks": 3,
+      "bySubject": {
+        "math": 2,
+        "world": 1
       }
     },
     {
@@ -2718,6 +2882,21 @@
       }
     },
     {
+      "lemma": "rasti",
+      "pos": "verb",
+      "ru": "найти",
+      "en": "find",
+      "forms": [
+        "rask",
+        "surask"
+      ],
+      "tasks": 3,
+      "bySubject": {
+        "lithuanian": 1,
+        "math": 2
+      }
+    },
+    {
       "lemma": "seimas",
       "pos": "noun",
       "ru": "Сейм",
@@ -2730,6 +2909,20 @@
       "tasks": 3,
       "bySubject": {
         "world": 3
+      }
+    },
+    {
+      "lemma": "spalva",
+      "pos": "noun",
+      "ru": "цвет",
+      "en": "colour",
+      "forms": [
+        "spalvos",
+        "spalvų"
+      ],
+      "tasks": 3,
+      "bySubject": {
+        "math": 3
       }
     },
     {
@@ -2964,6 +3157,21 @@
       }
     },
     {
+      "lemma": "danga",
+      "pos": "noun",
+      "ru": "покрытие",
+      "en": "covering",
+      "forms": [
+        "danga",
+        "dangai",
+        "dangos"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
       "lemma": "daržas",
       "pos": "noun",
       "ru": "огород",
@@ -3151,6 +3359,34 @@
       }
     },
     {
+      "lemma": "kambarys",
+      "pos": "noun",
+      "ru": "комната",
+      "en": "room",
+      "forms": [
+        "kambario"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
+      "lemma": "kilimas",
+      "pos": "noun",
+      "ru": "ковёр",
+      "en": "carpet, rug",
+      "forms": [
+        "kilimai",
+        "kilimas",
+        "kilimo"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
       "lemma": "kubas",
       "pos": "noun",
       "ru": "куб",
@@ -3249,6 +3485,19 @@
       }
     },
     {
+      "lemma": "popierius",
+      "pos": "noun",
+      "ru": "бумага",
+      "en": "paper",
+      "forms": [
+        "popieriaus"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
       "lemma": "privalėti",
       "pos": "verb",
       "ru": "быть обязанным",
@@ -3278,6 +3527,20 @@
       }
     },
     {
+      "lemma": "sąsiuvinis",
+      "pos": "noun",
+      "ru": "тетрадь",
+      "en": "notebook",
+      "forms": [
+        "sąsiuvinio",
+        "sąsiuvinius"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
       "lemma": "siunta",
       "pos": "noun",
       "ru": "партия, посылка",
@@ -3289,21 +3552,6 @@
       "tasks": 2,
       "bySubject": {
         "math": 2
-      }
-    },
-    {
-      "lemma": "skirti",
-      "pos": "verb",
-      "ru": "выделить, присуждать",
-      "en": "set aside, award",
-      "forms": [
-        "skiria",
-        "skyrė"
-      ],
-      "tasks": 2,
-      "bySubject": {
-        "math": 1,
-        "world": 1
       }
     },
     {
@@ -3420,20 +3668,6 @@
       }
     },
     {
-      "lemma": "ant",
-      "pos": "prep",
-      "ru": "на",
-      "en": "on",
-      "forms": [
-        "ant"
-      ],
-      "tasks": 2,
-      "bySubject": {
-        "math": 1,
-        "world": 1
-      }
-    },
-    {
       "lemma": "apibraukti",
       "pos": "verb",
       "ru": "обвести",
@@ -3475,19 +3709,6 @@
       }
     },
     {
-      "lemma": "automobilis",
-      "pos": "noun",
-      "ru": "машина",
-      "en": "car",
-      "forms": [
-        "automobilį"
-      ],
-      "tasks": 2,
-      "bySubject": {
-        "math": 2
-      }
-    },
-    {
       "lemma": "bei",
       "pos": "conj",
       "ru": "и, а также",
@@ -3501,16 +3722,17 @@
       }
     },
     {
-      "lemma": "centimetras",
-      "pos": "noun",
-      "ru": "сантиметр",
-      "en": "centimetre",
+      "lemma": "bendras",
+      "pos": "adj",
+      "ru": "общий",
+      "en": "joint",
       "forms": [
-        "centimetrais"
+        "bendrą"
       ],
       "tasks": 2,
       "bySubject": {
-        "math": 2
+        "math": 1,
+        "world": 1
       }
     },
     {
@@ -3746,6 +3968,20 @@
       }
     },
     {
+      "lemma": "kainuoti",
+      "pos": "verb",
+      "ru": "стоить",
+      "en": "cost",
+      "forms": [
+        "kainavo",
+        "kainuoja"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
       "lemma": "kelionė",
       "pos": "noun",
       "ru": "поездка, путешествие",
@@ -3753,6 +3989,32 @@
       "forms": [
         "kelionių",
         "kelionės"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
+      "lemma": "ketinti",
+      "pos": "verb",
+      "ru": "собираться",
+      "en": "intend",
+      "forms": [
+        "ketina"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
+      "lemma": "keturi",
+      "pos": "num",
+      "ru": "четыре",
+      "en": "four",
+      "forms": [
+        "keturi"
       ],
       "tasks": 2,
       "bySubject": {
@@ -3814,6 +4076,19 @@
       }
     },
     {
+      "lemma": "matavimas",
+      "pos": "noun",
+      "ru": "измерение",
+      "en": "measurement",
+      "forms": [
+        "matavimo"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
       "lemma": "matinis",
       "pos": "adj",
       "ru": "именованный (с единицами)",
@@ -3828,13 +4103,13 @@
       }
     },
     {
-      "lemma": "mažas",
-      "pos": "adj",
-      "ru": "маленький",
-      "en": "small",
+      "lemma": "matuoti",
+      "pos": "verb",
+      "ru": "измерять",
+      "en": "measure",
       "forms": [
-        "mažesnis",
-        "mažesniu"
+        "matuojamas",
+        "matuosime"
       ],
       "tasks": 2,
       "bySubject": {
@@ -3842,12 +4117,13 @@
       }
     },
     {
-      "lemma": "mažėjimas",
-      "pos": "noun",
-      "ru": "убывание",
-      "en": "decrease",
+      "lemma": "mažas",
+      "pos": "adj",
+      "ru": "маленький",
+      "en": "small",
       "forms": [
-        "mažėjimo"
+        "mažesnis",
+        "mažesniu"
       ],
       "tasks": 2,
       "bySubject": {
@@ -3910,6 +4186,20 @@
       }
     },
     {
+      "lemma": "nupiešti",
+      "pos": "verb",
+      "ru": "нарисовать",
+      "en": "draw",
+      "forms": [
+        "nupiešk",
+        "nupiešto"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
       "lemma": "nuspalvinti",
       "pos": "verb",
       "ru": "закрасить",
@@ -3938,33 +4228,6 @@
       }
     },
     {
-      "lemma": "padidinti",
-      "pos": "verb",
-      "ru": "увеличить",
-      "en": "increase",
-      "forms": [
-        "padidink",
-        "padidintum"
-      ],
-      "tasks": 2,
-      "bySubject": {
-        "math": 2
-      }
-    },
-    {
-      "lemma": "pagal",
-      "pos": "prep",
-      "ru": "по",
-      "en": "according to",
-      "forms": [
-        "pagal"
-      ],
-      "tasks": 2,
-      "bySubject": {
-        "math": 2
-      }
-    },
-    {
       "lemma": "pagrindinis",
       "pos": "adj",
       "ru": "основной",
@@ -3977,6 +4240,32 @@
       "bySubject": {
         "math": 1,
         "world": 1
+      }
+    },
+    {
+      "lemma": "palyginti",
+      "pos": "verb",
+      "ru": "сравнить",
+      "en": "compare",
+      "forms": [
+        "palygink"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
+      "lemma": "panaudoti",
+      "pos": "verb",
+      "ru": "использовать",
+      "en": "use",
+      "forms": [
+        "panaudojo"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
       }
     },
     {
@@ -4021,20 +4310,6 @@
       }
     },
     {
-      "lemma": "pavadinimas",
-      "pos": "noun",
-      "ru": "название",
-      "en": "name",
-      "forms": [
-        "pavadinimus"
-      ],
-      "tasks": 2,
-      "bySubject": {
-        "math": 1,
-        "world": 1
-      }
-    },
-    {
       "lemma": "pažintinis",
       "pos": "adj",
       "ru": "познавательный",
@@ -4042,6 +4317,20 @@
       "forms": [
         "pažintinio",
         "pažintiniu"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
+      }
+    },
+    {
+      "lemma": "piešinys",
+      "pos": "noun",
+      "ru": "рисунок",
+      "en": "picture",
+      "forms": [
+        "piešinių",
+        "piešinį"
       ],
       "tasks": 2,
       "bySubject": {
@@ -4059,6 +4348,20 @@
       "tasks": 2,
       "bySubject": {
         "world": 2
+      }
+    },
+    {
+      "lemma": "pirkti",
+      "pos": "verb",
+      "ru": "покупать",
+      "en": "buy",
+      "forms": [
+        "pirkau",
+        "pirko"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "math": 2
       }
     },
     {
@@ -4115,21 +4418,6 @@
       "tasks": 2,
       "bySubject": {
         "math": 2
-      }
-    },
-    {
-      "lemma": "rasti",
-      "pos": "verb",
-      "ru": "найти",
-      "en": "find",
-      "forms": [
-        "rask",
-        "surask"
-      ],
-      "tasks": 2,
-      "bySubject": {
-        "lithuanian": 1,
-        "math": 1
       }
     },
     {
@@ -4245,12 +4533,13 @@
       }
     },
     {
-      "lemma": "spalva",
-      "pos": "noun",
-      "ru": "цвет",
-      "en": "colour",
+      "lemma": "stačiakampis",
+      "pos": "adj",
+      "ru": "прямоугольный",
+      "en": "rectangular",
       "forms": [
-        "spalvos"
+        "stačiakampė",
+        "stačiakampės"
       ],
       "tasks": 2,
       "bySubject": {
@@ -4586,6 +4875,21 @@
       "en": "run",
       "forms": [
         "bėgau"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
+      "lemma": "grindys",
+      "pos": "noun",
+      "ru": "пол",
+      "en": "floor",
+      "forms": [
+        "grindims",
+        "grindis",
+        "grindų"
       ],
       "tasks": 1,
       "bySubject": {
@@ -4964,20 +5268,6 @@
       }
     },
     {
-      "lemma": "danga",
-      "pos": "noun",
-      "ru": "покрытие",
-      "en": "covering",
-      "forms": [
-        "dangai",
-        "dangos"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
       "lemma": "daržovė",
       "pos": "noun",
       "ru": "овощ",
@@ -5121,6 +5411,20 @@
       }
     },
     {
+      "lemma": "iškloti",
+      "pos": "verb",
+      "ru": "выложить",
+      "en": "lay",
+      "forms": [
+        "išklojo",
+        "iškloti"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
       "lemma": "išrinkti",
       "pos": "verb",
       "ru": "избрать",
@@ -5141,6 +5445,19 @@
       "forms": [
         "išspaudė",
         "išspaus"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
+      "lemma": "kartonas",
+      "pos": "noun",
+      "ru": "картон",
+      "en": "cardboard",
+      "forms": [
+        "kartono"
       ],
       "tasks": 1,
       "bySubject": {
@@ -5189,13 +5506,13 @@
       }
     },
     {
-      "lemma": "kilimas",
-      "pos": "noun",
-      "ru": "ковёр",
+      "lemma": "kiliminis",
+      "pos": "adj",
+      "ru": "ковровый",
       "en": "carpet",
       "forms": [
-        "kilimai",
-        "kilimo"
+        "kiliminė",
+        "kiliminės"
       ],
       "tasks": 1,
       "bySubject": {
@@ -5289,6 +5606,19 @@
       "en": "fabric",
       "forms": [
         "medžiagos"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
+      "lemma": "mėlynas",
+      "pos": "adj",
+      "ru": "синий",
+      "en": "blue",
+      "forms": [
+        "mėlyno"
       ],
       "tasks": 1,
       "bySubject": {
@@ -5444,12 +5774,13 @@
       }
     },
     {
-      "lemma": "popierius",
+      "lemma": "plytelė",
       "pos": "noun",
-      "ru": "бумага",
-      "en": "paper",
+      "ru": "плитка",
+      "en": "tile",
       "forms": [
-        "popieriaus"
+        "plytelių",
+        "plytelėmis"
       ],
       "tasks": 1,
       "bySubject": {
@@ -5544,20 +5875,6 @@
       "en": "set",
       "forms": [
         "rinkinį"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
-      "lemma": "sąsiuvinis",
-      "pos": "noun",
-      "ru": "тетрадь",
-      "en": "notebook",
-      "forms": [
-        "sąsiuvinio",
-        "sąsiuvinius"
       ],
       "tasks": 1,
       "bySubject": {
@@ -6157,19 +6474,6 @@
       }
     },
     {
-      "lemma": "bendras",
-      "pos": "adj",
-      "ru": "общий",
-      "en": "joint",
-      "forms": [
-        "bendrą"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "world": 1
-      }
-    },
-    {
       "lemma": "bendratis",
       "pos": "noun",
       "ru": "неопределённая форма",
@@ -6297,6 +6601,19 @@
       "tasks": 1,
       "bySubject": {
         "lithuanian": 1
+      }
+    },
+    {
+      "lemma": "daiktas",
+      "pos": "noun",
+      "ru": "предмет, вещь",
+      "en": "thing",
+      "forms": [
+        "daiktų"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
       }
     },
     {
@@ -6443,6 +6760,19 @@
       }
     },
     {
+      "lemma": "didžiausias",
+      "pos": "adj",
+      "ru": "самый большой",
+      "en": "biggest",
+      "forms": [
+        "didžiausią"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
       "lemma": "drabužis",
       "pos": "noun",
       "ru": "одежда",
@@ -6573,19 +6903,6 @@
       }
     },
     {
-      "lemma": "galėti",
-      "pos": "verb",
-      "ru": "мочь",
-      "en": "can",
-      "forms": [
-        "galėtum"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "world": 1
-      }
-    },
-    {
       "lemma": "galia",
       "pos": "noun",
       "ru": "сила",
@@ -6622,6 +6939,19 @@
       "tasks": 1,
       "bySubject": {
         "world": 1
+      }
+    },
+    {
+      "lemma": "geltonas",
+      "pos": "adj",
+      "ru": "жёлтый",
+      "en": "yellow",
+      "forms": [
+        "geltonas"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
       }
     },
     {
@@ -6885,6 +7215,19 @@
       }
     },
     {
+      "lemma": "iškirpti",
+      "pos": "verb",
+      "ru": "вырезать",
+      "en": "cut out",
+      "forms": [
+        "iškirpo"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
       "lemma": "išklotinė",
       "pos": "noun",
       "ru": "развёртка",
@@ -7067,19 +7410,6 @@
       }
     },
     {
-      "lemma": "kainuoti",
-      "pos": "verb",
-      "ru": "стоить",
-      "en": "cost",
-      "forms": [
-        "kainuoja"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
       "lemma": "kairė",
       "pos": "noun",
       "ru": "левая сторона",
@@ -7177,32 +7507,6 @@
       "en": "bake",
       "forms": [
         "keps"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
-      "lemma": "ketinti",
-      "pos": "verb",
-      "ru": "собираться",
-      "en": "intend",
-      "forms": [
-        "ketina"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
-      "lemma": "keturi",
-      "pos": "num",
-      "ru": "четыре",
-      "en": "four",
-      "forms": [
-        "keturi"
       ],
       "tasks": 1,
       "bySubject": {
@@ -7431,19 +7735,6 @@
       }
     },
     {
-      "lemma": "kvadratinis",
-      "pos": "adj",
-      "ru": "квадратный",
-      "en": "square",
-      "forms": [
-        "kvadratinės"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
       "lemma": "laukti",
       "pos": "verb",
       "ru": "ждать",
@@ -7593,6 +7884,32 @@
       "en": "mum",
       "forms": [
         "mama"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
+      "lemma": "matematika",
+      "pos": "noun",
+      "ru": "математика",
+      "en": "maths",
+      "forms": [
+        "matematikos"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
+      "lemma": "matyti",
+      "pos": "verb",
+      "ru": "видеть",
+      "en": "see",
+      "forms": [
+        "matomą"
       ],
       "tasks": 1,
       "bySubject": {
@@ -7769,6 +8086,19 @@
       }
     },
     {
+      "lemma": "nelygybė",
+      "pos": "noun",
+      "ru": "неравенство",
+      "en": "inequality",
+      "forms": [
+        "nelygybes"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
       "lemma": "nubrėžti",
       "pos": "verb",
       "ru": "начертить (линию)",
@@ -7818,19 +8148,6 @@
       "tasks": 1,
       "bySubject": {
         "world": 1
-      }
-    },
-    {
-      "lemma": "nupiešti",
-      "pos": "verb",
-      "ru": "нарисовать",
-      "en": "draw",
-      "forms": [
-        "nupiešk"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
       }
     },
     {
@@ -8003,38 +8320,12 @@
       }
     },
     {
-      "lemma": "palyginti",
-      "pos": "verb",
-      "ru": "сравнить",
-      "en": "compare",
-      "forms": [
-        "palygink"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
       "lemma": "pamoka",
       "pos": "noun",
       "ru": "урок",
       "en": "lesson",
       "forms": [
         "pamokas"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
-      "lemma": "panaudoti",
-      "pos": "verb",
-      "ru": "использовать",
-      "en": "use",
-      "forms": [
-        "panaudojo"
       ],
       "tasks": 1,
       "bySubject": {
@@ -8065,6 +8356,19 @@
       "tasks": 1,
       "bySubject": {
         "lithuanian": 1
+      }
+    },
+    {
+      "lemma": "parkavimas",
+      "pos": "noun",
+      "ru": "парковка",
+      "en": "parking",
+      "forms": [
+        "parkavimui"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
       }
     },
     {
@@ -8302,38 +8606,12 @@
       }
     },
     {
-      "lemma": "piešinys",
-      "pos": "noun",
-      "ru": "рисунок",
-      "en": "picture",
-      "forms": [
-        "piešinį"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
       "lemma": "pinti",
       "pos": "verb",
       "ru": "плести",
       "en": "weave",
       "forms": [
         "pinti"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
-      "lemma": "pirkti",
-      "pos": "verb",
-      "ru": "покупать",
-      "en": "buy",
-      "forms": [
-        "pirko"
       ],
       "tasks": 1,
       "bySubject": {
@@ -8464,6 +8742,19 @@
       "en": "belong",
       "forms": [
         "priklauso"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
+      "lemma": "priklijuoti",
+      "pos": "verb",
+      "ru": "приклеить",
+      "en": "glue on",
+      "forms": [
+        "priklijavo"
       ],
       "tasks": 1,
       "bySubject": {
@@ -9056,19 +9347,6 @@
       }
     },
     {
-      "lemma": "stačiakampis",
-      "pos": "adj",
-      "ru": "прямоугольный",
-      "en": "rectangular",
-      "forms": [
-        "stačiakampės"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
       "lemma": "stalčius",
       "pos": "noun",
       "ru": "ящик (стола)",
@@ -9101,6 +9379,32 @@
       "en": "observe",
       "forms": [
         "stebėjo"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
+      "lemma": "stovėjimas",
+      "pos": "noun",
+      "ru": "стоянка",
+      "en": "parking",
+      "forms": [
+        "stovėjimo"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
+      "lemma": "stovėti",
+      "pos": "verb",
+      "ru": "стоять",
+      "en": "stand",
+      "forms": [
+        "stovėti"
       ],
       "tasks": 1,
       "bySubject": {
@@ -9680,6 +9984,32 @@
       }
     },
     {
+      "lemma": "uždengti",
+      "pos": "verb",
+      "ru": "закрыть, накрыть",
+      "en": "cover",
+      "forms": [
+        "uždengė"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
+      "lemma": "uždėti",
+      "pos": "verb",
+      "ru": "положить сверху",
+      "en": "put on",
+      "forms": [
+        "uždėtas"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
+      }
+    },
+    {
       "lemma": "uždirbti",
       "pos": "verb",
       "ru": "заработать",
@@ -9859,6 +10189,19 @@
       "tasks": 1,
       "bySubject": {
         "world": 1
+      }
+    },
+    {
+      "lemma": "vonia",
+      "pos": "noun",
+      "ru": "ванна",
+      "en": "bath",
+      "forms": [
+        "vonios"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "math": 1
       }
     },
     {
