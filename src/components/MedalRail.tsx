@@ -67,7 +67,18 @@ export default function MedalRail({ base, lang, href, rail, names, labels }: Pro
           <a className="medal-rail__head" href={href}>{labels.medals}<span>{of}</span></a>
           <ul>
             {BADGES.map((b) => (
-              <li key={b.id}><a href={`${href}#${b.id}`} title={title(b)} aria-label={title(b)}><Medal badge={b} have={have(b)} /></a></li>
+              <li key={b.id}>
+                <a href={`${href}#${b.id}`} aria-label={title(b)}>
+                  <Medal badge={b} have={have(b)} />
+                  {/* What the medal is for, on hover and keyboard focus (the link label already says it to a screen reader). */}
+                  <span className="medal-tip" aria-hidden="true">
+                    <strong lang="lt">{b.lt}</strong>
+                    <span className="medal-tip__name">{names[b.id].name}</span>
+                    <span>{names[b.id].how}</span>
+                    <span className="medal-tip__have">{Math.min(have(b), b.goal)} / {b.goal}</span>
+                  </span>
+                </a>
+              </li>
             ))}
           </ul>
         </aside>

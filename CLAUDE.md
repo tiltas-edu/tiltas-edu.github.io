@@ -28,6 +28,7 @@ Open-source site (Astro 7 + React islands, GitHub Pages) that helps RU/EN-speaki
 - Use tokens from `src/styles/tokens.css`; no hard-coded colours or sizes in components. Pastel is the default palette; extra palettes (`src/lib/palettes.ts`, picked in the footer) only override `--c-*` tokens in `src/styles/palettes.css`, light block then dark block, and must pass the same AA test.
 - Friendly "soft game" style, no mascot, logo and icons only (`components/icons.ts`, no emoji in UI).
 - Two bands via `data-band` (junior 1–4, senior 5–8); components must not branch on band.
+- Header and footer: the header is sticky (on phones it slides away while scrolling down and returns on scroll up), the footer is pinned as one line on screens at least 52rem wide and 36rem tall. The layout measures them into `--header-h` / `--footer-h`; anything sticky or fixed must stay clear of them (see `.tt__now`, `.medal-news`, `scroll-padding`). Subjects live in the header "Subjects" drop-down (`details` / `summary`, closes on outside click and Escape).
 - Keep WCAG AA contrast (see `/ru/design/`), visible focus, tap targets ≥ 44px, respect reduced motion.
 - Wrong answers: calm hint, never shaming.
 

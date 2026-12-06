@@ -19,6 +19,10 @@ const section = rest.split('/')[0];
 const medalNames = Object.fromEntries(BADGES.map((b) => [b.id, { name: tr[`badge_${b.id}`], how: tr[`badge_${b.id}_how`] }])) as Record<BadgeId, BadgeText>;
 // Set by the Release workflow; the releases page lists what changed in each version.
 const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases';
+// "Subjects" menu in the header: the subject pages, the ones not ready yet greyed out (as on the home page).
+const navSubjects = ['math', 'lithuanian', 'society'] as const;
+const navSoon = ['nature', 'physics'] as const;
+const subjectNow = section === 'asked' ? 'math' : navSubjects.find((id) => id === section);
 // The service worker (scripts/offline.mjs) exists only in the build, not in `astro dev`.
 const offline = import.meta.env.PROD;
 ---
@@ -59,7 +63,17 @@ const offline = import.meta.env.PROD;
         <Logo href={`${base}/${lang}/`} />
         <nav class="nav" aria-label="Main">
           <a class="nav-link" href={`${base}/${lang}/words/`} aria-current={['words', 'glossary', 'my-words'].includes(section) ? 'page' : undefined}><Icon name="book" />{tr.navWords}</a>
-          <a class="nav-link" href={`${base}/${lang}/math/`} aria-current={['math', 'asked'].includes(section) ? 'page' : undefined}><Icon name="math" />{tr.math}</a>
+          <details class="nav-menu" data-nav-menu>
+            <summary class:list={['nav-link', { 'is-current': subjectNow }]}><Icon name="tasks" />{tr.subjects}<span class="nav-menu__chev" aria-hidden="true"></span></summary>
+            <ul class="nav-menu__list">
+              {navSubjects.map((id) => (
+                <li><a href={`${base}/${lang}/${id}/`} aria-current={subjectNow === id ? 'page' : undefined}><Icon name={id} />{tr[id]}</a></li>
+              ))}
+              {navSoon.map((id) => (
+                <li><span class="nav-menu__soon"><Icon name={id} />{tr[id]} <span class="badge">{tr.soon}</span></span></li>
+              ))}
+            </ul>
+          </details>
           <a class="nav-link" href={`${base}/${lang}/links/`} aria-current={section === 'links' ? 'page' : undefined}><Icon name="link" />{tr.links}</a>
         </nav>
         <div class="prefs">
@@ -81,8 +95,8 @@ const offline = import.meta.env.PROD;
     <main class:list={['wrap', { 'wrap--wide': wide }]}><slot /></main>
     <footer class="site-footer">
       <div class="wrap footer-row">
-        <span>{tr.footer} <a href={tr.licenseUrl} rel="license">{tr.contentLicense}</a> · <a href={releasesUrl} title={tr.whatsNew}>v{version}</a></span>
-        <span class="offline-ready" data-offline-ready hidden><Icon name="download" /> {tr.offlineReady}</span>
+        <span class="footer-about"><span class="footer-about__txt">{tr.footer}</span> <a href={tr.licenseUrl} rel="license">{tr.contentLicense}</a> · <a href={releasesUrl} title={tr.whatsNew}>v{version}</a></span>
+        <span class="offline-ready" data-offline-ready hidden title={tr.offlineReady}><Icon name="download" /> <span class="offline-ready__txt">{tr.offlineReady}</span></span>
         <span class="palette-pick">
           <span id="palette-label">{tr.paletteLabel}</span>
           <span class="seg" role="group" aria-labelledby="palette-label">
@@ -95,6 +109,42 @@ const offline = import.meta.env.PROD;
         </span>
       </div>
     </footer>
+    <script is:inline>
+      // Heights of the sticky header and footer as CSS variables: anchors and sticky blocks scroll clear of them.
+      (function () {
+        var root = document.documentElement;
+        function measure() {
+          var h = document.querySelector('.site-header'), f = document.querySelector('.site-footer');
+          if (h) root.style.setProperty('--header-h', h.offsetHeight + 'px');
+          if (f) root.style.setProperty('--footer-h', f.offsetHeight + 'px');
+        }
+        measure();
+        if ('ResizeObserver' in window) {
+          var ro = new ResizeObserver(measure);
+          document.querySelectorAll('.site-header, .site-footer').forEach(function (el) { ro.observe(el); });
+        } else window.addEventListener('resize', measure);
+        // On phones the tall header slides away while reading down and comes back on any scroll up (CSS: .site-header--away).
+        var header = document.querySelector('.site-header'), lastY = window.scrollY;
+        window.addEventListener('scroll', function () {
+          var y = window.scrollY, menuOpen = header && header.querySelector('[data-nav-menu][open]');
+          if (header) header.classList.toggle('site-header--away', y > lastY && y > header.offsetHeight && !menuOpen && !header.contains(document.activeElement));
+          lastY = y;
+        }, { passive: true });
+      })();
+    </script>
+    <script is:inline>
+      // "Subjects" menu: one open at a time, closes on a click outside, on Escape (back to its button) and after a choice.
+      (function () {
+        var menus = document.querySelectorAll('[data-nav-menu]');
+        document.addEventListener('click', function (e) {
+          menus.forEach(function (m) { if (m.open && !m.contains(e.target)) m.open = false; });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+        });
+      })();
+    </script>
     <script is:inline define:vars={{ base, offline }}>
       // Offline: register the service worker; say when the site is saved and when there is no internet.
       (function () {

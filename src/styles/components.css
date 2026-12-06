@@ -1,14 +1,34 @@
 /* ---- Header ---------------------------------------------------------------- */
-.site-header { background: var(--c-surface); border-bottom: var(--border-w) solid var(--c-line); }
+.site-header { background: var(--c-surface); border-bottom: var(--border-w) solid var(--c-line); position: sticky; top: 0; z-index: 8; }
+/* Header always on top, footer pinned on roomy screens; their heights (--header-h, --footer-h) are measured in the layout.
+   A short page still reaches down to the footer. */
+main.wrap { min-height: calc(100vh - var(--header-h, 0px) - var(--footer-h, 0px)); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-3); }
 .logo { display: inline-flex; min-height: var(--tap); min-width: var(--tap); align-items: center; gap: var(--s-2); text-decoration: none; color: var(--c-ink); font-weight: 900; font-size: 1.5rem; letter-spacing: -0.02em; }
 .logo svg { width: 2.1rem; height: 2.1rem; }
 .logo b { color: var(--c-brand); font-weight: inherit; }
 .nav { display: flex; align-items: center; margin-right: auto; }
 .prefs { display: flex; gap: var(--s-2); }
-.nav a.nav-link { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); padding: 0 var(--s-3); border-radius: var(--radius-sm); text-decoration: none; color: var(--c-ink); font-weight: 800; }
-.nav a.nav-link:hover { background: var(--c-surface-2); }
-.nav a.nav-link[aria-current='page'] { background: var(--c-surface-2); color: var(--c-brand); }
+.nav .nav-link { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); padding: 0 var(--s-3); border-radius: var(--radius-sm); text-decoration: none; color: var(--c-ink); font-weight: 800; }
+.nav .nav-link:hover { background: var(--c-surface-2); }
+.nav .nav-link[aria-current='page'], .nav .nav-link.is-current { background: var(--c-surface-2); color: var(--c-brand); }
+/* "Subjects" drop-down (details/summary: works with the keyboard and without JavaScript). */
+.nav-menu { position: relative; display: flex; }
+.nav-menu > summary { list-style: none; cursor: pointer; user-select: none; }
+.nav-menu > summary::-webkit-details-marker { display: none; }
+.nav-menu__chev { width: 0.45em; height: 0.45em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.15em) rotate(45deg); margin-left: var(--s-1); }
+.nav-menu[open] .nav-menu__chev { transform: translateY(0.1em) rotate(-135deg); }
+.nav-menu__list {
+  position: absolute; top: calc(100% + var(--s-1)); left: 0; z-index: 9; min-width: 17rem; margin: 0; padding: var(--s-2); list-style: none;
+  background: var(--c-surface); border: var(--border-w) solid var(--c-line); border-radius: var(--radius-sm); box-shadow: var(--shadow-pop);
+}
+.nav-menu__list a, .nav-menu__soon {
+  display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap); padding: 0 var(--s-3); border-radius: var(--radius-sm);
+  color: var(--c-ink); font-weight: 800; text-decoration: none;
+}
+.nav-menu__list a:hover { background: var(--c-surface-2); }
+.nav-menu__list a[aria-current='page'] { background: var(--c-surface-2); color: var(--c-brand); }
+.nav-menu__soon { color: var(--c-muted); }
 
 /* Segmented control (language, grade band) */
 .seg { display: inline-flex; background: var(--c-surface-2); border-radius: 999px; padding: 3px; gap: 2px; }
@@ -111,7 +131,18 @@ input[type='text']:focus-visible { border-color: var(--c-brand); }
 .today__sub { display: block; color: var(--c-muted); font-size: var(--fs-small); overflow-wrap: anywhere; }
 
 /* ---- Footer -------------------------------------------------------------------- */
-.site-footer { border-top: var(--border-w) solid var(--c-line); color: var(--c-muted); font-size: var(--fs-small); padding-block: var(--s-5); }
+.site-footer { border-top: var(--border-w) solid var(--c-line); color: var(--c-muted); font-size: var(--fs-small); padding-block: var(--s-5); background: var(--c-bg); }
+@media (min-width: 52rem) and (min-height: 36rem) {
+  :root { --footer-stick: var(--footer-h, 0px); }
+  .site-footer { position: sticky; bottom: 0; z-index: 8; padding-block: var(--s-1); background: var(--c-surface); }
+  /* Pinned, it is one line: the about text shortens, "saved offline" keeps its icon (full text in the tooltip). */
+  .site-footer .wrap { max-width: 78rem; }
+  .site-footer .footer-row { flex-wrap: nowrap; }
+  .footer-about { display: flex; align-items: baseline; gap: 0.3em; min-width: 0; white-space: nowrap; }
+  .footer-about__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .offline-ready__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .site-footer .palette-pick { flex: none; flex-wrap: nowrap; }
+}
 .footer-row { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; justify-content: space-between; }
 .offline-ready { display: inline-flex; align-items: center; gap: var(--s-2); }
 /* No internet: a calm strip under the header (the site keeps working). */
@@ -163,7 +194,11 @@ input[type='text']:focus-visible { border-color: var(--c-brand); }
   .site-header .wrap { flex-wrap: wrap; gap: 0 var(--s-2); }
   .prefs { margin-left: auto; }
   .nav { order: 1; width: 100%; margin: 0; }
-  .nav a.nav-link { flex: 1; justify-content: center; padding: 0 var(--s-1); font-size: var(--fs-small); }
+  .nav .nav-link { flex: 1; justify-content: center; padding: 0 var(--s-1); font-size: var(--fs-small); }
+  .nav-menu { flex: 1; }
+  .site-header { transition: transform var(--dur) var(--ease); }
+  .site-header--away { transform: translateY(-100%); }
+  .nav-menu__list { left: 50%; transform: translateX(-50%); min-width: min(17rem, calc(100vw - 2 * var(--s-4))); font-size: var(--fs-base); }
   .nav-link .icon, .logo span { display: none; }
 }
 @media (max-width: 560px) {
@@ -278,7 +313,7 @@ button.choice { font: inherit; font-weight: 700; color: var(--c-ink); text-align
 .tt__dots { display: grid; gap: var(--s-1); max-width: 16rem; margin-block: var(--s-3); }
 .tt__dots span { aspect-ratio: 1; border-radius: 50%; background: var(--c-brand); }
 /* Stays in view while the child scrolls the table on a phone. */
-.tt__now { position: sticky; top: 0; z-index: 1; background: var(--c-bg); margin: var(--s-3) 0 0; padding-block: var(--s-2); font-size: var(--fs-big); font-weight: 900; }
+.tt__now { position: sticky; top: var(--header-h, 0px); z-index: 1; background: var(--c-bg); margin: var(--s-3) 0 0; padding-block: var(--s-2); font-size: var(--fs-big); font-weight: 900; }
 .tt__now strong { color: var(--c-brand); }
 .page-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: center; justify-content: space-between; }
 .page-head h1 { margin-block: var(--s-3); }
@@ -291,7 +326,7 @@ button.choice { font: inherit; font-weight: 700; color: var(--c-ink); text-align
   .tt__hide--wide { display: inline-flex; margin-bottom: var(--s-3); }
   .tt__scroll { margin-top: 0; }
   .tt__table { font-size: calc(var(--tt-cell) * 0.4); }
-  .tt__panel { position: sticky; top: var(--s-4); }
+  .tt__panel { position: sticky; top: calc(var(--header-h, 0px) + var(--s-4)); }
 }
 .tt__scroll { overflow-x: auto; margin-top: var(--s-3); max-width: 100%; }
 .tt__table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -462,10 +497,21 @@ mark .tap-word { text-decoration-color: currentColor; }
   .medal-rail__head { display: flex; flex-direction: column; align-items: center; font-size: var(--fs-small); font-weight: 900; color: var(--c-ink); text-decoration: none; line-height: 1.2; }
   .medal-rail__head span { color: var(--c-muted); font-weight: 800; }
   .medal-rail ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-1); }
-  .medal-rail li a { display: block; border-radius: 50%; }
+  .medal-rail li a { display: block; position: relative; border-radius: 50%; }
+  /* What a medal is for: a card to the left of the rail on hover and keyboard focus. */
+  .medal-tip {
+    display: none; position: absolute; right: calc(100% + var(--s-3)); top: 50%; transform: translateY(-50%);
+    width: 17rem; padding: var(--s-3) var(--s-4); border-radius: var(--radius-sm); pointer-events: none;
+    background: var(--c-surface); border: var(--border-w) solid var(--c-brand); box-shadow: var(--shadow-pop);
+    color: var(--c-ink); font-size: var(--fs-small); line-height: 1.35; text-align: left;
+  }
+  .medal-tip > * { display: block; }
+  .medal-tip__name { font-weight: 800; margin-bottom: var(--s-1); }
+  .medal-tip__have { margin-top: var(--s-2); color: var(--c-muted); font-weight: 800; }
+  .medal-rail li a:hover .medal-tip, .medal-rail li a:focus-visible .medal-tip { display: block; }
 }
 
-.medal-news { position: fixed; left: 50%; bottom: var(--s-4); transform: translateX(-50%); z-index: 10; width: min(26rem, calc(100% - 2 * var(--s-4))); }
+.medal-news { position: fixed; left: 50%; bottom: calc(var(--footer-stick, 0px) + var(--s-4)); transform: translateX(-50%); z-index: 10; width: min(26rem, calc(100% - 2 * var(--s-4))); }
 .medal-news__card {
   background: var(--c-surface); border: var(--border-w) solid var(--c-brand); border-bottom-width: calc(var(--border-w) + var(--chunk));
   border-radius: var(--radius); padding: var(--s-4); box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.18);
