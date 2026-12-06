@@ -1,7 +1,7 @@
 {
-  "tasks": 236,
+  "tasks": 240,
   "subjects": {
-    "lithuanian": 16,
+    "lithuanian": 20,
     "math": 199,
     "world": 21
   },
@@ -14,9 +14,9 @@
       "forms": [
         "ir"
       ],
-      "tasks": 95,
+      "tasks": 97,
       "bySubject": {
-        "lithuanian": 3,
+        "lithuanian": 5,
         "math": 87,
         "world": 5
       }
@@ -61,9 +61,9 @@
         "būtų",
         "yra"
       ],
-      "tasks": 49,
+      "tasks": 50,
       "bySubject": {
-        "lithuanian": 1,
+        "lithuanian": 2,
         "math": 43,
         "world": 5
       }
@@ -120,9 +120,9 @@
         "kurių",
         "kurį"
       ],
-      "tasks": 42,
+      "tasks": 44,
       "bySubject": {
-        "lithuanian": 4,
+        "lithuanian": 6,
         "math": 30,
         "world": 8
       }
@@ -143,9 +143,9 @@
         "koks",
         "kokį"
       ],
-      "tasks": 41,
+      "tasks": 43,
       "bySubject": {
-        "lithuanian": 3,
+        "lithuanian": 5,
         "math": 37,
         "world": 1
       }
@@ -158,9 +158,9 @@
       "forms": [
         "pažymėk"
       ],
-      "tasks": 36,
+      "tasks": 39,
       "bySubject": {
-        "lithuanian": 6,
+        "lithuanian": 9,
         "math": 25,
         "world": 5
       }
@@ -194,6 +194,38 @@
       }
     },
     {
+      "lemma": "skaičius",
+      "pos": "noun",
+      "ru": "число",
+      "en": "number",
+      "forms": [
+        "skaičiais",
+        "skaičiaus",
+        "skaičiumi",
+        "skaičius",
+        "skaičių"
+      ],
+      "tasks": 32,
+      "bySubject": {
+        "lithuanian": 1,
+        "math": 31
+      }
+    },
+    {
+      "lemma": "į",
+      "pos": "prep",
+      "ru": "в",
+      "en": "into",
+      "forms": [
+        "į"
+      ],
+      "tasks": 32,
+      "bySubject": {
+        "lithuanian": 3,
+        "math": 29
+      }
+    },
+    {
       "lemma": "parašyti",
       "pos": "verb",
       "ru": "написать",
@@ -212,34 +244,19 @@
       }
     },
     {
-      "lemma": "skaičius",
-      "pos": "noun",
-      "ru": "число",
-      "en": "number",
+      "lemma": "sujungti",
+      "pos": "verb",
+      "ru": "соединить",
+      "en": "connect",
       "forms": [
-        "skaičiais",
-        "skaičiaus",
-        "skaičiumi",
-        "skaičius",
-        "skaičių"
+        "sujungtuose",
+        "sujunk"
       ],
       "tasks": 31,
       "bySubject": {
-        "math": 31
-      }
-    },
-    {
-      "lemma": "į",
-      "pos": "prep",
-      "ru": "в",
-      "en": "into",
-      "forms": [
-        "į"
-      ],
-      "tasks": 31,
-      "bySubject": {
-        "lithuanian": 2,
-        "math": 29
+        "lithuanian": 7,
+        "math": 18,
+        "world": 6
       }
     },
     {
@@ -274,19 +291,26 @@
       }
     },
     {
-      "lemma": "sujungti",
-      "pos": "verb",
-      "ru": "соединить",
-      "en": "connect",
+      "lemma": "šis",
+      "pos": "pron",
+      "ru": "этот",
+      "en": "this",
       "forms": [
-        "sujungtuose",
-        "sujunk"
+        "ši",
+        "šie",
+        "šiems",
+        "šio",
+        "šioje",
+        "šios",
+        "šis",
+        "šių",
+        "šį"
       ],
-      "tasks": 30,
+      "tasks": 27,
       "bySubject": {
-        "lithuanian": 6,
-        "math": 18,
-        "world": 6
+        "lithuanian": 1,
+        "math": 24,
+        "world": 2
       }
     },
     {
@@ -309,25 +333,23 @@
       }
     },
     {
-      "lemma": "šis",
-      "pos": "pron",
-      "ru": "этот",
-      "en": "this",
+      "lemma": "tinkamas",
+      "pos": "adj",
+      "ru": "подходящий",
+      "en": "suitable",
       "forms": [
-        "ši",
-        "šie",
-        "šiems",
-        "šio",
-        "šioje",
-        "šios",
-        "šis",
-        "šių",
-        "šį"
+        "tinkama",
+        "tinkamais",
+        "tinkamomis",
+        "tinkamu",
+        "tinkamus",
+        "tinkamą"
       ],
       "tasks": 26,
       "bySubject": {
-        "math": 24,
-        "world": 2
+        "lithuanian": 6,
+        "math": 16,
+        "world": 4
       }
     },
     {
@@ -363,26 +385,6 @@
       "tasks": 25,
       "bySubject": {
         "math": 25
-      }
-    },
-    {
-      "lemma": "tinkamas",
-      "pos": "adj",
-      "ru": "подходящий",
-      "en": "suitable",
-      "forms": [
-        "tinkama",
-        "tinkamais",
-        "tinkamomis",
-        "tinkamu",
-        "tinkamus",
-        "tinkamą"
-      ],
-      "tasks": 25,
-      "bySubject": {
-        "lithuanian": 5,
-        "math": 16,
-        "world": 4
       }
     },
     {
@@ -468,6 +470,27 @@
       }
     },
     {
+      "lemma": "kiekvienas",
+      "pos": "pron",
+      "ru": "каждый",
+      "en": "each",
+      "forms": [
+        "kiekviena",
+        "kiekvienam",
+        "kiekviename",
+        "kiekvienas",
+        "kiekvieno",
+        "kiekvienoje",
+        "kiekvienos",
+        "kiekvieną"
+      ],
+      "tasks": 22,
+      "bySubject": {
+        "lithuanian": 1,
+        "math": 21
+      }
+    },
+    {
       "lemma": "jie",
       "pos": "pron",
       "ru": "они",
@@ -515,26 +538,6 @@
       }
     },
     {
-      "lemma": "kiekvienas",
-      "pos": "pron",
-      "ru": "каждый",
-      "en": "each",
-      "forms": [
-        "kiekviena",
-        "kiekvienam",
-        "kiekviename",
-        "kiekvienas",
-        "kiekvieno",
-        "kiekvienoje",
-        "kiekvienos",
-        "kiekvieną"
-      ],
-      "tasks": 21,
-      "bySubject": {
-        "math": 21
-      }
-    },
-    {
       "lemma": "po",
       "pos": "prep",
       "ru": "по, после",
@@ -560,6 +563,25 @@
       "tasks": 17,
       "bySubject": {
         "math": 17
+      }
+    },
+    {
+      "lemma": "veiksmažodis",
+      "pos": "noun",
+      "ru": "глагол",
+      "en": "verb",
+      "forms": [
+        "veiksmažodis",
+        "veiksmažodį",
+        "veiksmažodžiai",
+        "veiksmažodžio",
+        "veiksmažodžiui",
+        "veiksmažodžius",
+        "veiksmažodžių"
+      ],
+      "tasks": 16,
+      "bySubject": {
+        "lithuanian": 16
       }
     },
     {
@@ -660,24 +682,6 @@
       "tasks": 12,
       "bySubject": {
         "math": 12
-      }
-    },
-    {
-      "lemma": "veiksmažodis",
-      "pos": "noun",
-      "ru": "глагол",
-      "en": "verb",
-      "forms": [
-        "veiksmažodis",
-        "veiksmažodžiai",
-        "veiksmažodžio",
-        "veiksmažodžiui",
-        "veiksmažodžius",
-        "veiksmažodžių"
-      ],
-      "tasks": 12,
-      "bySubject": {
-        "lithuanian": 12
       }
     },
     {
@@ -1063,6 +1067,22 @@
       }
     },
     {
+      "lemma": "laikas",
+      "pos": "noun",
+      "ru": "время",
+      "en": "time, tense",
+      "forms": [
+        "laikais",
+        "laiko",
+        "laiką"
+      ],
+      "tasks": 8,
+      "bySubject": {
+        "lithuanian": 6,
+        "math": 2
+      }
+    },
+    {
       "lemma": "valstybė",
       "pos": "noun",
       "ru": "государство",
@@ -1156,22 +1176,6 @@
       }
     },
     {
-      "lemma": "laikas",
-      "pos": "noun",
-      "ru": "время",
-      "en": "time, tense",
-      "forms": [
-        "laikais",
-        "laiko",
-        "laiką"
-      ],
-      "tasks": 7,
-      "bySubject": {
-        "lithuanian": 5,
-        "math": 2
-      }
-    },
-    {
       "lemma": "dalis",
       "pos": "noun",
       "ru": "часть",
@@ -1196,6 +1200,41 @@
       "tasks": 7,
       "bySubject": {
         "math": 7
+      }
+    },
+    {
+      "lemma": "klausimas",
+      "pos": "noun",
+      "ru": "вопрос",
+      "en": "question",
+      "forms": [
+        "klausimais",
+        "klausimus",
+        "klausimą"
+      ],
+      "tasks": 7,
+      "bySubject": {
+        "lithuanian": 2,
+        "math": 5
+      }
+    },
+    {
+      "lemma": "kortelė",
+      "pos": "noun",
+      "ru": "карточка",
+      "en": "card",
+      "forms": [
+        "kortele",
+        "korteles",
+        "kortelėje",
+        "kortelėmis",
+        "kortelės",
+        "kortelę"
+      ],
+      "tasks": 7,
+      "bySubject": {
+        "lithuanian": 3,
+        "math": 4
       }
     },
     {
@@ -1400,22 +1439,6 @@
       }
     },
     {
-      "lemma": "klausimas",
-      "pos": "noun",
-      "ru": "вопрос",
-      "en": "question",
-      "forms": [
-        "klausimais",
-        "klausimus",
-        "klausimą"
-      ],
-      "tasks": 6,
-      "bySubject": {
-        "lithuanian": 1,
-        "math": 5
-      }
-    },
-    {
       "lemma": "metas",
       "pos": "noun",
       "ru": "время",
@@ -1460,6 +1483,21 @@
       "bySubject": {
         "math": 3,
         "world": 3
+      }
+    },
+    {
+      "lemma": "atsakyti",
+      "pos": "verb",
+      "ru": "ответить",
+      "en": "answer",
+      "forms": [
+        "atsako",
+        "atsakyk"
+      ],
+      "tasks": 6,
+      "bySubject": {
+        "lithuanian": 2,
+        "math": 4
       }
     },
     {
@@ -1626,25 +1664,6 @@
       }
     },
     {
-      "lemma": "kortelė",
-      "pos": "noun",
-      "ru": "карточка",
-      "en": "card",
-      "forms": [
-        "kortele",
-        "korteles",
-        "kortelėje",
-        "kortelėmis",
-        "kortelės",
-        "kortelę"
-      ],
-      "tasks": 5,
-      "bySubject": {
-        "lithuanian": 1,
-        "math": 4
-      }
-    },
-    {
       "lemma": "sužinoti",
       "pos": "verb",
       "ru": "узнать",
@@ -1656,21 +1675,6 @@
       "tasks": 5,
       "bySubject": {
         "math": 5
-      }
-    },
-    {
-      "lemma": "atsakyti",
-      "pos": "verb",
-      "ru": "ответить",
-      "en": "answer",
-      "forms": [
-        "atsako",
-        "atsakyk"
-      ],
-      "tasks": 5,
-      "bySubject": {
-        "lithuanian": 1,
-        "math": 4
       }
     },
     {
@@ -2155,6 +2159,21 @@
       }
     },
     {
+      "lemma": "rasti",
+      "pos": "verb",
+      "ru": "найти",
+      "en": "find",
+      "forms": [
+        "rask",
+        "surask"
+      ],
+      "tasks": 4,
+      "bySubject": {
+        "lithuanian": 2,
+        "math": 2
+      }
+    },
+    {
       "lemma": "savas",
       "pos": "pron",
       "ru": "свой",
@@ -2612,6 +2631,20 @@
       }
     },
     {
+      "lemma": "eilutė",
+      "pos": "noun",
+      "ru": "строка",
+      "en": "line",
+      "forms": [
+        "eilutes",
+        "eilutėje"
+      ],
+      "tasks": 3,
+      "bySubject": {
+        "lithuanian": 3
+      }
+    },
+    {
       "lemma": "galėti",
       "pos": "verb",
       "ru": "мочь",
@@ -2882,21 +2915,6 @@
       }
     },
     {
-      "lemma": "rasti",
-      "pos": "verb",
-      "ru": "найти",
-      "en": "find",
-      "forms": [
-        "rask",
-        "surask"
-      ],
-      "tasks": 3,
-      "bySubject": {
-        "lithuanian": 1,
-        "math": 2
-      }
-    },
-    {
       "lemma": "seimas",
       "pos": "noun",
       "ru": "Сейм",
@@ -2979,6 +2997,21 @@
       "tasks": 3,
       "bySubject": {
         "math": 3
+      }
+    },
+    {
+      "lemma": "tikti",
+      "pos": "verb",
+      "ru": "подходить",
+      "en": "fit, suit",
+      "forms": [
+        "netinka",
+        "tiktų",
+        "tinka"
+      ],
+      "tasks": 3,
+      "bySubject": {
+        "lithuanian": 3
       }
     },
     {
@@ -3140,6 +3173,20 @@
       "tasks": 2,
       "bySubject": {
         "math": 2
+      }
+    },
+    {
+      "lemma": "asmuo",
+      "pos": "noun",
+      "ru": "человек, лицо",
+      "en": "person",
+      "forms": [
+        "asmuo"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "lithuanian": 1,
+        "world": 1
       }
     },
     {
@@ -4282,6 +4329,20 @@
       }
     },
     {
+      "lemma": "paryškintas",
+      "pos": "adj",
+      "ru": "выделенный, выделенный жирным",
+      "en": "bold, in bold",
+      "forms": [
+        "paryškintiems",
+        "paryškintų"
+      ],
+      "tasks": 2,
+      "bySubject": {
+        "lithuanian": 2
+      }
+    },
+    {
       "lemma": "parodyti",
       "pos": "verb",
       "ru": "показать",
@@ -4661,17 +4722,17 @@
       }
     },
     {
-      "lemma": "tikti",
-      "pos": "verb",
-      "ru": "подходить",
-      "en": "suit",
+      "lemma": "tik",
+      "pos": "part",
+      "ru": "только",
+      "en": "only",
       "forms": [
-        "tiktų",
-        "tinka"
+        "tik"
       ],
       "tasks": 2,
       "bySubject": {
-        "lithuanian": 2
+        "lithuanian": 1,
+        "math": 1
       }
     },
     {
@@ -4853,19 +4914,6 @@
       "tasks": 1,
       "bySubject": {
         "lithuanian": 1
-      }
-    },
-    {
-      "lemma": "asmuo",
-      "pos": "noun",
-      "ru": "человек, лицо",
-      "en": "person",
-      "forms": [
-        "asmuo"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "world": 1
       }
     },
     {
@@ -6591,6 +6639,19 @@
       }
     },
     {
+      "lemma": "būsimasis",
+      "pos": "adj",
+      "ru": "будущий",
+      "en": "future",
+      "forms": [
+        "būsimojo"
+      ],
+      "tasks": 1,
+      "bySubject": {
+        "lithuanian": 1
+      }
+    },
+    {
       "lemma": "dabar",
       "pos": "adv",
       "ru": "сейчас",
@@ -6848,19 +6909,6 @@
       "tasks": 1,
       "bySubject": {
         "world": 1
-      }
-    },
-    {
-      "lemma": "eilutė",
-      "pos": "noun",
-      "ru": "строка",
-      "en": "line",
-      "forms": [
-        "eilutėje"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "lithuanian": 1
       }
     },
     {
@@ -8343,19 +8391,6 @@
       "tasks": 1,
       "bySubject": {
         "math": 1
-      }
-    },
-    {
-      "lemma": "paryškintas",
-      "pos": "adj",
-      "ru": "выделенный",
-      "en": "bold",
-      "forms": [
-        "paryškintiems"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "lithuanian": 1
       }
     },
     {
@@ -9860,19 +9895,6 @@
       "en": "dad, (pl.) parents",
       "forms": [
         "tėveliai"
-      ],
-      "tasks": 1,
-      "bySubject": {
-        "math": 1
-      }
-    },
-    {
-      "lemma": "tik",
-      "pos": "part",
-      "ru": "только",
-      "en": "only",
-      "forms": [
-        "tik"
       ],
       "tasks": 1,
       "bySubject": {
