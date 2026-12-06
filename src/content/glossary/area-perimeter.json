@@ -240,6 +240,46 @@
       "lt": "šuolis į tolį",
       "ru": "прыжок в длину",
       "en": "long jump"
+    },
+    {
+      "lt": "plytelė (mn. plytelės)",
+      "ru": "плитка",
+      "en": "tile"
+    },
+    {
+      "lt": "iškloti",
+      "ru": "выложить (плиткой)",
+      "en": "cover with tiles"
+    },
+    {
+      "lt": "grindys",
+      "ru": "пол",
+      "en": "floor"
+    },
+    {
+      "lt": "matomas plotas",
+      "ru": "видимая площадь",
+      "en": "visible area"
+    },
+    {
+      "lt": "uždėtas",
+      "ru": "положенный сверху",
+      "en": "placed on top"
+    },
+    {
+      "lt": "kvadratinis metras (m²)",
+      "ru": "квадратный метр",
+      "en": "square metre"
+    },
+    {
+      "lt": "kiek daugiausia",
+      "ru": "сколько самое большее",
+      "en": "the largest number"
+    },
+    {
+      "lt": "padidės",
+      "ru": "увеличится",
+      "en": "will grow"
     }
   ]
 }

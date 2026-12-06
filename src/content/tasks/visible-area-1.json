@@ -1,0 +1,123 @@
+{
+  "subject": "math",
+  "topic": "area-perimeter",
+  "group": "area",
+  "grade": 4,
+  "level": 2,
+  "lt": "Ant žalio kvadrato, kurio kraštinė 10 cm, uždėtas raudonas kvadratas, kurio kraštinė 4 cm. Apskaičiuok matomą žalio kvadrato plotą.",
+  "translation": {
+    "ru": "На зелёный квадрат со стороной 10 cm положили красный квадрат со стороной 4 cm. Вычисли видимую площадь зелёного квадрата.",
+    "en": "A red square with a 4 cm side is placed on a green square with a 10 cm side. Calculate the visible area of the green square."
+  },
+  "steps": {
+    "ru": [
+      "Весь зелёный: 10 · 10 = 100 (cm²).",
+      "Красный закрывает: 4 · 4 = 16 (cm²).",
+      "Видно: 100 − 16 = 84 (cm²)."
+    ],
+    "en": [
+      "The whole green square: 10 · 10 = 100 (cm²).",
+      "The red one covers: 4 · 4 = 16 (cm²).",
+      "Visible: 100 − 16 = 84 (cm²)."
+    ]
+  },
+  "answer": "84 cm²",
+  "check": [
+    "84"
+  ],
+  "keywords": [
+    "matomą",
+    "uždėtas",
+    "kraštinė"
+  ],
+  "mistakes": [
+    {
+      "value": "100",
+      "hint": {
+        "ru": "100 cm² — весь зелёный квадрат. Часть закрыта красным: вычти его площадь.",
+        "en": "100 cm² is the whole green square. Part is covered by the red one: subtract its area."
+      }
+    },
+    {
+      "value": "16",
+      "hint": {
+        "ru": "16 cm² — площадь красного квадрата. Спрашивают, сколько зелёного видно.",
+        "en": "16 cm² is the red square. The task asks how much green is visible."
+      }
+    },
+    {
+      "value": "36",
+      "hint": {
+        "ru": "36 = 6 · 6: стороны вычитать нельзя. Сначала две площади, потом разность: 100 − 16.",
+        "en": "36 = 6 · 6: do not subtract the sides. First both areas, then the difference: 100 − 16."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "matomas plotas",
+        "ru": "видимая площадь",
+        "en": "visible area",
+        "value": "84 cm²",
+        "find": true
+      },
+      "op": "−",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "žalias kvadratas",
+            "ru": "зелёный квадрат",
+            "en": "green square",
+            "value": "10 · 10 = 100 cm²"
+          }
+        },
+        {
+          "lbl": {
+            "lt": "raudonas kvadratas",
+            "ru": "красный квадрат",
+            "en": "red square",
+            "value": "4 · 4 = 16 cm²"
+          }
+        }
+      ]
+    }
+  },
+  "see": [
+    "formulas"
+  ],
+  "asked": {
+    "what": {
+      "ru": "видимая площадь зелёного квадрата",
+      "en": "the visible area of the green square"
+    },
+    "traps": [
+      {
+        "ru": "площадь всего зелёного квадрата",
+        "en": "the area of the whole green square",
+        "hint": {
+          "ru": "«Matomą» — видимую: часть закрыта красным квадратом.",
+          "en": "\"Matomą\" means visible: part is covered by the red square."
+        }
+      },
+      {
+        "ru": "площадь красного квадрата",
+        "en": "the area of the red square",
+        "hint": {
+          "ru": "Её нужно вычесть, а спрашивают про зелёный.",
+          "en": "You subtract it; the task asks about the green one."
+        }
+      }
+    ],
+    "unit": "cm²",
+    "units": [
+      "cm",
+      "cm²"
+    ],
+    "unitHint": {
+      "ru": "Площадь — в квадратных единицах.",
+      "en": "Area is in square units."
+    }
+  }
+}

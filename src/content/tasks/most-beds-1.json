@@ -1,0 +1,103 @@
+{
+  "subject": "math",
+  "topic": "area-perimeter",
+  "group": "area",
+  "grade": 4,
+  "level": 2,
+  "lt": "Stačiakampio formos daržo ilgis 20 m, o plotis 12 m. Vienai pomidorų lysvei reikia 8 m². Kiek daugiausia lysvių galima įrengti darže?",
+  "translation": {
+    "ru": "Длина прямоугольного огорода 20 m, ширина 12 m. Для одной грядки помидоров нужно 8 m². Сколько грядок самое большее можно устроить в огороде?",
+    "en": "A rectangular vegetable garden is 20 m long and 12 m wide. One tomato bed needs 8 m². What is the largest number of beds the garden can hold?"
+  },
+  "steps": {
+    "ru": [
+      "Площадь огорода: 20 · 12 = 240 (m²).",
+      "Грядок: 240 : 8 = 30."
+    ],
+    "en": [
+      "Garden area: 20 · 12 = 240 (m²).",
+      "Beds: 240 : 8 = 30."
+    ]
+  },
+  "answer": "30 lysvių",
+  "check": [
+    "30"
+  ],
+  "keywords": [
+    "kiek daugiausia",
+    "lysvei",
+    "įrengti"
+  ],
+  "mistakes": [
+    {
+      "value": "240",
+      "hint": {
+        "ru": "240 m² — площадь огорода. Спрашивают, сколько грядок: раздели на 8.",
+        "en": "240 m² is the garden area. The task asks how many beds: divide by 8."
+      }
+    },
+    {
+      "value": "8",
+      "hint": {
+        "ru": "8 m² — площадь одной грядки, она дана.",
+        "en": "8 m² is one bed, it is given."
+      }
+    },
+    {
+      "value": "64",
+      "hint": {
+        "ru": "64 m — периметр огорода. Для грядок нужна площадь: 20 · 12.",
+        "en": "64 m is the perimeter. Beds need the area: 20 · 12."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "shape",
+    "bottom": {
+      "lt": "ilgis",
+      "ru": "длина",
+      "en": "length",
+      "value": "20 m"
+    },
+    "side": {
+      "lt": "plotis",
+      "ru": "ширина",
+      "en": "width",
+      "value": "12 m"
+    },
+    "inside": {
+      "lt": "lysvių",
+      "ru": "грядок",
+      "en": "beds",
+      "value": "240 : 8 = 30",
+      "find": true
+    }
+  },
+  "see": [
+    "formulas"
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько грядок самое большее поместится",
+      "en": "the largest number of beds that fit"
+    },
+    "traps": [
+      {
+        "ru": "площадь огорода",
+        "en": "the area of the garden",
+        "hint": {
+          "ru": "Площадь 240 m² — шаг решения. «Kiek daugiausia lysvių» — сколько грядок.",
+          "en": "The area 240 m² is a step. \"Kiek daugiausia lysvių\" asks how many beds."
+        }
+      },
+      {
+        "ru": "площадь одной грядки",
+        "en": "the area of one bed",
+        "hint": {
+          "ru": "8 m² дано в условии.",
+          "en": "8 m² is given."
+        }
+      }
+    ]
+  }
+}

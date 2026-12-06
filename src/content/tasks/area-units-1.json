@@ -1,0 +1,72 @@
+{
+  "subject": "math",
+  "topic": "area-perimeter",
+  "group": "area",
+  "grade": 4,
+  "level": 1,
+  "lt": "Kokiais matavimo vienetais matuosime šių daiktų plotą? Sujunk.",
+  "translation": {
+    "ru": "В каких единицах будем измерять площадь этих предметов? Соедини.",
+    "en": "Which units will we use to measure the area of these things? Match them."
+  },
+  "pairs": [
+    {
+      "lt": "pašto ženklas",
+      "to": "mm²"
+    },
+    {
+      "lt": "sąsiuvinio lapas",
+      "to": "cm²"
+    },
+    {
+      "lt": "klasės grindys",
+      "to": "m²"
+    },
+    {
+      "lt": "ežeras",
+      "to": "km²"
+    }
+  ],
+  "steps": {
+    "ru": [
+      "Чем больше предмет, тем больше единица: mm² < cm² < m² < km².",
+      "Марка — mm², лист тетради — cm², пол класса — m², озеро — km²."
+    ],
+    "en": [
+      "The bigger the thing, the bigger the unit: mm² < cm² < m² < km².",
+      "Stamp — mm², exercise-book page — cm², classroom floor — m², lake — km²."
+    ]
+  },
+  "answer": "pašto ženklas → mm²; sąsiuvinio lapas → cm²; klasės grindys → m²; ežeras → km²",
+  "keywords": [
+    "matavimo vienetais",
+    "plotą",
+    "daiktų"
+  ],
+  "mistakes": [
+    {
+      "value": "klasės grindys → cm²",
+      "hint": {
+        "ru": "Пол класса в cm² — получится огромное число. Для комнаты берут m².",
+        "en": "A classroom floor in cm² gives a huge number. For a room we use m²."
+      }
+    },
+    {
+      "value": "ežeras → m²",
+      "hint": {
+        "ru": "Озеро очень большое: его площадь считают в km².",
+        "en": "A lake is very big: its area is counted in km²."
+      }
+    },
+    {
+      "value": "pašto ženklas → cm²",
+      "hint": {
+        "ru": "Марка совсем маленькая, её площадь удобнее в mm².",
+        "en": "A stamp is very small; mm² suit its area better."
+      }
+    }
+  ],
+  "see": [
+    "units"
+  ]
+}

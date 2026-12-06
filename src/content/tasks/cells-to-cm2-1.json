@@ -1,0 +1,118 @@
+{
+  "subject": "math",
+  "topic": "area-perimeter",
+  "group": "area",
+  "grade": 4,
+  "level": 2,
+  "lt": "Keturi sąsiuvinio langeliai užima 1 cm² plotą. Lukas nuspalvino stačiakampį, kurio ilgis 8 langeliai, o plotis 6 langeliai. Apskaičiuok stačiakampio plotą kvadratiniais centimetrais.",
+  "translation": {
+    "ru": "Четыре клетки тетради занимают 1 cm². Лукас закрасил прямоугольник длиной 8 клеток и шириной 6 клеток. Вычисли площадь прямоугольника в квадратных сантиметрах.",
+    "en": "Four exercise-book cells take up 1 cm². Lukas coloured a rectangle 8 cells long and 6 cells wide. Calculate its area in square centimetres."
+  },
+  "steps": {
+    "ru": [
+      "Клеток: 8 · 6 = 48.",
+      "4 клетки = 1 cm², значит 48 : 4 = 12 (cm²)."
+    ],
+    "en": [
+      "Cells: 8 · 6 = 48.",
+      "4 cells = 1 cm², so 48 : 4 = 12 (cm²)."
+    ]
+  },
+  "answer": "12 cm²",
+  "check": [
+    "12"
+  ],
+  "keywords": [
+    "langeliai",
+    "kvadratiniais centimetrais",
+    "užima"
+  ],
+  "mistakes": [
+    {
+      "value": "48",
+      "hint": {
+        "ru": "48 — площадь в клетках. Спрашивают в cm²: 4 клетки = 1 cm², раздели на 4.",
+        "en": "48 is the area in cells. The task asks for cm²: 4 cells = 1 cm², divide by 4."
+      }
+    },
+    {
+      "value": "28",
+      "hint": {
+        "ru": "28 — периметр в клетках (8 + 6 + 8 + 6). Спрашивают площадь.",
+        "en": "28 is the perimeter in cells (8 + 6 + 8 + 6). The task asks for the area."
+      }
+    },
+    {
+      "value": "192",
+      "hint": {
+        "ru": "Клетки нужно делить на 4, а не умножать: 4 клетки — это только 1 cm².",
+        "en": "Divide the cells by 4, not multiply: 4 cells are only 1 cm²."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "shape",
+    "bottom": {
+      "lt": "ilgis",
+      "ru": "длина",
+      "en": "length",
+      "value": "8 langeliai"
+    },
+    "side": {
+      "lt": "plotis",
+      "ru": "ширина",
+      "en": "width",
+      "value": "6 langeliai"
+    },
+    "inside": {
+      "lt": "plotas",
+      "ru": "площадь",
+      "en": "area",
+      "value": "48 : 4 = 12 cm²",
+      "find": true
+    },
+    "cell": {
+      "lt": "4 langeliai = 1 cm²",
+      "ru": "4 клетки = 1 cm²",
+      "en": "4 cells = 1 cm²",
+      "value": "1 cm²"
+    }
+  },
+  "see": [
+    "units"
+  ],
+  "asked": {
+    "what": {
+      "ru": "площадь в квадратных сантиметрах",
+      "en": "the area in square centimetres"
+    },
+    "traps": [
+      {
+        "ru": "площадь в клетках",
+        "en": "the area in cells",
+        "hint": {
+          "ru": "48 клеток — шаг решения. Спрашивают «kvadratiniais centimetrais» — в cm².",
+          "en": "48 cells is a step. The task asks \"kvadratiniais centimetrais\", in cm²."
+        }
+      },
+      {
+        "ru": "периметр в клетках",
+        "en": "the perimeter in cells",
+        "hint": {
+          "ru": "«Plotą» — площадь, а не периметр.",
+          "en": "\"Plotą\" is the area, not the perimeter."
+        }
+      }
+    ],
+    "unit": "cm²",
+    "units": [
+      "cm²",
+      "cm"
+    ],
+    "unitHint": {
+      "ru": "«Kvadratiniais centimetrais» — в cm².",
+      "en": "\"Kvadratiniais centimetrais\" means in cm²."
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "subject": "math",
+  "topic": "area-perimeter",
+  "group": "area",
+  "grade": 4,
+  "level": 1,
+  "lt": "Stačiakampio ilgis 8 cm, o plotis 3 cm. Apskaičiuok stačiakampio plotą. Pažymėk teisingą atsakymą.",
+  "translation": {
+    "ru": "Длина прямоугольника 8 cm, ширина 3 cm. Вычисли площадь прямоугольника. Отметь правильный ответ.",
+    "en": "A rectangle is 8 cm long and 3 cm wide. Calculate its area. Mark the correct answer."
+  },
+  "steps": {
+    "ru": [
+      "Площадь = длина · ширина.",
+      "8 · 3 = 24 (cm²). Площадь пишем в квадратных сантиметрах."
+    ],
+    "en": [
+      "Area = length · width.",
+      "8 · 3 = 24 (cm²). Area is written in square centimetres."
+    ]
+  },
+  "answer": "24 cm²",
+  "check": [
+    "24 cm²"
+  ],
+  "keywords": [
+    "plotą",
+    "ilgis",
+    "plotis"
+  ],
+  "mistakes": [
+    {
+      "value": "22 cm",
+      "hint": {
+        "ru": "22 cm — это периметр: 8 + 3 + 8 + 3. Спрашивают «plotą» — площадь: 8 · 3.",
+        "en": "22 cm is the perimeter: 8 + 3 + 8 + 3. The task asks \"plotą\", the area: 8 · 3."
+      }
+    },
+    {
+      "value": "11 cm",
+      "hint": {
+        "ru": "11 cm — длина и ширина вместе. Площадь — их произведение: 8 · 3.",
+        "en": "11 cm is the length and width together. The area is their product: 8 · 3."
+      }
+    },
+    {
+      "value": "48 cm²",
+      "hint": {
+        "ru": "48 — это 2 · 24. Площадь прямоугольника — просто длина · ширина, без удвоения.",
+        "en": "48 is 2 · 24. The area is just length · width, no doubling."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "shape",
+    "bottom": {
+      "lt": "ilgis",
+      "ru": "длина",
+      "en": "length",
+      "value": "8 cm"
+    },
+    "side": {
+      "lt": "plotis",
+      "ru": "ширина",
+      "en": "width",
+      "value": "3 cm"
+    },
+    "inside": {
+      "lt": "plotas",
+      "ru": "площадь",
+      "en": "area",
+      "value": "24 cm²",
+      "find": true
+    }
+  },
+  "see": [
+    "formulas"
+  ],
+  "choices": [
+    "11 cm",
+    "22 cm",
+    "24 cm²",
+    "48 cm²"
+  ],
+  "asked": {
+    "what": {
+      "ru": "площадь прямоугольника",
+      "en": "the area of the rectangle"
+    },
+    "traps": [
+      {
+        "ru": "периметр прямоугольника",
+        "en": "the perimeter of the rectangle",
+        "hint": {
+          "ru": "«Plotą» — площадь, а не «perimetrą».",
+          "en": "\"Plotą\" is the area, not \"perimetrą\"."
+        }
+      },
+      {
+        "ru": "длина и ширина вместе",
+        "en": "the length and width together",
+        "hint": {
+          "ru": "Складывать стороны нужно для периметра. Для площади умножаем.",
+          "en": "Adding the sides is for the perimeter. For the area, multiply."
+        }
+      }
+    ],
+    "unit": "cm²",
+    "units": [
+      "cm",
+      "cm²"
+    ],
+    "unitHint": {
+      "ru": "Площадь — в квадратных единицах: cm², m².",
+      "en": "Area is in square units: cm², m²."
+    }
+  }
+}

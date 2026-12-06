@@ -1,0 +1,141 @@
+{
+  "subject": "math",
+  "topic": "area-perimeter",
+  "group": "area",
+  "grade": 4,
+  "level": 2,
+  "lt": "Tėtis nupirko 5 metrus linoleumo, kurio plotis 4 metrai. Vienas kvadratinis metras linoleumo kainuoja 12 eurų. Kiek eurų sumokėjo tėtis?",
+  "translation": {
+    "ru": "Папа купил 5 метров линолеума шириной 4 метра. Один квадратный метр линолеума стоит 12 евро. Сколько евро заплатил папа?",
+    "en": "Dad bought 5 metres of linoleum 4 metres wide. One square metre costs 12 euros. How many euros did Dad pay?"
+  },
+  "steps": {
+    "ru": [
+      "Площадь линолеума: 5 · 4 = 20 (m²).",
+      "Цена: 20 · 12 = 240 (€)."
+    ],
+    "en": [
+      "Linoleum area: 5 · 4 = 20 (m²).",
+      "Price: 20 · 12 = 240 (Eur)."
+    ]
+  },
+  "answer": "240 Eur",
+  "check": [
+    "240"
+  ],
+  "keywords": [
+    "kvadratinis metras",
+    "kainuoja",
+    "sumokėjo"
+  ],
+  "mistakes": [
+    {
+      "value": "20",
+      "hint": {
+        "ru": "20 m² — площадь линолеума. Спрашивают цену: умножь на 12 €.",
+        "en": "20 m² is the linoleum area. The task asks for the price: multiply by 12 Eur."
+      }
+    },
+    {
+      "value": "60",
+      "hint": {
+        "ru": "60 € — это 5 · 12, только длина. Цена за квадратный метр: сначала площадь 5 · 4.",
+        "en": "60 Eur is 5 · 12, only the length. The price is per square metre: first the area 5 · 4."
+      }
+    },
+    {
+      "value": "108",
+      "hint": {
+        "ru": "108 = (5 + 4) · 12: стороны нужно умножать, а не складывать.",
+        "en": "108 = (5 + 4) · 12: multiply the sides, do not add them."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "sumokėjo",
+        "ru": "заплатил",
+        "en": "paid",
+        "value": "240 Eur",
+        "find": true
+      },
+      "op": "·",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "linoleumo plotas",
+            "ru": "площадь линолеума",
+            "en": "linoleum area",
+            "value": "20 m²",
+            "find": true
+          },
+          "op": "·",
+          "kids": [
+            {
+              "lbl": {
+                "lt": "ilgis",
+                "ru": "длина",
+                "en": "length",
+                "value": "5 m"
+              }
+            },
+            {
+              "lbl": {
+                "lt": "plotis",
+                "ru": "ширина",
+                "en": "width",
+                "value": "4 m"
+              }
+            }
+          ]
+        },
+        {
+          "lbl": {
+            "lt": "1 m² kaina",
+            "ru": "цена 1 m²",
+            "en": "price of 1 m²",
+            "value": "12 Eur"
+          }
+        }
+      ]
+    }
+  },
+  "see": [
+    "column"
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько евро заплатил папа",
+      "en": "how many euros Dad paid"
+    },
+    "traps": [
+      {
+        "ru": "площадь линолеума",
+        "en": "the area of the linoleum",
+        "hint": {
+          "ru": "Площадь 20 m² — шаг решения. Спрашивают «kiek eurų».",
+          "en": "The area 20 m² is a step. The task asks \"kiek eurų\"."
+        }
+      },
+      {
+        "ru": "цена одного квадратного метра",
+        "en": "the price of one square metre",
+        "hint": {
+          "ru": "12 € за 1 m² дано в условии.",
+          "en": "12 Eur per 1 m² is given."
+        }
+      }
+    ],
+    "unit": "Eur",
+    "units": [
+      "Eur",
+      "m²"
+    ],
+    "unitHint": {
+      "ru": "«Kiek eurų» — ответ в евро.",
+      "en": "\"Kiek eurų\" means the answer is in euros."
+    }
+  }
+}

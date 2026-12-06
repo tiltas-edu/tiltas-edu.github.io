@@ -1,0 +1,113 @@
+{
+  "subject": "math",
+  "topic": "area-perimeter",
+  "group": "area",
+  "grade": 4,
+  "level": 3,
+  "lt": "Virtuvės grindų ilgis 4 m, o plotis 2 m. Grindis išklos kvadratinėmis plytelėmis, kurių kraštinė 50 cm. Kiek plytelių reikės?",
+  "translation": {
+    "ru": "Длина пола кухни 4 m, ширина 2 m. Пол выложат квадратными плитками со стороной 50 cm. Сколько плиток понадобится?",
+    "en": "The kitchen floor is 4 m long and 2 m wide. It will be covered with square tiles with a 50 cm side. How many tiles are needed?"
+  },
+  "steps": {
+    "ru": [
+      "50 cm = половина метра: в 1 m помещаются 2 плитки.",
+      "По длине: 4 · 2 = 8 плиток, по ширине: 2 · 2 = 4 плитки.",
+      "Всего: 8 · 4 = 32 плитки."
+    ],
+    "en": [
+      "50 cm is half a metre: 2 tiles fit in 1 m.",
+      "Along the length: 4 · 2 = 8 tiles, along the width: 2 · 2 = 4 tiles.",
+      "In all: 8 · 4 = 32 tiles."
+    ]
+  },
+  "answer": "32 plytelių",
+  "check": [
+    "32"
+  ],
+  "keywords": [
+    "plytelėmis",
+    "išklos",
+    "grindų"
+  ],
+  "mistakes": [
+    {
+      "value": "8",
+      "hint": {
+        "ru": "8 — площадь пола в m². Плитка меньше метра: в 1 m² помещается 4 плитки.",
+        "en": "8 is the floor area in m². A tile is smaller than a metre: 4 tiles fit in 1 m²."
+      }
+    },
+    {
+      "value": "16",
+      "hint": {
+        "ru": "16 получится, если в 1 m² класть 2 плитки. Но плитка 50 cm × 50 cm: в 1 m² их 2 · 2 = 4.",
+        "en": "16 comes from 2 tiles per m². But a tile is 50 cm × 50 cm: 2 · 2 = 4 fit in 1 m²."
+      }
+    },
+    {
+      "value": "12",
+      "hint": {
+        "ru": "12 = 8 + 4: ряды нужно умножать, а не складывать: 8 · 4.",
+        "en": "12 = 8 + 4: multiply the rows, do not add them: 8 · 4."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "shape",
+    "cols": 4,
+    "rows": 2,
+    "bottom": {
+      "lt": "ilgis",
+      "ru": "длина",
+      "en": "length",
+      "value": "4 m = 8 plytelės"
+    },
+    "side": {
+      "lt": "plotis",
+      "ru": "ширина",
+      "en": "width",
+      "value": "2 m = 4 plytelės"
+    },
+    "inside": {
+      "lt": "plytelių",
+      "ru": "плиток",
+      "en": "tiles",
+      "value": "8 · 4 = 32",
+      "find": true
+    },
+    "cellSide": {
+      "lt": "plytelės kraštinė",
+      "ru": "сторона плитки",
+      "en": "tile side",
+      "value": "50 cm"
+    }
+  },
+  "see": [
+    "units"
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько плиток нужно",
+      "en": "how many tiles are needed"
+    },
+    "traps": [
+      {
+        "ru": "площадь пола",
+        "en": "the floor area",
+        "hint": {
+          "ru": "Площадь 8 m² — шаг решения. Спрашивают «kiek plytelių» — число плиток.",
+          "en": "The area 8 m² is a step. The task asks \"kiek plytelių\", the number of tiles."
+        }
+      },
+      {
+        "ru": "сторона одной плитки",
+        "en": "the side of one tile",
+        "hint": {
+          "ru": "50 cm дано в условии.",
+          "en": "50 cm is given."
+        }
+      }
+    ]
+  }
+}

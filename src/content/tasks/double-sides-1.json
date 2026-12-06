@@ -1,0 +1,114 @@
+{
+  "subject": "math",
+  "topic": "area-perimeter",
+  "group": "area",
+  "grade": 4,
+  "level": 3,
+  "lt": "Stačiakampio ilgis 5 cm, o plotis 2 cm. Kiek kartų padidės stačiakampio plotas, jei jo ilgį ir plotį padidinsime 2 kartus?",
+  "translation": {
+    "ru": "Длина прямоугольника 5 cm, ширина 2 cm. Во сколько раз увеличится площадь прямоугольника, если его длину и ширину увеличить в 2 раза?",
+    "en": "A rectangle is 5 cm long and 2 cm wide. How many times bigger will its area be if its length and width are both made 2 times bigger?"
+  },
+  "steps": {
+    "ru": [
+      "Было: 5 · 2 = 10 (cm²).",
+      "Стало: 10 · 4 = 40 (cm²), стороны 10 cm и 4 cm.",
+      "40 : 10 = 4: площадь выросла в 4 раза."
+    ],
+    "en": [
+      "Before: 5 · 2 = 10 (cm²).",
+      "After: 10 · 4 = 40 (cm²), sides 10 cm and 4 cm.",
+      "40 : 10 = 4: the area became 4 times bigger."
+    ]
+  },
+  "answer": "4 kartus",
+  "check": [
+    "4"
+  ],
+  "keywords": [
+    "kiek kartų",
+    "padidės",
+    "padidinsime 2 kartus"
+  ],
+  "mistakes": [
+    {
+      "value": "2",
+      "hint": {
+        "ru": "Каждая сторона выросла в 2 раза, а площадь — в 2 · 2 = 4 раза. Проверь: 10 cm² и 40 cm².",
+        "en": "Each side grew 2 times, the area 2 · 2 = 4 times. Check: 10 cm² and 40 cm²."
+      }
+    },
+    {
+      "value": "40",
+      "hint": {
+        "ru": "40 cm² — новая площадь. Спрашивают «kiek kartų» — во сколько раз: 40 : 10.",
+        "en": "40 cm² is the new area. The task asks \"kiek kartų\", how many times: 40 : 10."
+      }
+    },
+    {
+      "value": "30",
+      "hint": {
+        "ru": "30 cm² — на сколько больше стало. «Kiek kartų» — во сколько раз: делим 40 : 10.",
+        "en": "30 cm² is how much more. \"Kiek kartų\" means how many times: divide 40 : 10."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "tree",
+    "root": {
+      "lbl": {
+        "lt": "kiek kartų",
+        "ru": "во сколько раз",
+        "en": "how many times",
+        "value": "4",
+        "find": true
+      },
+      "op": ":",
+      "kids": [
+        {
+          "lbl": {
+            "lt": "naujas plotas",
+            "ru": "новая площадь",
+            "en": "new area",
+            "value": "10 · 4 = 40 cm²"
+          }
+        },
+        {
+          "lbl": {
+            "lt": "buvęs plotas",
+            "ru": "прежняя площадь",
+            "en": "old area",
+            "value": "5 · 2 = 10 cm²"
+          }
+        }
+      ]
+    }
+  },
+  "see": [
+    "formulas"
+  ],
+  "asked": {
+    "what": {
+      "ru": "во сколько раз увеличится площадь",
+      "en": "how many times bigger the area gets"
+    },
+    "traps": [
+      {
+        "ru": "новая площадь прямоугольника",
+        "en": "the new area of the rectangle",
+        "hint": {
+          "ru": "40 cm² — шаг решения. «Kiek kartų» — во сколько раз.",
+          "en": "40 cm² is a step. \"Kiek kartų\" asks how many times."
+        }
+      },
+      {
+        "ru": "во сколько раз увеличили стороны",
+        "en": "how many times the sides grew",
+        "hint": {
+          "ru": "«2 kartus» для сторон дано в условии.",
+          "en": "\"2 kartus\" for the sides is given."
+        }
+      }
+    ]
+  }
+}
