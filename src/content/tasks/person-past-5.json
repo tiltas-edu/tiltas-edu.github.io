@@ -1,0 +1,61 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "verb-person",
+  "level": 3,
+  "lt": "Sakinyje nėra įvardžio. Kas atliko veiksmą? Vakar po pamokų ilgai žaidėme kieme su kamuoliu.",
+  "translation": {
+    "ru": "В предложении нет местоимения. Кто совершил действие? Вчера после уроков долго играли во дворе с мячом.",
+    "en": "The sentence has no pronoun. Who did it? Yesterday after lessons (we) played in the yard with a ball for a long time."
+  },
+  "choices": [
+    "aš",
+    "tu",
+    "mes",
+    "jie"
+  ],
+  "check": [
+    "mes"
+  ],
+  "answer": "mes",
+  "steps": {
+    "ru": [
+      "Найди глагол: žaidėme.",
+      "Окончание -ome / -ėme — это «mes» в любом времени: žaidžiame, žaidėme, žaisime.",
+      "Значит играли «мы»."
+    ],
+    "en": [
+      "Find the verb: žaidėme.",
+      "The ending -ome / -ėme means \"mes\" in any tense: žaidžiame, žaidėme, žaisime.",
+      "So \"we\" played."
+    ]
+  },
+  "keywords": [
+    "nėra įvardžio",
+    "Kas atliko veiksmą"
+  ],
+  "mistakes": [
+    {
+      "value": "aš",
+      "hint": {
+        "ru": "Для «aš» было бы žaidžiau. -ėme — это «mes».",
+        "en": "For \"aš\" it would be žaidžiau. -ėme is \"mes\"."
+      }
+    },
+    {
+      "value": "tu",
+      "hint": {
+        "ru": "Для «tu» было бы žaidei. -ėme — это «mes».",
+        "en": "For \"tu\" it would be žaidei. -ėme is \"mes\"."
+      }
+    },
+    {
+      "value": "jie",
+      "hint": {
+        "ru": "Для «jie» было бы žaidė, без -me. -ėme — это «mes».",
+        "en": "For \"jie\" it would be žaidė, with no -me. -ėme is \"mes\"."
+      }
+    }
+  ]
+}

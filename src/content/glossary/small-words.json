@@ -48,11 +48,11 @@
     },
     {
       "lt": "po",
-      "ru": "по (каждому)",
-      "en": "each, per",
+      "ru": "по (каждому); после",
+      "en": "each, per; after",
       "note": {
-        "ru": "«Po 3 obuolius» — каждому по 3.",
-        "en": "\"Po 3 apples\": 3 apples for each one."
+        "ru": "«Po 3 obuolius» — каждому по 3. «Po pamokų» — после уроков.",
+        "en": "\"Po 3 obuolius\": 3 apples for each one. \"Po pamokų\": after lessons."
       }
     },
     {

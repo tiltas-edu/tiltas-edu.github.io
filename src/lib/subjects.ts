@@ -2,7 +2,7 @@
 // A group id is the `group` field of a task; the title is an i18n key.
 export const subjects = {
   math: ['numbers', 'area', 'area-from-perimeter', 'side-from-area', 'motion', 'word-problems', 'multiply-column', 'estimate', 'equations', 'expressions', 'volume', 'units', 'fractions', 'triangles', 'data', 'chance'],
-  lithuanian: ['verb-tenses'],
+  lithuanian: ['verb-tenses', 'verb-person', 'spelling'],
   society: ['rights-duties', 'screens', 'people-together'],
 } as const;
 

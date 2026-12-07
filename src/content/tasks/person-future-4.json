@@ -1,0 +1,61 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "verb-person",
+  "level": 2,
+  "lt": "Kuriame sakinyje veiksmažodis yra daugiskaitos pirmojo asmens?",
+  "translation": {
+    "ru": "В каком предложении глагол стоит в 1-м лице множественного числа (мы)?",
+    "en": "In which sentence is the verb in the 1st person plural (we)?"
+  },
+  "choices": [
+    "Rytoj aš aplankysiu močiutę.",
+    "Rytoj tu aplankysi močiutę.",
+    "Rytoj aplankysime močiutę.",
+    "Rytoj jie aplankys močiutę."
+  ],
+  "check": [
+    "Rytoj aplankysime močiutę."
+  ],
+  "answer": "Rytoj aplankysime močiutę.",
+  "steps": {
+    "ru": [
+      "Daugiskaitos pirmasis asmuo — это «mes» (мы).",
+      "Слова «mes» нигде нет, поэтому смотри на окончания.",
+      "-sime = mes: aplankysime."
+    ],
+    "en": [
+      "Daugiskaitos pirmasis asmuo is \"mes\" (we).",
+      "No sentence has the word \"mes\", so look at the endings.",
+      "-sime = mes: aplankysime."
+    ]
+  },
+  "keywords": [
+    "daugiskaitos",
+    "pirmojo asmens"
+  ],
+  "mistakes": [
+    {
+      "value": "Rytoj aš aplankysiu močiutę.",
+      "hint": {
+        "ru": "«Aš» — один человек: vienaskaita. Нужно «mes» → -sime.",
+        "en": "\"Aš\" is one person: vienaskaita. You need \"mes\" → -sime."
+      }
+    },
+    {
+      "value": "Rytoj tu aplankysi močiutę.",
+      "hint": {
+        "ru": "«Tu» — 2-е лицо, один человек. Нужно «mes» → -sime.",
+        "en": "\"Tu\" is 2nd person, one person. You need \"mes\" → -sime."
+      }
+    },
+    {
+      "value": "Rytoj jie aplankys močiutę.",
+      "hint": {
+        "ru": "«Jie» — множественное, но 3-е лицо (они). Нужно «mes» → -sime.",
+        "en": "\"Jie\" is plural but 3rd person (they). You need \"mes\" → -sime."
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "spelling",
+  "group": "spelling",
+  "level": 2,
+  "lt": "Pažymėk sakinį, kuriame visi žodžiai parašyti teisingai.",
+  "translation": {
+    "ru": "Отметь предложение, в котором все слова написаны правильно.",
+    "en": "Mark the sentence where every word is spelled correctly."
+  },
+  "choices": [
+    "Kieme žaidė daug vaiku ir šunų.",
+    "Pievoje žydėjo daug gėliu.",
+    "Ant stalo buvo daug šaukštų ir lėkščių.",
+    "Lentynoje stovi daug knygų ir žaislu."
+  ],
+  "check": [
+    "Ant stalo buvo daug šaukštų ir lėkščių."
+  ],
+  "answer": "Ant stalo buvo daug šaukštų ir lėkščių.",
+  "steps": {
+    "ru": [
+      "Найди в каждом предложении слова после «daug».",
+      "Проверь конец: после «daug ko?» всегда ų.",
+      "Только в третьем оба слова с ų: šaukštų, lėkščių."
+    ],
+    "en": [
+      "In each sentence find the words after \"daug\".",
+      "Check the end: after \"daug ko?\" it is always ų.",
+      "Only the third has ų in both words: šaukštų, lėkščių."
+    ]
+  },
+  "keywords": [
+    "visi žodžiai",
+    "teisingai"
+  ],
+  "mistakes": [
+    {
+      "value": "Kieme žaidė daug vaiku ir šunų.",
+      "hint": {
+        "ru": "Šunų верно, а vaiku — нет: нужно vaikų.",
+        "en": "Šunų is right, but vaiku is not: it should be vaikų."
+      }
+    },
+    {
+      "value": "Pievoje žydėjo daug gėliu.",
+      "hint": {
+        "ru": "После «daug» нужно ų: gėlių.",
+        "en": "After \"daug\" use ų: gėlių."
+      }
+    },
+    {
+      "value": "Lentynoje stovi daug knygų ir žaislu.",
+      "hint": {
+        "ru": "Knygų верно. «Ir» связывает: daug knygų ir žaislų — тоже с ų.",
+        "en": "Knygų is right. \"Ir\" links them: daug knygų ir žaislų, also with ų."
+      }
+    }
+  ]
+}

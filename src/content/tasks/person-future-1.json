@@ -1,0 +1,59 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "verb-person",
+  "level": 1,
+  "lt": "Nurodyk veiksmažodžio asmenį ir skaičių. Vasarą su seneliu nuvažiuosime prie jūros.",
+  "translation": {
+    "ru": "Укажи лицо и число глагола. Летом с дедушкой мы поедем к морю.",
+    "en": "Name the person and number of the verb. In summer we will go to the sea with grandpa."
+  },
+  "choices": [
+    "vns. I asm.",
+    "vns. III asm.",
+    "dgs. I asm.",
+    "dgs. II asm."
+  ],
+  "check": [
+    "dgs. I asm."
+  ],
+  "answer": "dgs. I asm.",
+  "steps": {
+    "ru": [
+      "Местоимения нет. Смотри на окончание: nuvažiuo-sime.",
+      "-sime — это всегда «mes» (мы): dgs. I asm."
+    ],
+    "en": [
+      "There is no pronoun. Look at the ending: nuvažiuo-sime.",
+      "-sime is always \"mes\" (we): dgs. I asm."
+    ]
+  },
+  "keywords": [
+    "asmenį",
+    "skaičių"
+  ],
+  "mistakes": [
+    {
+      "value": "vns. III asm.",
+      "hint": {
+        "ru": "«Su seneliu» — это не тот, кто едет. Окончание -sime = mes: dgs. I asm. Для «jis» было бы nuvažiuos.",
+        "en": "\"Su seneliu\" is not who goes. The ending -sime = mes: dgs. I asm. For \"jis\" it would be nuvažiuos."
+      }
+    },
+    {
+      "value": "vns. I asm.",
+      "hint": {
+        "ru": "Для «aš» было бы nuvažiuosiu. -sime — это «mes».",
+        "en": "For \"aš\" it would be nuvažiuosiu. -sime is \"mes\"."
+      }
+    },
+    {
+      "value": "dgs. II asm.",
+      "hint": {
+        "ru": "Для «jūs» было бы nuvažiuosite. -sime — это «mes».",
+        "en": "For \"jūs\" it would be nuvažiuosite. -sime is \"mes\"."
+      }
+    }
+  ]
+}

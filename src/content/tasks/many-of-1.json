@@ -1,0 +1,58 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "spelling",
+  "group": "spelling",
+  "level": 1,
+  "lt": "Pasirink tinkamą žodį. Miške gyvena daug …",
+  "translation": {
+    "ru": "Выбери подходящее слово. В лесу живёт много … (птиц).",
+    "en": "Choose the right word. Many … (birds) live in the forest."
+  },
+  "choices": [
+    "paukščiai",
+    "paukščiu",
+    "paukščių",
+    "paukščius"
+  ],
+  "check": [
+    "paukščių"
+  ],
+  "answer": "paukščių",
+  "steps": {
+    "ru": [
+      "После «daug» спрашиваем «daug ko?» — много кого? чего?",
+      "Тогда на конце носовая ų: paukščių."
+    ],
+    "en": [
+      "After \"daug\" ask \"daug ko?\" (many of what?).",
+      "Then the ending has the nasal ų: paukščių."
+    ]
+  },
+  "keywords": [
+    "daug"
+  ],
+  "mistakes": [
+    {
+      "value": "paukščiu",
+      "hint": {
+        "ru": "Почти! Не хватает хвостика: после «daug» всегда ų — paukščių.",
+        "en": "Almost! The tail is missing: after \"daug\" it is always ų — paukščių."
+      }
+    },
+    {
+      "value": "paukščiai",
+      "hint": {
+        "ru": "Это ответ на «kas?» (кто?). После «daug» спрашиваем «ko?»: paukščių.",
+        "en": "That answers \"kas?\" (who?). After \"daug\" ask \"ko?\": paukščių."
+      }
+    },
+    {
+      "value": "paukščius",
+      "hint": {
+        "ru": "Это ответ на «ką?» (кого?). После «daug» спрашиваем «ko?»: paukščių.",
+        "en": "That answers \"ką?\" (whom?). After \"daug\" ask \"ko?\": paukščių."
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "spelling",
+  "level": 3,
+  "lt": "Pažymėk eilutę, kurioje visi veiksmažodžiai parašyti teisingai.",
+  "translation": {
+    "ru": "Отметь строку, в которой все глаголы написаны правильно.",
+    "en": "Mark the line where every verb is spelled correctly."
+  },
+  "choices": [
+    "Grėpdavo, sukdavo, dirbdavo.",
+    "Nešdavo, augdavo, lipdavo.",
+    "Tebdavo, rėkdavo, nešdavo.",
+    "Augdavo, brėšdavo, lipdavo."
+  ],
+  "check": [
+    "Nešdavo, augdavo, lipdavo."
+  ],
+  "answer": "Nešdavo, augdavo, lipdavo.",
+  "steps": {
+    "ru": [
+      "Проверь каждый глагол по форме на -ti.",
+      "nešti → nešdavo, augti → augdavo, lipti → lipdavo: всё верно.",
+      "В других строках по одной ошибке."
+    ],
+    "en": [
+      "Check every verb with its -ti form.",
+      "nešti → nešdavo, augti → augdavo, lipti → lipdavo: all correct.",
+      "Each other line has one mistake."
+    ]
+  },
+  "keywords": [
+    "eilutę",
+    "visi",
+    "teisingai"
+  ],
+  "mistakes": [
+    {
+      "value": "Grėpdavo, sukdavo, dirbdavo.",
+      "hint": {
+        "ru": "Grėbti (грести граблями) → b: grėbdavo.",
+        "en": "Grėbti (to rake) → b: grėbdavo."
+      }
+    },
+    {
+      "value": "Tebdavo, rėkdavo, nešdavo.",
+      "hint": {
+        "ru": "Tepti (мазать) → p: tepdavo.",
+        "en": "Tepti (to spread) → p: tepdavo."
+      }
+    },
+    {
+      "value": "Augdavo, brėšdavo, lipdavo.",
+      "hint": {
+        "ru": "Brėžti (чертить) → ž: brėždavo.",
+        "en": "Brėžti (to draw lines) → ž: brėždavo."
+      }
+    }
+  ]
+}

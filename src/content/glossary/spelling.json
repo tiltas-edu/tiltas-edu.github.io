@@ -1,0 +1,74 @@
+{
+  "subject": "lithuanian",
+  "title": {
+    "ru": "Правописание: окончания и трудные буквы",
+    "en": "Spelling: endings and tricky letters"
+  },
+  "terms": [
+    {
+      "lt": "galūnė",
+      "ru": "окончание",
+      "en": "ending",
+      "note": {
+        "ru": "Изменяемый конец слова: knyg-a, knyg-os, knyg-ų.",
+        "en": "The changing end of a word: knyg-a, knyg-os, knyg-ų."
+      }
+    },
+    {
+      "lt": "nosinė raidė",
+      "ru": "носовая буква (ą, ę, į, ų)",
+      "en": "nasal letter (ą, ę, į, ų)",
+      "note": {
+        "ru": "Буква с хвостиком. Читается почти так же, как без него, поэтому её легко забыть.",
+        "en": "A letter with a tail. It sounds almost the same as without it, so it is easy to forget."
+      }
+    },
+    {
+      "lt": "daug",
+      "ru": "много",
+      "en": "many, much",
+      "note": {
+        "ru": "После daug спрашиваем «ko?», и на конце ų: daug vaikų, daug medžių.",
+        "en": "After daug ask \"ko?\", and the ending has ų: daug vaikų, daug medžių."
+      }
+    },
+    {
+      "lt": "kilmininkas",
+      "ru": "родительный падеж (kieno? ko?)",
+      "en": "genitive case (whose? of what?)",
+      "note": {
+        "ru": "Во множественном числе всегда кончается на -ų: knygų, paukščių.",
+        "en": "In the plural it always ends in -ų: knygų, paukščių."
+      }
+    },
+    {
+      "lt": "daiktavardis",
+      "ru": "существительное",
+      "en": "noun"
+    },
+    {
+      "lt": "priebalsis",
+      "ru": "согласный звук",
+      "en": "consonant"
+    },
+    {
+      "lt": "balsis",
+      "ru": "гласный звук",
+      "en": "vowel"
+    },
+    {
+      "lt": "praleista raidė",
+      "ru": "пропущенная буква",
+      "en": "missing letter"
+    },
+    {
+      "lt": "įsidėmėtinos rašybos žodis",
+      "ru": "словарное слово (написание надо запомнить)",
+      "en": "word whose spelling must be memorised",
+      "note": {
+        "ru": "Трудную букву нельзя проверить правилом или другим словом, её просто запоминают.",
+        "en": "The tricky letter cannot be checked by a rule or another word; you just remember it."
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "spelling",
+  "level": 2,
+  "lt": "Kokios raidės trūksta? Sujunk veiksmažodį su raide.",
+  "translation": {
+    "ru": "Какой буквы не хватает? Соедини глагол с буквой.",
+    "en": "Which letter is missing? Link each verb to its letter."
+  },
+  "pairs": [
+    {
+      "lt": "bė…davo",
+      "to": "g"
+    },
+    {
+      "lt": "šo…davo",
+      "to": "k"
+    },
+    {
+      "lt": "de…davo",
+      "to": "g"
+    },
+    {
+      "lt": "se…davo",
+      "to": "k"
+    }
+  ],
+  "answer": "bė…davo → g; šo…davo → k; de…davo → g; se…davo → k",
+  "steps": {
+    "ru": [
+      "Для каждого глагола вспомни форму на -ti.",
+      "bėgti, degti → g: bėgdavo, degdavo.",
+      "šokti, sekti → k: šokdavo, sekdavo."
+    ],
+    "en": [
+      "For each verb recall the -ti form.",
+      "bėgti, degti → g: bėgdavo, degdavo.",
+      "šokti, sekti → k: šokdavo, sekdavo."
+    ]
+  },
+  "keywords": [
+    "raidės trūksta",
+    "Sujunk"
+  ],
+  "mistakes": [
+    {
+      "value": "šo…davo → g",
+      "hint": {
+        "ru": "Šokti (танцевать, прыгать) → k: šokdavo.",
+        "en": "Šokti (to dance, to jump) → k: šokdavo."
+      }
+    },
+    {
+      "value": "se…davo → g",
+      "hint": {
+        "ru": "Sekti (следить, рассказывать) → k: sekdavo.",
+        "en": "Sekti (to follow, to tell) → k: sekdavo."
+      }
+    },
+    {
+      "value": "bė…davo → k",
+      "hint": {
+        "ru": "Bėgti (бежать) → g: bėgdavo.",
+        "en": "Bėgti (to run) → g: bėgdavo."
+      }
+    },
+    {
+      "value": "de…davo → k",
+      "hint": {
+        "ru": "Degti (гореть) → g: degdavo.",
+        "en": "Degti (to burn) → g: degdavo."
+      }
+    }
+  ]
+}

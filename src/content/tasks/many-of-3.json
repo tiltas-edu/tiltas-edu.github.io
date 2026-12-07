@@ -1,0 +1,78 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "spelling",
+  "group": "spelling",
+  "level": 2,
+  "lt": "Sujunk žodį su tinkama galūne. Ką rašysi po žodžio „daug“?",
+  "translation": {
+    "ru": "Соедини слово с подходящим окончанием. Что напишешь после слова «daug»?",
+    "en": "Link each word to the right ending. What do you write after \"daug\"?"
+  },
+  "pairs": [
+    {
+      "lt": "daug medž…",
+      "to": "-ių"
+    },
+    {
+      "lt": "daug knyg…",
+      "to": "-ų"
+    },
+    {
+      "lt": "daug obuol…",
+      "to": "-ių"
+    },
+    {
+      "lt": "daug vaik…",
+      "to": "-ų"
+    }
+  ],
+  "answer": "daug medž… → -ių; daug knyg… → -ų; daug obuol… → -ių; daug vaik… → -ų",
+  "steps": {
+    "ru": [
+      "Произнеси слово: medžiai, obuoliai — есть i перед окончанием. Значит medžių, obuolių.",
+      "Knygos, vaikai — i нет. Значит knygų, vaikų.",
+      "В обоих случаях на конце носовая ų."
+    ],
+    "en": [
+      "Say the word: medžiai, obuoliai have i before the ending, so medžių, obuolių.",
+      "Knygos, vaikai have no i, so knygų, vaikų.",
+      "Both end with the nasal ų."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "galūne",
+    "daug"
+  ],
+  "mistakes": [
+    {
+      "value": "daug medž… → -ų",
+      "hint": {
+        "ru": "Medis → medžiai: перед окончанием слышно i. Пишем medžių.",
+        "en": "Medis → medžiai: there is an i before the ending. Write medžių."
+      }
+    },
+    {
+      "value": "daug knyg… → -ių",
+      "hint": {
+        "ru": "Knyga → knygos: i нет. Пишем knygų.",
+        "en": "Knyga → knygos: no i. Write knygų."
+      }
+    },
+    {
+      "value": "daug obuol… → -ų",
+      "hint": {
+        "ru": "Obuolys → obuoliai: есть i. Пишем obuolių.",
+        "en": "Obuolys → obuoliai: there is an i. Write obuolių."
+      }
+    },
+    {
+      "value": "daug vaik… → -ių",
+      "hint": {
+        "ru": "Vaikas → vaikai: i нет. Пишем vaikų.",
+        "en": "Vaikas → vaikai: no i. Write vaikų."
+      }
+    }
+  ]
+}

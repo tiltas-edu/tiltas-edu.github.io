@@ -1,0 +1,59 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "spelling",
+  "group": "spelling",
+  "level": 1,
+  "lt": "Kuris žodis parašytas teisingai? Bibliotekoje yra daug …",
+  "translation": {
+    "ru": "Какое слово написано правильно? В библиотеке много … (книг).",
+    "en": "Which word is spelled correctly? The library has many … (books)."
+  },
+  "choices": [
+    "knygu",
+    "knygų",
+    "knygos",
+    "knygas"
+  ],
+  "check": [
+    "knygų"
+  ],
+  "answer": "knygų",
+  "steps": {
+    "ru": [
+      "«Daug ko?» — много чего? Книг.",
+      "Knyga → daug knygų, на конце ų."
+    ],
+    "en": [
+      "\"Daug ko?\" — many of what? Books.",
+      "Knyga → daug knygų, ending with ų."
+    ]
+  },
+  "keywords": [
+    "teisingai",
+    "daug"
+  ],
+  "mistakes": [
+    {
+      "value": "knygu",
+      "hint": {
+        "ru": "Не хватает хвостика у u. После «daug» пишем ų: knygų.",
+        "en": "The u needs its tail. After \"daug\" write ų: knygų."
+      }
+    },
+    {
+      "value": "knygos",
+      "hint": {
+        "ru": "Это «kas?» во множественном числе. После «daug» нужно «ko?»: knygų.",
+        "en": "That is \"kas?\" in the plural. After \"daug\" use \"ko?\": knygų."
+      }
+    },
+    {
+      "value": "knygas",
+      "hint": {
+        "ru": "Это «ką?». После «daug» нужно «ko?»: knygų.",
+        "en": "That is \"ką?\". After \"daug\" use \"ko?\": knygų."
+      }
+    }
+  ]
+}

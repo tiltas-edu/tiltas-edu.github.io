@@ -112,6 +112,33 @@
         "ru": "Перед -davo согласная та же, что в -ti: vežti → veždavo, rišti → rišdavo, kepti → kepdavo.",
         "en": "Before -davo the consonant stays as in -ti: vežti → veždavo, rišti → rišdavo, kepti → kepdavo."
       }
+    },
+    {
+      "lt": "pirmasis asmuo (I asm.)",
+      "ru": "1-е лицо: aš, mes",
+      "en": "1st person: aš, mes",
+      "note": {
+        "ru": "Будущее: aš -siu, mes -sime.",
+        "en": "Future: aš -siu, mes -sime."
+      }
+    },
+    {
+      "lt": "antrasis asmuo (II asm.)",
+      "ru": "2-е лицо: tu, jūs",
+      "en": "2nd person: tu, jūs",
+      "note": {
+        "ru": "Будущее: tu -si, jūs -site.",
+        "en": "Future: tu -si, jūs -site."
+      }
+    },
+    {
+      "lt": "trečiasis asmuo (III asm.)",
+      "ru": "3-е лицо: jis, ji, jie, jos",
+      "en": "3rd person: jis, ji, jie, jos",
+      "note": {
+        "ru": "Будущее: одна форма на -s для одного и для многих: jis žais, jie žais.",
+        "en": "Future: one -s form for one and for many: jis žais, jie žais."
+      }
     }
   ]
 }

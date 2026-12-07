@@ -1,0 +1,81 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "verb-person",
+  "level": 2,
+  "lt": "Sujunk įvardį su tinkamu veiksmažodžiu.",
+  "translation": {
+    "ru": "Соедини местоимение с подходящим глаголом.",
+    "en": "Link each pronoun to the right verb."
+  },
+  "pairs": [
+    {
+      "lt": "aš",
+      "to": "žaisiu"
+    },
+    {
+      "lt": "tu",
+      "to": "žaisi"
+    },
+    {
+      "lt": "jis",
+      "to": "žais"
+    },
+    {
+      "lt": "mes",
+      "to": "žaisime"
+    },
+    {
+      "lt": "jūs",
+      "to": "žaisite"
+    }
+  ],
+  "answer": "aš → žaisiu; tu → žaisi; jis → žais; mes → žaisime; jūs → žaisite",
+  "steps": {
+    "ru": [
+      "Будущее время: основа žais- + окончание.",
+      "aš -siu, tu -si, jis/ji/jie -s.",
+      "mes -sime, jūs -site."
+    ],
+    "en": [
+      "Future tense: stem žais- + ending.",
+      "aš -siu, tu -si, jis/ji/jie -s.",
+      "mes -sime, jūs -site."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "įvardį"
+  ],
+  "mistakes": [
+    {
+      "value": "mes → žaisite",
+      "hint": {
+        "ru": "-site — это «jūs». Для «mes» — -sime: žaisime.",
+        "en": "-site is \"jūs\". For \"mes\" use -sime: žaisime."
+      }
+    },
+    {
+      "value": "jūs → žaisime",
+      "hint": {
+        "ru": "-sime — это «mes». Для «jūs» — -site: žaisite.",
+        "en": "-sime is \"mes\". For \"jūs\" use -site: žaisite."
+      }
+    },
+    {
+      "value": "tu → žaisiu",
+      "hint": {
+        "ru": "-siu — это «aš». Для «tu» — -si: žaisi.",
+        "en": "-siu is \"aš\". For \"tu\" use -si: žaisi."
+      }
+    },
+    {
+      "value": "aš → žaisi",
+      "hint": {
+        "ru": "-si — это «tu». Для «aš» — -siu: žaisiu.",
+        "en": "-si is \"tu\". For \"aš\" use -siu: žaisiu."
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "verb-person",
+  "level": 1,
+  "lt": "Įrašyk tinkamą veiksmažodį. Rytoj jūs … naują dainą.",
+  "translation": {
+    "ru": "Впиши подходящий глагол. Завтра вы … новую песню (выучите).",
+    "en": "Fill in the right verb. Tomorrow you (all) … a new song (will learn)."
+  },
+  "choices": [
+    "išmoksiu",
+    "išmoks",
+    "išmoksime",
+    "išmoksite"
+  ],
+  "check": [
+    "išmoksite"
+  ],
+  "answer": "išmoksite",
+  "steps": {
+    "ru": [
+      "«Jūs» — вы, 2-е лицо множественного числа.",
+      "Будущее время для «jūs»: -site. Jūs išmoksite."
+    ],
+    "en": [
+      "\"Jūs\" is you (plural), 2nd person plural.",
+      "The future ending for \"jūs\" is -site. Jūs išmoksite."
+    ]
+  },
+  "keywords": [
+    "jūs",
+    "Rytoj"
+  ],
+  "mistakes": [
+    {
+      "value": "išmoksiu",
+      "hint": {
+        "ru": "-siu — это «aš» (я). Для «jūs» — -site.",
+        "en": "-siu is \"aš\" (I). For \"jūs\" use -site."
+      }
+    },
+    {
+      "value": "išmoks",
+      "hint": {
+        "ru": "Так говорят о «jis, ji, jie» (он, она, они). Для «jūs» — -site.",
+        "en": "That is for \"jis, ji, jie\" (he, she, they). For \"jūs\" use -site."
+      }
+    },
+    {
+      "value": "išmoksime",
+      "hint": {
+        "ru": "-sime — это «mes» (мы). Для «jūs» — -site.",
+        "en": "-sime is \"mes\" (we). For \"jūs\" use -site."
+      }
+    }
+  ]
+}

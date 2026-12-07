@@ -1,0 +1,43 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "spelling",
+  "level": 1,
+  "lt": "Kokios raidės trūksta? Vasarą močiutė kiekvieną sekmadienį ke…davo blynų.",
+  "translation": {
+    "ru": "Какой буквы не хватает? Летом бабушка каждое воскресенье пекла (бывало) блины.",
+    "en": "Which letter is missing? In summer grandma used to make pancakes every Sunday."
+  },
+  "choices": [
+    "p",
+    "b"
+  ],
+  "check": [
+    "p"
+  ],
+  "answer": "p",
+  "steps": {
+    "ru": [
+      "Найди неопределённую форму (bendratis): kepti — печь.",
+      "Перед -davo та же буква, что перед -ti: kepti → kepdavo."
+    ],
+    "en": [
+      "Find the infinitive (bendratis): kepti — to bake.",
+      "Before -davo comes the same letter as before -ti: kepti → kepdavo."
+    ]
+  },
+  "keywords": [
+    "raidės trūksta",
+    "kiekvieną"
+  ],
+  "mistakes": [
+    {
+      "value": "b",
+      "hint": {
+        "ru": "На слух похоже на b. Проверь по -ti: kepti → p: kepdavo.",
+        "en": "It sounds like b. Check with -ti: kepti → p: kepdavo."
+      }
+    }
+  ]
+}
