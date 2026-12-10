@@ -45,7 +45,8 @@ const soon = [
     {topWords.length > 0 && (
       <p class="hero__words" lang="lt">{topWords.map((w) => <span>{w.lemma}</span>)}</p>
     )}
-    <a class="btn" href={`${base}/${lang}/words/`}><Icon name="book" /> {tr.startLearning}</a>
+    <!-- Soft: "For today" above is the main next step; this is the long-term goal. -->
+    <a class="btn btn--soft" href={`${base}/${lang}/words/`}><Icon name="book" /> {tr.startLearning}</a>
   </section>
 
   <h2>{tr.subjects}</h2>
@@ -68,15 +69,22 @@ const soon = [
     ))}
   </div>
 
-  <h2>{tr.myMistakes}</h2>
-  <p>{tr.reviewLead}</p>
-  <div class="row">
-    <a class="btn" href={`${base}/${lang}/review/`}><Icon name="bulb" /> {tr.myMistakes}</a>
-    <a class="btn btn--soft" href={`${base}/${lang}/asked/`}><Icon name="tasks" /> {tr.askedTitle}</a>
-    <a class="btn btn--soft" href={`${base}/${lang}/achievements/`}><Icon name="medal" /> {tr.achievements}</a>
-    <a class="btn btn--soft" href={`${base}/${lang}/transfer/`}><Icon name="devices" /> {tr.transferTitle}</a>
+  <h2>{tr.myPractice}</h2>
+  <!-- Each place says what it is for, so the child does not have to guess. -->
+  <div class="grid">
+    {[
+      { href: 'review', icon: 'bulb', title: tr.myMistakes, lead: tr.practiceMistakes },
+      { href: 'asked', icon: 'tasks', title: tr.askedTitle, lead: tr.askedCardLead },
+      { href: 'achievements', icon: 'medal', title: tr.achievements, lead: tr.practiceMedals },
+      { href: 'transfer', icon: 'devices', title: tr.transferTitle, lead: tr.practiceTransfer },
+    ].map((x) => (
+      <a class="card" href={`${base}/${lang}/${x.href}/`}>
+        <strong><Icon name={x.icon as 'bulb'} /> {x.title}</strong>
+        <div class="note">{x.lead}</div>
+      </a>
+    ))}
   </div>
-  <script type="application/json" id="home-tasks" data-of={tr.progressOf} set:html={JSON.stringify(tasks)} />
+  <script type="application/json" id="home-tasks" data-of={tr.solvedOf} set:html={JSON.stringify(tasks)} />
   <script>
     import { count, loadAll, type Item } from '../../lib/progress';
 

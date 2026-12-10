@@ -16,7 +16,8 @@ interface Props {
 }
 
 // Medals on every page: a column at the side on wide screens, a small "3 of 8" pill in the header on phones,
-// and a notice when a new medal is earned (on any page, right after the answer or the word card that earned it).
+// and a notice when a new medal is earned (on any page, right after the answer or the word card that earned it);
+// the notice stays until it is closed.
 export default function MedalRail({ base, lang, href, rail, names, labels }: Props) {
   const [facts, setFacts] = useState<Facts | null>(null);
   const [fresh, setFresh] = useState<BadgeId[]>([]);
@@ -44,12 +45,6 @@ export default function MedalRail({ base, lang, href, rail, names, labels }: Pro
     return () => { alive = false; for (const e of evs) window.removeEventListener(e, update); };
   }, [base]);
 
-  useEffect(() => {
-    if (!fresh.length) return;
-    const t = setTimeout(() => setFresh([]), 8000);
-    return () => clearTimeout(t);
-  }, [fresh]);
-
   if (!facts) return null;
   const have = (b: (typeof BADGES)[number]) => b.have(facts);
   const count = BADGES.filter((b) => have(b) >= b.goal).length;
@@ -60,7 +55,7 @@ export default function MedalRail({ base, lang, href, rail, names, labels }: Pro
   return (
     <>
       <a className={`medal-pill${rail ? ' medal-pill--rail' : ''}`} href={href} aria-label={`${labels.medals}: ${of}`}>
-        <Icon name="medal" /> {count}/{BADGES.length}
+        <Icon name="medal" /> <span className="medal-pill__lbl">{labels.medals}</span> {count}/{BADGES.length}
       </a>
       {rail && (
         <aside className="medal-rail" aria-label={labels.medals}>
@@ -91,8 +86,9 @@ export default function MedalRail({ base, lang, href, rail, names, labels }: Pro
                 <Medal badge={b} have={b.goal} size="big" />
                 <div>
                   <div className="note">{labels.newMedal}</div>
-                  <strong lang="lt">{b.lt}</strong>
-                  <div>{names[b.id].name}</div>
+                  {/* Stays until closed (no timer): a slow reader in a second language must not miss it. */}
+                  <strong className="medal-news__name">{names[b.id].name}</strong>
+                  <div lang="lt" className="medal-news__lt">{b.lt}</div>
                 </div>
               </div>
             ))}

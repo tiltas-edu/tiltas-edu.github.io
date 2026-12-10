@@ -27,7 +27,7 @@ for (const u of unitEntries()) put(u.lemma, u.ru, u.en);
   <p class="lead">{tr.transferLead}</p>
   <Transfer client:only="react" path={`${base}/${lang}/transfer/`} dict={dict} labels={{
     fromHere: tr.transferFromHere, fromHereLead: tr.transferFromHereLead, nothing: tr.transferNothing, scan: tr.transferScan,
-    tooBig: tr.transferTooBig, copy: tr.transferCopy, copied: tr.transferCopied, share: tr.transferShare, download: tr.transferDownload,
+    tooBig: tr.transferTooBig, copy: tr.transferCopy, copied: tr.transferCopied, copyFail: tr.transferCopyFail, link: tr.transferLink, share: tr.transferShare, download: tr.transferDownload,
     toHere: tr.transferToHere, toHereLead: tr.transferToHereLead, upload: tr.transferUpload, found: tr.transferFound,
     add: tr.transferAdd, added: tr.transferAdded, bad: tr.transferBad, cancel: tr.cancel,
     tasks: tr.transferTasks, words: tr.transferWords, asked: tr.transferAsked, days: tr.transferDays,

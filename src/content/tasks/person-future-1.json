@@ -15,6 +15,24 @@
     "dgs. I asm.",
     "dgs. II asm."
   ],
+  "choiceNotes": {
+    "vns. I asm.": {
+      "ru": "vienaskaita, I asmuo: aš (я)",
+      "en": "singular, 1st person: aš (I)"
+    },
+    "vns. III asm.": {
+      "ru": "vienaskaita, III asmuo: jis, ji (он, она)",
+      "en": "singular, 3rd person: jis, ji (he, she)"
+    },
+    "dgs. I asm.": {
+      "ru": "daugiskaita, I asmuo: mes (мы)",
+      "en": "plural, 1st person: mes (we)"
+    },
+    "dgs. II asm.": {
+      "ru": "daugiskaita, II asmuo: jūs (вы)",
+      "en": "plural, 2nd person: jūs (you all)"
+    }
+  },
   "check": [
     "dgs. I asm."
   ],
@@ -37,22 +55,22 @@
     {
       "value": "vns. III asm.",
       "hint": {
-        "ru": "«Su seneliu» — это не тот, кто едет. Окончание -sime = mes: dgs. I asm. Для «jis» было бы nuvažiuos.",
-        "en": "\"Su seneliu\" is not who goes. The ending -sime = mes: dgs. I asm. For \"jis\" it would be nuvažiuos."
+        "ru": "«Su seneliu» — это не тот, кто едет. Посмотри на окончание -sime: кто так говорит о себе?",
+        "en": "\"Su seneliu\" is not who goes. Look at the ending -sime: who says it about themselves?"
       }
     },
     {
       "value": "vns. I asm.",
       "hint": {
-        "ru": "Для «aš» было бы nuvažiuosiu. -sime — это «mes».",
-        "en": "For \"aš\" it would be nuvažiuosiu. -sime is \"mes\"."
+        "ru": "Для «aš» было бы nuvažiuosiu. Посмотри на окончание -sime: это один человек или несколько?",
+        "en": "For \"aš\" it would be nuvažiuosiu. Look at the ending -sime: one person or several?"
       }
     },
     {
       "value": "dgs. II asm.",
       "hint": {
-        "ru": "Для «jūs» было бы nuvažiuosite. -sime — это «mes».",
-        "en": "For \"jūs\" it would be nuvažiuosite. -sime is \"mes\"."
+        "ru": "Для «jūs» было бы nuvažiuosite. Окончание -sime — это говорящие о себе.",
+        "en": "For \"jūs\" it would be nuvažiuosite. The ending -sime is the speakers about themselves."
       }
     }
   ]

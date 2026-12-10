@@ -6,7 +6,7 @@ import { visual } from '../../../i18n/visual';
 import type { Scheme } from '../../../lib/scheme';
 import { getCollection } from 'astro:content';
 import { languages, t, type Lang, base } from '../../../i18n/ui';
-import type { Subject } from '../../../lib/subjects';
+import { groupKey, type Subject } from '../../../lib/subjects';
 import { frequency } from '../../../lib/frequency';
 import { wordsInText } from '../../../lib/pos';
 import { fold, stem, tokenize } from '../../../lib/lookup';
@@ -22,6 +22,12 @@ const lang = Astro.params.lang as Lang;
 const tr = t(lang);
 const { entry } = Astro.props;
 const d = entry.data;
+// "Who does it? · task 2 of 5": the group and the place in it, in the same order as on the subject page.
+const inGroup = (await getCollection('tasks'))
+  .filter((x) => x.data.subject === d.subject && x.data.group === d.group)
+  .sort((a, b) => a.data.level - b.data.level || a.id.localeCompare(b.id));
+const groupTitle = tr[groupKey(d.group) as keyof typeof tr] ?? d.group;
+const place = tr.taskOf.replace('{n}', String(inGroup.findIndex((x) => x.id === entry.id) + 1)).replace('{total}', String(inGroup.length));
 
 // Terms of the task's topic first, then the general ones: task wording and the small words.
 const general = ['task-wording', 'small-words'];
@@ -35,17 +41,23 @@ const tap = tokenize(d.lt, frequency.words, glossaries.flatMap((g) => g.data.ter
 // Glossary terms whose every word (minus its ending) starts a word of the task text.
 // Short words must match whole, so "kiek" does not match "kiekvienas". Nasal letters are folded,
 // so "plotas" finds "plotą". Only the part before " / " and outside "( )" is matched.
-const taskWords = fold(d.lt).match(/[\p{L}\p{M}]+/gu) ?? [];
+// The answer options count too: "dgs. I asm." in a choice needs its words explained as much as the question.
+const fullText = [d.lt, ...(d.choices ?? []), ...(d.pairs ?? []).flatMap((p) => [p.lt, p.to])].join(' \n ');
+const taskWords = fold(fullText).match(/[\p{L}\p{M}]+/gu) ?? [];
+// A term with an abbreviation in brackets ("daugiskaita (dgs.)") also matches where the abbreviation is written.
+const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const abbr = (lt: string) => [...lt.matchAll(/\(([^)]*\.)\)/g)].some(([, a]) => new RegExp(`(^|[^\\p{L}])${esc(fold(a))}`, 'u').test(fold(fullText)));
 const has = (word: string) => taskWords.some((w) => (word.length < 5 ? w === word : w.startsWith(stem(word))));
 const seen = new Set<string>();
 const words = glossaries.flatMap((g) => g.data.terms).filter((term) => {
   const parts = fold(term.lt.split(' / ')[0].replace(/\(.*?\)/g, '')).match(/[\p{L}\p{M}]+/gu) ?? [];
-  if (!parts.length || !parts.every(has) || seen.has(term.lt)) return false;
+  if (!parts.length || !(parts.every(has) || abbr(term.lt)) || seen.has(term.lt)) return false;
   seen.add(term.lt);
   return true;
 });
 // Words of real textbook tasks met in this text that no glossary row above explains, most frequent first.
 const explained = new Set(words.flatMap((w) => w.lt.toLowerCase().match(/[\p{L}\p{M}]+/gu) ?? []));
+const notes = d.choiceNotes ? Object.fromEntries(Object.entries(d.choiceNotes).map(([k, v]) => [k, v[lang]])) : undefined;
 const often = wordsInText(frequency.words, d.lt, explained).slice(0, 8);
 // The form as written in this task, when it is not the dictionary form: "būti (yra)".
 const ltLower = new Set(d.lt.toLowerCase().match(/[\p{L}\p{M}]+/gu) ?? []);
@@ -60,9 +72,9 @@ const pages = {
 const see = d.see.map((href) => ({ href, title: pages[href][0], lead: pages[href][1] }));
 const unit = d.choices || d.pairs || !/^\d/.test(d.answer) ? undefined : d.answer.replace(/^[\d\s.,]+/, '') || undefined;
 ---
-<Layout lang={lang} title={`${tr.task}: ${d.lt.slice(0, 50)}`}>
+<Layout lang={lang} title={`${groupTitle} · ${place}`}>
   <p><a href={`${base}/${lang}/${d.subject}/`}>← {tr[d.subject as Subject]}</a></p>
-  <h1>{tr.task}</h1>
+  <h1>{groupTitle} <span class="h1-sub">{place}</span></h1>
 
   <TapText client:load tokens={tap.tokens} entries={tap.entries} lang={lang} total={frequency.tasks} myWordsHref={`${base}/${lang}/my-words/`}
     labels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close }} />
@@ -72,6 +84,15 @@ const unit = d.choices || d.pairs || !/^\d/.test(d.answer) ? undefined : d.answe
     <summary>{tr.showTranslation}</summary>
     <p class="task-tr">{d.translation[lang]}</p>
   </details>
+
+  <!-- The answer right under the task: it is what the page is for. Words and hints help below it. -->
+  <h2>{tr.yourAnswer}</h2>
+  <TaskCheck client:load taskId={entry.id} lang={lang} accepted={d.check} unit={unit} choices={d.choices} notes={notes} pairs={d.pairs}
+    mistakes={d.mistakes.map((m) => ({ value: m.value, hint: m.hint[lang] }))}
+    labels={{ yourAnswer: tr.yourAnswer, check: tr.check, correct: tr.correct, wrong: tr.wrong, tryAgain: tr.tryAgain, recheckNote: tr.recheckNote, fixed: tr.fixed, pairsHint: tr.pairsHint, options: tr.options, pairRight: tr.pairRight, pairWrong: tr.pairWrong }} />
+
+  <Hints client:load taskId={entry.id} lang={lang} scheme={d.scheme as Scheme | undefined} steps={d.steps[lang]} answer={d.answer}
+    labels={{ hint: tr.hint, hintOf: tr.hintOf, scheme: tr.scheme, firstStep: tr.firstStep, solution: tr.solution, showSolution: tr.showSolution, answer: tr.answer }} />
 
   {words.length > 0 && (
     <>
@@ -85,26 +106,18 @@ const unit = d.choices || d.pairs || !/^\d/.test(d.answer) ? undefined : d.answe
   )}
 
   {often.length > 0 && (
-    <>
-      <h2>{tr.oftenWords}</h2>
+    <details class="reveal">
+      <summary>{tr.moreWords} ({often.length})</summary>
       <p class="note">{tr.oftenWordsLead} <a href={`${base}/${lang}/words/`}>{tr.topWords}</a></p>
       <table class="terms">
         <tbody>
           {often.map((w) => (
-            <tr><td><strong lang="lt">{w.lemma}</strong>{asWritten(w) && <span class="note" lang="lt"> ({asWritten(w)})</span>}</td><td>{w[lang]}</td><td class="note nowrap">{tr.inTasks.replace('{count}', String(w.tasks)).replace('{total}', String(frequency.tasks))}</td></tr>
+            <tr><td><strong lang="lt">{w.lemma}</strong>{asWritten(w) && <span class="note" lang="lt"> ({asWritten(w)})</span>}</td><td>{w[lang]}</td><td class="note">{tr.inTasks.replace('{count}', String(w.tasks)).replace('{total}', String(frequency.tasks))}</td></tr>
           ))}
         </tbody>
       </table>
-    </>
+    </details>
   )}
-
-  <h2>{tr.yourAnswer}</h2>
-  <TaskCheck client:load taskId={entry.id} accepted={d.check} unit={unit} choices={d.choices} pairs={d.pairs}
-    mistakes={d.mistakes.map((m) => ({ value: m.value, hint: m.hint[lang] }))}
-    labels={{ yourAnswer: tr.yourAnswer, check: tr.check, correct: tr.correct, wrong: tr.wrong, tryAgain: tr.tryAgain, recheckNote: tr.recheckNote, fixed: tr.fixed, pairsHint: tr.pairsHint, options: tr.options }} />
-
-  <Hints client:load taskId={entry.id} lang={lang} scheme={d.scheme as Scheme | undefined} steps={d.steps[lang]} answer={d.answer}
-    labels={{ hint: tr.hint, hintOf: tr.hintOf, scheme: tr.scheme, firstStep: tr.firstStep, solution: tr.solution, showSolution: tr.showSolution, answer: tr.answer }} />
 
   {see.length > 0 && (
     <>

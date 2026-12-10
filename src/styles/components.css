@@ -98,6 +98,8 @@ mark.diff { background: var(--c-accent); color: var(--c-on-accent); padding: 0 0
 ol.steps { padding-left: 1.4em; } ol.steps li { margin: var(--s-2) 0; padding-left: var(--s-1); }
 .answer { font-weight: 900; font-size: 1.2em; }
 .reveal { margin-block: var(--s-4); }
+/* "task 2 of 5" under the group title of a task page. */
+.h1-sub { display: block; font-size: var(--fs-base); font-weight: 700; color: var(--c-muted); }
 .reveal > .task-tr { margin-top: var(--s-2); }
 details > summary { cursor: pointer; font-weight: 900; min-height: var(--tap); display: flex; align-items: center; }
 
@@ -220,6 +222,8 @@ input[type='text']:focus-visible { border-color: var(--c-brand); }
 .choice:hover { background: var(--c-surface-2); }
 .choice:has(input:checked) { border-color: var(--c-brand); background: var(--c-surface-2); }
 .choice input { accent-color: var(--c-brand); width: 1.25rem; height: 1.25rem; }
+/* What a coded option means ("dgs. I asm."), under the option in the page language. */
+.choice__note { display: block; font-weight: 400; font-size: var(--fs-small); color: var(--c-muted); }
 button.choice { font: inherit; font-weight: 700; color: var(--c-ink); text-align: left; }
 /* A trap already tried in the "What is asked?" trainer: ruled out, not wrong-red. */
 .choice--off { border-style: dashed; color: var(--c-muted); cursor: default; text-decoration: line-through; }
@@ -232,7 +236,9 @@ button.choice { font: inherit; font-weight: 700; color: var(--c-ink); text-align
 .pairs__right { display: flex; flex-wrap: wrap; gap: var(--s-2); align-content: start; }
 .pair { width: 100%; min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) var(--s-3); background: var(--c-surface); border: var(--border-w) solid var(--c-line); border-radius: var(--radius-sm); font: inherit; font-weight: 700; color: var(--c-ink); text-align: left; cursor: pointer; }
 .pair[aria-pressed="true"] { border-color: var(--c-brand); background: var(--c-surface-2); }
-.pair__to { min-width: 3rem; padding: 0 var(--s-2); border-radius: var(--radius-sm); background: var(--c-surface-2); text-align: center; }
+.pair__to { min-width: 3rem; padding: 0 var(--s-2); border-radius: var(--radius-sm); background: var(--c-surface-2); text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1); }
+.pair--bad .pair__to .icon { color: var(--c-error); }
+.pair--ok .pair__to .icon { color: var(--c-success); }
 .pair--bad { border-color: var(--c-error); border-style: dashed; }
 .pair--bad .pair__to { background: var(--c-hint-bg); }
 .pair--ok { border-color: var(--c-success); }
@@ -486,6 +492,8 @@ mark .tap-word { text-decoration-color: currentColor; }
   display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap); padding: 0 var(--s-3);
   border-radius: 999px; background: var(--c-surface-2); color: var(--c-ink); font-weight: 900; text-decoration: none; font-variant-numeric: tabular-nums;
 }
+/* The word "Medals" in the pill only where the header has room; the link label always says it. */
+@media (max-width: 30rem) { .medal-pill__lbl { display: none; } }
 .medal-rail { display: none; }
 @media (min-width: 76rem) {
   .medal-pill--rail { display: none; }
@@ -517,6 +525,7 @@ mark .tap-word { text-decoration-color: currentColor; }
   border-radius: var(--radius); padding: var(--s-4); box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.18);
 }
 .medal-news__row { display: flex; align-items: center; gap: var(--s-3); }
+.medal-news__name, .medal-news__lt { display: block; font-weight: 700; }
 .medal-news__row + .medal-news__row { margin-top: var(--s-3); }
 
 .goal { margin-block: var(--s-5); }
@@ -543,4 +552,5 @@ mark .tap-word { text-decoration-color: currentColor; }
 .qr { display: block; width: min(100%, 26rem); height: auto; background: var(--qr-bg); color: var(--qr-ink); border-radius: var(--radius-sm); padding: var(--s-2); }
 .transfer-box { margin-block: var(--s-5); }
 .transfer-box ul { margin-block: var(--s-2); }
+.transfer-copy input { width: 100%; }
 .btn:has(input[type='file']:focus-visible) { box-shadow: var(--focus); }

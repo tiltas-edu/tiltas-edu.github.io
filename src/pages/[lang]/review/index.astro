@@ -61,6 +61,7 @@ const items = tasks.map((x) => ({ id: x.id, subject: x.data.subject, group: x.da
     <button type="button" class="btn btn--soft" data-reset-ask>{tr.resetProgress}</button>
     <div class="callout callout--bad" data-reset-confirm hidden>
       <p>{tr.resetAsk}</p>
+      <p>{tr.resetSaveFirst} <a href={`${base}/${lang}/transfer/`}>{tr.transferTitle}</a></p>
       <div class="row">
         <button type="button" class="btn" data-reset-yes>{tr.resetYes}</button>
         <button type="button" class="btn btn--soft" data-reset-no>{tr.cancel}</button>
@@ -98,6 +99,8 @@ const items = tasks.map((x) => ({ id: x.id, subject: x.data.subject, group: x.da
       const logs = loadAll(data.items.map((x) => x.id));
       const all = count(data.items, logs, 'subject').all;
       for (const k of ['solved', 'first', 'review', 'recheck'] as const) $(`[data-stat="${k}"]`).textContent = String(all[k]);
+      // Nothing answered yet: no wall of zeros, only the calm "empty" note below.
+      $('[data-stats]').hidden = all.solved + all.review + all.recheck === 0;
       $('[data-stat-of]').textContent = `(${data.of.replace('{n}', String(all.solved)).replace('{total}', String(all.total))})`;
 
       const tpl = $<HTMLTemplateElement>('[data-card-tpl]');

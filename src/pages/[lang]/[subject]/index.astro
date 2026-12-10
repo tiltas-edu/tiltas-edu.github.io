@@ -56,7 +56,7 @@ const groups = subjects[subject]
     {glossary.map((g) => (
       <a class="card" href={`${base}/${lang}/glossary/${g.id}/`}>
         <strong>{g.data.title[lang]}</strong>
-        <div class="note">{g.data.terms.length} · {tr.flashcards.toLowerCase()}</div>
+        <div class="note">{tr.wordsN.replace("{n}", String(g.data.terms.length))} · {tr.flashcards.toLowerCase()}</div>
       </a>
     ))}
   </div>
@@ -92,7 +92,7 @@ const groups = subjects[subject]
       </div>
     </>
   ))}
-  <span data-of={tr.progressOf} hidden></span>
+  <span data-of={tr.solvedOf} hidden></span>
   <script>
     import { count, loadAll } from '../../../lib/progress';
 

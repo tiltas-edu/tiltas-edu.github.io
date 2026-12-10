@@ -8,18 +8,22 @@ import { hintForLinks, linkText, rightSide, wrongOnes, type Links, type Pair } f
 interface Props {
   /** Remembered in this browser once solved, so the subject page can mark it. */
   taskId: string;
+  /** Page language, for the option notes. */
+  lang?: string;
   accepted: string[];
   /** Typical wrong answers with a hint in the page language. */
   mistakes?: { value: string; hint: string }[];
-  labels: { yourAnswer: string; check: string; correct: string; wrong: string; tryAgain: string; recheckNote: string; fixed: string; pairsHint: string; options: string };
+  labels: { yourAnswer: string; check: string; correct: string; wrong: string; tryAgain: string; recheckNote: string; fixed: string; pairsHint: string; options: string; pairRight: string; pairWrong: string };
   unit?: string;
   /** Answer options (Lithuanian). Without them the child types a number. */
   choices?: string[];
+  /** What a short or coded option means, in the page language ("dgs. I asm." → "plural, 1st person: we"). */
+  notes?: Record<string, string>;
   /** A "Sujunk" task: link each left item to an option on the right. */
   pairs?: Pair[];
 }
 
-export default function TaskCheck({ taskId, accepted, mistakes = [], labels, unit, choices, pairs }: Props) {
+export default function TaskCheck({ taskId, lang, accepted, mistakes = [], labels, unit, choices, notes = {}, pairs }: Props) {
   const [value, setValue] = useState('');
   // Match tasks: the links so far, the left item waiting for its option, the rows that were wrong.
   const [links, setLinks] = useState<Links>({});
@@ -84,7 +88,12 @@ export default function TaskCheck({ taskId, accepted, mistakes = [], labels, uni
                 <button type="button" className={`pair${bad.includes(i) ? ' pair--bad' : ''}${state === 'ok' ? ' pair--ok' : ''}`}
                   aria-pressed={sel === i} onClick={() => setSel(i)}>
                   <span lang="lt">{p.lt}</span>
-                  <span className="pair__to" lang="lt">{links[i] ?? '?'}</span>
+                  <span className="pair__to" lang="lt">
+                    {/* Right or wrong is said by an icon and words too, not by the colour alone. */}
+                    {bad.includes(i) && <><Icon name="x" /><span className="sr-only">{labels.pairWrong}: </span></>}
+                    {state === 'ok' && <><Icon name="check" /><span className="sr-only">{labels.pairRight}: </span></>}
+                    {links[i] ?? '?'}
+                  </span>
                 </button>
               </li>
             ))}
@@ -103,7 +112,7 @@ export default function TaskCheck({ taskId, accepted, mistakes = [], labels, uni
             <label key={c} className="choice" lang="lt">
               <input type="radio" name="answer" value={c} checked={value === c}
                 onChange={() => { setValue(c); setState('idle'); }} />
-              <span>{c}</span>
+              <span>{c}{notes[c] && <span className="choice__note native" lang={lang}>{notes[c]}</span>}</span>
             </label>
           ))}
         </fieldset>

@@ -10,7 +10,7 @@ interface Props {
   dict: Dict;
   labels: {
     fromHere: string; fromHereLead: string; nothing: string; scan: string; tooBig: string;
-    copy: string; copied: string; share: string; download: string;
+    copy: string; copied: string; copyFail: string; link: string; share: string; download: string;
     toHere: string; toHereLead: string; upload: string; found: string; add: string; added: string; bad: string; cancel: string;
     tasks: string; words: string; asked: string; days: string;
   };
@@ -46,7 +46,7 @@ function Counts({ s, labels }: { s: Summary; labels: Props['labels'] }) {
 export default function Transfer({ path, dict, labels }: Props) {
   const [here, setHere] = useState<Bundle | null>(null);
   const [link, setLink] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'no' | 'yes' | 'failed'>('no');
   const [incoming, setIncoming] = useState<Bundle | null>(null);
   const [state, setState] = useState<'idle' | 'bad' | 'added'>('idle');
   const fileRef = useRef<HTMLInputElement>(null);
@@ -61,7 +61,13 @@ export default function Transfer({ path, dict, labels }: Props) {
     refresh();
     // Opened from a QR code or a link (also pasted into this very tab): read what it brings, add it only on a tap.
     const read = () => {
-      if (/[#&]p=/.test(location.hash)) decode(location.hash, dict).then((b) => { setIncoming(b); setState(b ? 'idle' : 'bad'); });
+      if (!/[#&]p=/.test(location.hash)) return;
+      decode(location.hash, dict).then((b) => {
+        setIncoming(b);
+        setState(b ? 'idle' : 'bad');
+        // A broken code leaves the address bar too: nothing to keep from it.
+        if (!b) history.replaceState(null, '', location.pathname);
+      });
     };
     read();
     window.addEventListener('hashchange', read);
@@ -83,7 +89,7 @@ export default function Transfer({ path, dict, labels }: Props) {
     refresh();
   };
   const copy = async () => {
-    try { await navigator.clipboard.writeText(link); setCopied(true); } catch { /* the link stays visible to copy by hand */ }
+    try { await navigator.clipboard.writeText(link); setCopied('yes'); } catch { setCopied('failed'); }
   };
   const share = () => navigator.share({ title: 'Tiltas', url: link }).catch(() => { /* closed */ });
   const download = () => {
@@ -124,10 +130,20 @@ export default function Transfer({ path, dict, labels }: Props) {
             <Counts s={summary(here)} labels={labels} />
             {fitsQr(link) ? <><p>{labels.scan}</p><Qr text={link} label={labels.scan} /></> : <p className="note">{labels.tooBig}</p>}
             <div className="row">
-              <button type="button" className="btn" onClick={copy}><Icon name="link" /> {copied ? labels.copied : labels.copy}</button>
+              <button type="button" className="btn" onClick={copy}><Icon name="link" /> {copied === 'yes' ? labels.copied : labels.copy}</button>
               {'share' in navigator && <button type="button" className="btn btn--soft" onClick={share}><Icon name="link" /> {labels.share}</button>}
               <button type="button" className="btn btn--soft" onClick={download}><Icon name="download" /> {labels.download}</button>
             </div>
+            {/* The clipboard was refused: the link itself, selected, to copy by hand. */}
+            {copied === 'failed' && (
+              <div className="transfer-copy" role="status">
+                <p>{labels.copyFail}</p>
+                <label>
+                  <span className="sr-only">{labels.link}</span>
+                  <input type="text" readOnly value={link} onFocus={(e) => e.currentTarget.select()} ref={(el) => el?.select()} />
+                </label>
+              </div>
+            )}
           </>
         ) : <p className="note">{labels.nothing}</p>}
       </section>
