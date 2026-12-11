@@ -36,6 +36,7 @@ main.wrap { min-height: calc(100vh - var(--header-h, 0px) - var(--footer-h, 0px)
   min-height: var(--tap); min-width: var(--tap); padding: 0 var(--s-3); display: inline-flex; align-items: center; justify-content: center;
   border-radius: 999px; border: 0; background: transparent; color: var(--c-ink); font: inherit; font-size: var(--fs-small); font-weight: 800; text-decoration: none; cursor: pointer;
 }
+.seg__cap { align-self: center; padding: 0 var(--s-2); font-size: var(--fs-small); color: var(--c-muted); }
 .seg [aria-current='true'], .seg [aria-pressed='true'] { background: var(--c-brand); color: var(--c-on-brand); }
 
 /* ---- Buttons ---------------------------------------------------------------- */
@@ -493,7 +494,8 @@ mark .tap-word { text-decoration-color: currentColor; }
   border-radius: 999px; background: var(--c-surface-2); color: var(--c-ink); font-weight: 900; text-decoration: none; font-variant-numeric: tabular-nums;
 }
 /* The word "Medals" in the pill only where the header has room; the link label always says it. */
-@media (max-width: 30rem) { .medal-pill__lbl { display: none; } }
+/* Word labels in the header only where they fit next to the menu (checked at 375, 1024, 1220 and 1300px). */
+@media (max-width: 76rem) { .medal-pill__lbl, .seg__cap { display: none; } }
 .medal-rail { display: none; }
 @media (min-width: 76rem) {
   .medal-pill--rail { display: none; }

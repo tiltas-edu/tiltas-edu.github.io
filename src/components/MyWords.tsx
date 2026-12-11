@@ -11,7 +11,7 @@ interface Props {
   labels: {
     empty: string; openTasks: string; total: string; due: string; known: string;
     start: string; flip: string; know: string; notYet: string; card: string; doneToday: string; nextTime: string;
-    list: string; remove: string; addTop: string; addTopLead: string; knowTop: string; stage_new: string; stage_learning: string; stage_known: string;
+    list: string; remove: string; removed: string; undo: string; addTop: string; addTopLead: string; knowTop: string; stage_new: string; stage_learning: string; stage_known: string;
   };
 }
 
@@ -22,6 +22,8 @@ export default function MyWords({ base, lang, tasksHref, labels }: Props) {
   const [flipped, setFlipped] = useState(false);
   const [tick, setTick] = useState(0);
   const [top, setTop] = useState<Catalog['top']>([]);
+  // The last removed card, kept whole so "Undo" brings back its box and dates too.
+  const [gone, setGone] = useState<MyWord | null>(null);
   useEffect(() => { loadCatalog(base).then((c) => c && setTop(c.top)); }, [base]);
 
   useEffect(() => {
@@ -42,12 +44,24 @@ export default function MyWords({ base, lang, tasksHref, labels }: Props) {
       <span className="note">{labels.addTopLead}</span>
     </div>
   );
+  // Stays after the last word is removed too, so the list can come back.
+  const undo = (
+    <div aria-live="polite">
+      {gone && (
+        <p className="row">
+          <span>{labels.removed.replace('{w}', gone.lemma)}</span>
+          <button type="button" className="btn btn--soft" onClick={() => { putWord(gone); setGone(null); }}><Icon name="flip" /> {labels.undo}</button>
+        </p>
+      )}
+    </div>
+  );
   if (all.length === 0) {
     return (
       <div className="callout callout--hint">
         <p><Icon name="bulb" /> {labels.empty}</p>
         <a className="btn" href={tasksHref}><Icon name="tasks" /> {labels.openTasks}</a>
         {addTop}
+        {undo}
       </div>
     );
   }
@@ -111,10 +125,11 @@ export default function MyWords({ base, lang, tasksHref, labels }: Props) {
             <span className="my-words__lt" lang="lt">{w.lemma}</span>
             <span className="my-words__tr">{w[lang]}</span>
             <span className={`badge badge--${stage(w)}`}>{labels[`stage_${stage(w)}`]}</span>
-            <button type="button" className="btn btn--soft btn--icon" aria-label={`${labels.remove}: ${w.lemma}`} onClick={() => removeWord(w.lemma)}><Icon name="x" /></button>
+            <button type="button" className="btn btn--soft btn--icon" aria-label={`${labels.remove}: ${w.lemma}`} onClick={() => { setGone(w); removeWord(w.lemma); }}><Icon name="x" /></button>
           </li>
         ))}
       </ul>
+      {undo}
     </>
   );
 }

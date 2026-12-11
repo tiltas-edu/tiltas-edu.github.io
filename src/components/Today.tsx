@@ -61,7 +61,7 @@ export default function Today({ tasks, askedIds, hrefs, labels }: Props) {
           {plan.map((s) => {
             if (s.kind === 'words') return row('w', 'book', hrefs.myWords, labels.words, labels.wordsSub.replace('{n}', String(s.n)));
             if (s.kind === 'first-words') return row('fw', 'book', hrefs.myWords, labels.firstWords, labels.firstWordsSub);
-            if (s.kind === 'fix') return row('f', 'bulb', task(s.id).href, s.again ? labels.again : labels.fix, task(s.id).lt, true);
+            if (s.kind === 'fix') return row('f', 'bulb', task(s.id).href, `${s.again ? labels.again : labels.fix}: ${task(s.id).groupTitle}`, task(s.id).lt, true);
             if (s.kind === 'asked') return row('a', 'tasks', hrefs.asked, labels.asked, labels.askedSub);
             return row('n', 'star', task(s.id).href, `${labels.next}: ${task(s.id).groupTitle}`, task(s.id).lt, true);
           })}

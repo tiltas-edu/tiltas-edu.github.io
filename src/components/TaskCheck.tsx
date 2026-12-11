@@ -6,6 +6,8 @@ import { markDay } from '../lib/achievements';
 import { hintForLinks, linkText, rightSide, wrongOnes, type Links, type Pair } from '../lib/pairs';
 
 interface Props {
+  /** id of the page heading that names the answer (no second hidden legend then). */
+  labelledBy?: string;
   /** Remembered in this browser once solved, so the subject page can mark it. */
   taskId: string;
   /** Page language, for the option notes. */
@@ -23,7 +25,7 @@ interface Props {
   pairs?: Pair[];
 }
 
-export default function TaskCheck({ taskId, lang, accepted, mistakes = [], labels, unit, choices, notes = {}, pairs }: Props) {
+export default function TaskCheck({ taskId, lang, accepted, mistakes = [], labels, unit, choices, notes = {}, pairs, labelledBy }: Props) {
   const [value, setValue] = useState('');
   // Match tasks: the links so far, the left item waiting for its option, the rows that were wrong.
   const [links, setLinks] = useState<Links>({});
@@ -106,8 +108,9 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
         </div>
       )}
       {choices ? (
-        <fieldset className="choices">
-          <legend className="sr-only">{labels.yourAnswer}</legend>
+        <fieldset className="choices" aria-labelledby={labelledBy}>
+          {/* The page heading names the group when there is one; a hidden legend only otherwise. */}
+          {!labelledBy && <legend className="sr-only">{labels.yourAnswer}</legend>}
           {choices.map((c) => (
             <label key={c} className="choice" lang="lt">
               <input type="radio" name="answer" value={c} checked={value === c}

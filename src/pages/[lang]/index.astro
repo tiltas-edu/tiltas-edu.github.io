@@ -49,7 +49,7 @@ const soon = [
     <a class="btn btn--soft" href={`${base}/${lang}/words/`}><Icon name="book" /> {tr.startLearning}</a>
   </section>
 
-  <h2>{tr.subjects}</h2>
+  <h2 id="subjects">{tr.subjects}</h2>
   <div class="grid">
     {ready.map((id) => (
       <a class={`card tile tile--${id}`} href={`${base}/${lang}/${id}/`}>

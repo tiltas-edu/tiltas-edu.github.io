@@ -13,10 +13,10 @@ const tr = t(lang);
 <Layout lang={lang} title={tr.myWords} description={tr.myWordsLead}>
   <WordTabs lang={lang} current="my-words" />
   <p class="lead">{tr.myWordsLead}</p>
-  <MyWords client:only="react" base={base} lang={lang} tasksHref={`${base}/${lang}/math/`} labels={{
+  <MyWords client:only="react" base={base} lang={lang} tasksHref={`${base}/${lang}/#subjects`} labels={{
     empty: tr.myWordsEmpty, openTasks: tr.openTasks, total: tr.myWordsTotal, due: tr.myWordsDue, known: tr.myWordsKnown,
     start: tr.startReview, flip: tr.flip, know: tr.know, notYet: tr.notYet, card: tr.cardsLeft, doneToday: tr.reviewDoneToday,
-    nextTime: tr.nothingDue, list: tr.myWordsList, remove: tr.removeWord,
+    nextTime: tr.nothingDue, list: tr.myWordsList, remove: tr.removeWord, removed: tr.wordRemoved, undo: tr.undo,
     addTop: tr.addTopWords, addTopLead: tr.addTopWordsLead, knowTop: tr.knowTop,
     stage_new: tr.stageNew, stage_learning: tr.stageLearning, stage_known: tr.stageKnown,
   }} />

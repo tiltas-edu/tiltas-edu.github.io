@@ -83,11 +83,12 @@ const unit = d.choices || d.pairs || !/^\d/.test(d.answer) ? undefined : d.answe
   <details class="reveal" data-translation>
     <summary>{tr.showTranslation}</summary>
     <p class="task-tr">{d.translation[lang]}</p>
+    <p class="note">{tr.translationNote}</p>
   </details>
 
   <!-- The answer right under the task: it is what the page is for. Words and hints help below it. -->
-  <h2>{tr.yourAnswer}</h2>
-  <TaskCheck client:load taskId={entry.id} lang={lang} accepted={d.check} unit={unit} choices={d.choices} notes={notes} pairs={d.pairs}
+  <h2 id="answer-h">{tr.yourAnswer}</h2>
+  <TaskCheck client:load taskId={entry.id} lang={lang} labelledBy="answer-h" accepted={d.check} unit={unit} choices={d.choices} notes={notes} pairs={d.pairs}
     mistakes={d.mistakes.map((m) => ({ value: m.value, hint: m.hint[lang] }))}
     labels={{ yourAnswer: tr.yourAnswer, check: tr.check, correct: tr.correct, wrong: tr.wrong, tryAgain: tr.tryAgain, recheckNote: tr.recheckNote, fixed: tr.fixed, pairsHint: tr.pairsHint, options: tr.options, pairRight: tr.pairRight, pairWrong: tr.pairWrong }} />
 

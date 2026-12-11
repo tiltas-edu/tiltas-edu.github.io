@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 interface Props { hide: string; show: string }
 const { hide, show } = Astro.props;
 ---
-<button class="btn btn--soft native-toggle" type="button" aria-pressed="false" data-hide={hide} data-show={show}>
+<button class="btn btn--soft native-toggle" type="button" data-hide={hide} data-show={show}>
   <Icon name="flip" /> <span>{hide}</span>
 </button>
 <script is:inline>
@@ -12,7 +12,7 @@ const { hide, show } = Astro.props;
     var root = document.documentElement;
     var sync = function () {
       var hidden = root.dataset.native === 'hidden';
-      btn.setAttribute('aria-pressed', String(hidden));
+      // The text says what a tap does; no aria-pressed on top of it ("Show translation, pressed" reads as a contradiction).
       btn.querySelector('span').textContent = hidden ? btn.dataset.show : btn.dataset.hide;
     };
     sync();

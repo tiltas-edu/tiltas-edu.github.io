@@ -80,6 +80,7 @@ const offline = import.meta.env.PROD;
           <MedalRail client:idle base={base} lang={lang} href={`${base}/${lang}/achievements/`} rail={section !== 'achievements'} names={medalNames}
             labels={{ medals: tr.medals, of: tr.medalsOf, newMedal: tr.newMedal, all: tr.allMedals, close: tr.close }} />
           <span class="seg" role="group" aria-label={tr.bandLabel}>
+            <span class="seg__cap" aria-hidden="true">{tr.bandLabel}</span>
             <button type="button" data-band-btn="junior" aria-pressed="true">1–4</button>
             <button type="button" data-band-btn="senior" aria-pressed="false">5–8</button>
           </span>
