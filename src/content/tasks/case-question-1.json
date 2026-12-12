@@ -1,0 +1,86 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "noun-cases",
+  "group": "noun-cases",
+  "level": 1,
+  "lt": "Sujunk linksnio pavadinimą su jo klausimu.",
+  "translation": {
+    "ru": "Соедини название падежа с его вопросом.",
+    "en": "Link each case name to its question."
+  },
+  "pairs": [
+    {
+      "lt": "Vardininkas",
+      "to": "kas?"
+    },
+    {
+      "lt": "Kilmininkas",
+      "to": "ko?"
+    },
+    {
+      "lt": "Naudininkas",
+      "to": "kam?"
+    },
+    {
+      "lt": "Galininkas",
+      "to": "ką?"
+    },
+    {
+      "lt": "Įnagininkas",
+      "to": "kuo?"
+    },
+    {
+      "lt": "Vietininkas",
+      "to": "kur? kame?"
+    }
+  ],
+  "answer": "Vardininkas → kas?; Kilmininkas → ko?; Naudininkas → kam?; Galininkas → ką?; Įnagininkas → kuo?; Vietininkas → kur? kame?",
+  "steps": {
+    "ru": [
+      "Порядок падежей всегда один: V, K, N, G, Į, Vt.",
+      "Вопросы по порядку: kas? ko? kam? ką? kuo? kur?",
+      "Ko? (чего?) и ką? (что?) похожи: у ką? есть носовая ą."
+    ],
+    "en": [
+      "The cases always go in one order: V, K, N, G, Į, Vt.",
+      "Their questions in order: kas? ko? kam? ką? kuo? kur?",
+      "Ko? (of what?) and ką? (what?) look alike: ką? has the nasal ą."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "linksnio",
+    "klausimu"
+  ],
+  "mistakes": [
+    {
+      "value": "Kilmininkas → ką?",
+      "hint": {
+        "ru": "Kilmininkas — это «ko?» (чего?): daug ko? Ką? с носовой ą — galininkas.",
+        "en": "Kilmininkas is \"ko?\" (of what?): daug ko? Ką? with the nasal ą is galininkas."
+      }
+    },
+    {
+      "value": "Galininkas → ko?",
+      "hint": {
+        "ru": "Galininkas — «ką?» (что? вижу что?). «Ko?» — это kilmininkas.",
+        "en": "Galininkas is \"ką?\" (see what?). \"Ko?\" is kilmininkas."
+      }
+    },
+    {
+      "value": "Įnagininkas → kam?",
+      "hint": {
+        "ru": "Įnagininkas — «kuo?» (чем? с кем?). «Kam?» (кому?) — naudininkas.",
+        "en": "Įnagininkas is \"kuo?\" (with what?). \"Kam?\" (to whom?) is naudininkas."
+      }
+    },
+    {
+      "value": "Naudininkas → kuo?",
+      "hint": {
+        "ru": "Naudininkas — «kam?» (кому?): dovana kam? Kuo? — įnagininkas.",
+        "en": "Naudininkas is \"kam?\" (to whom?): a gift to whom? Kuo? is įnagininkas."
+      }
+    }
+  ]
+}

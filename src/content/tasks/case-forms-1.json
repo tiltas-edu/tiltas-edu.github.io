@@ -1,0 +1,85 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "noun-cases",
+  "group": "noun-cases",
+  "level": 2,
+  "lt": "Sujunk linksnį su tinkama žodžio „arklys“ forma.",
+  "translation": {
+    "ru": "Соедини падеж с подходящей формой слова «arklys» (лошадь).",
+    "en": "Link each case to the right form of the word \"arklys\" (horse)."
+  },
+  "pairs": [
+    {
+      "lt": "Vardininkas (kas?)",
+      "to": "arklys"
+    },
+    {
+      "lt": "Kilmininkas (ko?)",
+      "to": "arklio"
+    },
+    {
+      "lt": "Naudininkas (kam?)",
+      "to": "arkliui"
+    },
+    {
+      "lt": "Galininkas (ką?)",
+      "to": "arklį"
+    },
+    {
+      "lt": "Įnagininkas (kuo?)",
+      "to": "arkliu"
+    },
+    {
+      "lt": "Vietininkas (kur?)",
+      "to": "arklyje"
+    }
+  ],
+  "answer": "Vardininkas (kas?) → arklys; Kilmininkas (ko?) → arklio; Naudininkas (kam?) → arkliui; Galininkas (ką?) → arklį; Įnagininkas (kuo?) → arkliu; Vietininkas (kur?) → arklyje",
+  "steps": {
+    "ru": [
+      "Подставь вопрос перед словом: «nėra ko? — arklio», «duodu kam? — arkliui».",
+      "«Matau ką? — arklį» (носовая į), «joju kuo? — arkliu» (без носовой).",
+      "«Kur? — arklyje»: внутри, окончание -yje."
+    ],
+    "en": [
+      "Put the question before the word: \"nėra ko? — arklio\", \"duodu kam? — arkliui\".",
+      "\"Matau ką? — arklį\" (nasal į), \"joju kuo? — arkliu\" (no nasal).",
+      "\"Kur? — arklyje\": inside, ending -yje."
+    ]
+  },
+  "keywords": [
+    "linksnį",
+    "forma"
+  ],
+  "mistakes": [
+    {
+      "value": "Galininkas (ką?) → arkliu",
+      "hint": {
+        "ru": "Arkliu — это «kuo?» (чем? на ком?). Для «ką?» нужна носовая: arklį.",
+        "en": "Arkliu answers \"kuo?\" (with what?). \"Ką?\" needs the nasal letter: arklį."
+      }
+    },
+    {
+      "value": "Įnagininkas (kuo?) → arklį",
+      "hint": {
+        "ru": "Arklį с носовой į — это «ką?» (вижу кого?). «Kuo?» — arkliu.",
+        "en": "Arklį with the nasal į answers \"ką?\" (see whom?). \"Kuo?\" is arkliu."
+      }
+    },
+    {
+      "value": "Kilmininkas (ko?) → arkliui",
+      "hint": {
+        "ru": "Arkliui — «kam?» (кому?). «Ko?» (кого? нет кого?) — arklio.",
+        "en": "Arkliui answers \"kam?\" (to whom?). \"Ko?\" (whom is missing?) is arklio."
+      }
+    },
+    {
+      "value": "Naudininkas (kam?) → arklio",
+      "hint": {
+        "ru": "Arklio — «ko?» (нет кого?). «Kam?» (кому?) — arkliui.",
+        "en": "Arklio answers \"ko?\" (who is missing?). \"Kam?\" (to whom?) is arkliui."
+      }
+    }
+  ]
+}

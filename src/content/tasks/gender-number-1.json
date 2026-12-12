@@ -1,0 +1,80 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "noun-cases",
+  "group": "noun-cases",
+  "level": 2,
+  "lt": "Nurodyk daiktavardžio „dainų“ giminę ir skaičių. Per šventę dainavome daug linksmų dainų.",
+  "translation": {
+    "ru": "Укажи род и число существительного «dainų». На празднике мы пели много весёлых песен.",
+    "en": "Name the gender and number of the noun \"dainų\". At the celebration we sang many cheerful songs."
+  },
+  "choices": [
+    "vyr. g., vns.",
+    "vyr. g., dgs.",
+    "mot. g., vns.",
+    "mot. g., dgs."
+  ],
+  "choiceNotes": {
+    "vyr. g., vns.": {
+      "ru": "мужской род, единственное число: jis (он), один",
+      "en": "masculine, singular: jis, one"
+    },
+    "vyr. g., dgs.": {
+      "ru": "мужской род, множественное число: jie (они), несколько",
+      "en": "masculine, plural: jie, several"
+    },
+    "mot. g., vns.": {
+      "ru": "женский род, единственное число: ji (она), одна",
+      "en": "feminine, singular: ji, one"
+    },
+    "mot. g., dgs.": {
+      "ru": "женский род, множественное число: jos (они), несколько",
+      "en": "feminine, plural: jos, several"
+    }
+  },
+  "check": [
+    "mot. g., dgs."
+  ],
+  "answer": "mot. g., dgs.",
+  "steps": {
+    "ru": [
+      "Род: поставь слово в форму «kas?» — daina. Это «ji» (она): mot. g.",
+      "Число: окончание -ų — это всегда множественное число (kilmininkas dgs.).",
+      "Ответ: mot. g., dgs."
+    ],
+    "en": [
+      "Gender: put the word in the \"kas?\" form — daina. That is \"ji\" (she): mot. g.",
+      "Number: the ending -ų always means plural (kilmininkas dgs.).",
+      "Answer: mot. g., dgs."
+    ]
+  },
+  "keywords": [
+    "giminę",
+    "skaičių",
+    "daiktavardžio"
+  ],
+  "mistakes": [
+    {
+      "value": "vyr. g., vns.",
+      "hint": {
+        "ru": "Род смотри по форме «kas?»: daina — ji (она). А -ų — это много: dainų.",
+        "en": "Find the gender from the \"kas?\" form: daina is ji (she). And -ų means many: dainų."
+      }
+    },
+    {
+      "value": "mot. g., vns.",
+      "hint": {
+        "ru": "Род верный. Но -ų бывает только во множественном числе: одна — dainos, много — dainų.",
+        "en": "The gender is right. But -ų only comes in the plural: one is dainos, many is dainų."
+      }
+    },
+    {
+      "value": "vyr. g., dgs.",
+      "hint": {
+        "ru": "Число верное. Род по форме «kas?»: daina — это ji (она).",
+        "en": "The number is right. Gender from the \"kas?\" form: daina is ji (she)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "noun-cases",
+  "group": "noun-cases",
+  "level": 1,
+  "lt": "Į kokį klausimą atsako daiktavardis „kuprinę“? Mama nupirko man naują kuprinę.",
+  "translation": {
+    "ru": "На какой вопрос отвечает существительное «kuprinę»? Мама купила мне новый рюкзак.",
+    "en": "Which question does the noun \"kuprinę\" answer? Mum bought me a new backpack."
+  },
+  "choices": [
+    "kas?",
+    "ko?",
+    "ką?",
+    "kur?"
+  ],
+  "check": [
+    "ką?"
+  ],
+  "answer": "ką?",
+  "steps": {
+    "ru": [
+      "Спроси от глагола: nupirko ką? — kuprinę.",
+      "Носовая ę на конце в единственном числе — галининкас: ką?"
+    ],
+    "en": [
+      "Ask from the verb: nupirko ką? (bought what?) — kuprinę.",
+      "A nasal ę at the end in the singular means galininkas: ką?"
+    ]
+  },
+  "keywords": [
+    "klausimą",
+    "atsako"
+  ],
+  "mistakes": [
+    {
+      "value": "ko?",
+      "hint": {
+        "ru": "«Ko?» было бы kuprinės (нет чего?). Здесь носовая ę: nupirko ką? — kuprinę.",
+        "en": "\"Ko?\" would be kuprinės (missing what?). Here is the nasal ę: nupirko ką? — kuprinę."
+      }
+    },
+    {
+      "value": "kas?",
+      "hint": {
+        "ru": "«Kas?» — kuprinė (словарная форма). Мама купила что? — kuprinę.",
+        "en": "\"Kas?\" is kuprinė (the dictionary form). Mum bought what? — kuprinę."
+      }
+    },
+    {
+      "value": "kur?",
+      "hint": {
+        "ru": "«Kur?» было бы kuprinėje (в рюкзаке). Купила что? — kuprinę.",
+        "en": "\"Kur?\" would be kuprinėje (in the backpack). Bought what? — kuprinę."
+      }
+    }
+  ]
+}

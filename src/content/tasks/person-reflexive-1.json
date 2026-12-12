@@ -1,0 +1,61 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "verb-person",
+  "level": 2,
+  "lt": "Prie kurio įvardžio tinka veiksmažodis „prausiasi“?",
+  "translation": {
+    "ru": "К какому местоимению подходит глагол «prausiasi» (умывается)?",
+    "en": "Which pronoun does the verb \"prausiasi\" (washes oneself) go with?"
+  },
+  "choices": [
+    "aš",
+    "tu",
+    "ji",
+    "mes"
+  ],
+  "check": [
+    "ji"
+  ],
+  "answer": "ji",
+  "steps": {
+    "ru": [
+      "-si на конце значит «себя»: prausia + si.",
+      "Убери -si: prausia. Так говорят о jis, ji, jie (-a).",
+      "Ответ: ji prausiasi."
+    ],
+    "en": [
+      "-si at the end means \"oneself\": prausia + si.",
+      "Take away -si: prausia. That is said about jis, ji, jie (-a).",
+      "Answer: ji prausiasi."
+    ]
+  },
+  "keywords": [
+    "įvardžio",
+    "tinka"
+  ],
+  "mistakes": [
+    {
+      "value": "aš",
+      "hint": {
+        "ru": "Про себя: aš prausiuosi. «Prausiasi» без -si — prausia: это jis, ji.",
+        "en": "About yourself: aš prausiuosi. \"Prausiasi\" without -si is prausia: that is jis, ji."
+      }
+    },
+    {
+      "value": "tu",
+      "hint": {
+        "ru": "Для tu: tu prausiesi. «Prausia-si» — это jis, ji.",
+        "en": "For tu: tu prausiesi. \"Prausia-si\" is jis, ji."
+      }
+    },
+    {
+      "value": "mes",
+      "hint": {
+        "ru": "Для mes: mes prausiamės. «Prausiasi» — один человек: jis, ji.",
+        "en": "For mes: mes prausiamės. \"Prausiasi\" is jis, ji."
+      }
+    }
+  ]
+}

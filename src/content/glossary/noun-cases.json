@@ -1,0 +1,129 @@
+{
+  "subject": "lithuanian",
+  "title": {
+    "ru": "Падежи существительных",
+    "en": "Noun cases"
+  },
+  "terms": [
+    {
+      "lt": "daiktavardis",
+      "ru": "существительное",
+      "en": "noun"
+    },
+    {
+      "lt": "linksnis",
+      "ru": "падеж",
+      "en": "case",
+      "note": {
+        "ru": "Падеж узнают по вопросу: kas? ko? kam? ką? kuo? kur?",
+        "en": "You find the case by its question: kas? ko? kam? ką? kuo? kur?"
+      }
+    },
+    {
+      "lt": "linksniuoti",
+      "ru": "склонять (менять по падежам)",
+      "en": "to decline (change through the cases)"
+    },
+    {
+      "lt": "vardininkas",
+      "ru": "именительный падеж (kas? — кто? что?)",
+      "en": "nominative (kas? who? what?)",
+      "note": {
+        "ru": "Так слово стоит в словаре: arklys, daina.",
+        "en": "This is how the word stands in a dictionary: arklys, daina."
+      },
+      "like": [
+        "naudininkas",
+        "vietininkas"
+      ]
+    },
+    {
+      "lt": "kilmininkas",
+      "ru": "родительный падеж (ko? — кого? чего?)",
+      "en": "genitive (ko? of whom? of what?)",
+      "note": {
+        "ru": "Во множественном числе всегда кончается на -ų: dainų, knygų.",
+        "en": "In the plural it always ends in -ų: dainų, knygų."
+      }
+    },
+    {
+      "lt": "naudininkas",
+      "ru": "дательный падеж (kam? — кому? чему?)",
+      "en": "dative (kam? to whom?)",
+      "like": [
+        "vardininkas"
+      ]
+    },
+    {
+      "lt": "galininkas",
+      "ru": "винительный падеж (ką? — кого? что?)",
+      "en": "accusative (ką? whom? what?)",
+      "note": {
+        "ru": "В единственном числе на конце носовая буква: ą, ę, į, ų — arklį, dainą.",
+        "en": "In the singular it ends in a nasal letter: ą, ę, į, ų — arklį, dainą."
+      }
+    },
+    {
+      "lt": "įnagininkas",
+      "ru": "творительный падеж (kuo? — кем? чем?)",
+      "en": "instrumental (kuo? with whom? with what?)"
+    },
+    {
+      "lt": "vietininkas",
+      "ru": "местный падеж (kur? kame? — где? в чём?)",
+      "en": "locative (kur? kame? where? in what?)",
+      "like": [
+        "vardininkas"
+      ]
+    },
+    {
+      "lt": "šauksmininkas",
+      "ru": "звательный падеж (обращение: Tomai! Ugne!)",
+      "en": "vocative (calling someone: Tomai! Ugne!)"
+    },
+    {
+      "lt": "giminė",
+      "ru": "род",
+      "en": "gender",
+      "note": {
+        "ru": "Род смотрят по форме kas?: arklys — vyr. g., daina — mot. g.",
+        "en": "Find the gender from the kas? form: arklys is vyr. g., daina is mot. g."
+      }
+    },
+    {
+      "lt": "vyriškoji giminė (vyr.)",
+      "ru": "мужской род (он — jis)",
+      "en": "masculine (jis, he)"
+    },
+    {
+      "lt": "moteriškoji giminė (mot.)",
+      "ru": "женский род (она — ji)",
+      "en": "feminine (ji, she)"
+    },
+    {
+      "lt": "skaičius",
+      "ru": "число (единственное или множественное)",
+      "en": "number (singular or plural)"
+    },
+    {
+      "lt": "vienaskaita (vns.)",
+      "ru": "единственное число",
+      "en": "singular"
+    },
+    {
+      "lt": "daugiskaita (dgs.)",
+      "ru": "множественное число",
+      "en": "plural"
+    },
+    {
+      "lt": "galūnė",
+      "ru": "окончание",
+      "en": "ending"
+    },
+    {
+      "lt": "klausimas",
+      "ru": "вопрос",
+      "en": "question"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "noun-cases",
+  "group": "noun-cases",
+  "level": 2,
+  "lt": "Kokiu linksniu parašytas daiktavardis „žaislų“? Lentynoje stovi daug žaislų.",
+  "translation": {
+    "ru": "В каком падеже существительное «žaislų»? На полке стоит много игрушек.",
+    "en": "Which case is the noun \"žaislų\" in? There are many toys on the shelf."
+  },
+  "choices": [
+    "Vardininkas",
+    "Kilmininkas",
+    "Galininkas",
+    "Vietininkas"
+  ],
+  "check": [
+    "Kilmininkas"
+  ],
+  "answer": "Kilmininkas",
+  "steps": {
+    "ru": [
+      "Задай вопрос: daug ko? — žaislų.",
+      "«Ko?» — kilmininkas. Окончание -ų тоже подсказывает: это kilmininkas dgs."
+    ],
+    "en": [
+      "Ask the question: daug ko? (many of what?) — žaislų.",
+      "\"Ko?\" is kilmininkas. The ending -ų tells it too: kilmininkas dgs."
+    ]
+  },
+  "keywords": [
+    "linksniu",
+    "daug"
+  ],
+  "mistakes": [
+    {
+      "value": "Vardininkas",
+      "hint": {
+        "ru": "Vardininkas — žaislai (kas?). После «daug» спрашиваем «ko?».",
+        "en": "Vardininkas is žaislai (kas?). After \"daug\" we ask \"ko?\"."
+      }
+    },
+    {
+      "value": "Galininkas",
+      "hint": {
+        "ru": "Galininkas — žaislus (ką?). После «daug» спрашиваем «ko?»: žaislų.",
+        "en": "Galininkas is žaislus (ką?). After \"daug\" we ask \"ko?\": žaislų."
+      }
+    },
+    {
+      "value": "Vietininkas",
+      "hint": {
+        "ru": "Vietininkas — где: lentynoje. А «žaislų» — daug ko?",
+        "en": "Vietininkas is where: lentynoje. And \"žaislų\" is daug ko?"
+      }
+    }
+  ]
+}

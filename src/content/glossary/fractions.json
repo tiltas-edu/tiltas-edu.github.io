@@ -72,6 +72,24 @@
       "lt": "perskaitė",
       "ru": "прочитал(а)",
       "en": "has read"
+    },
+    {
+      "lt": "buvusio / buvęs",
+      "ru": "(от) того, что было сначала, всего",
+      "en": "(of) what there was at first, all of it",
+      "note": {
+        "ru": "Часть берут от всего количества: 2/5 buvusio vandens.",
+        "en": "Take the part of the whole amount: 2/5 buvusio vandens."
+      }
+    },
+    {
+      "lt": "likusio / likęs",
+      "ru": "(от) оставшегося",
+      "en": "(of) what is left",
+      "note": {
+        "ru": "Сначала вычти то, что уже взяли, и бери часть от остатка.",
+        "en": "First subtract what was already taken, then take the part of the rest."
+      }
     }
   ]
 }
