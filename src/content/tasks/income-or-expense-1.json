@@ -1,0 +1,64 @@
+{
+  "subject": "society",
+  "topic": "money",
+  "group": "money",
+  "grade": 4,
+  "level": 1,
+  "lt": "Sujunk šeimos situacijas: tai pajamos ar išlaidos?",
+  "translation": {
+    "ru": "Соедини ситуации семьи: это доходы или расходы?",
+    "en": "Match the family situations: income or spending?"
+  },
+  "pairs": [
+    {
+      "lt": "Mama gavo atlyginimą",
+      "to": "pajamos"
+    },
+    {
+      "lt": "Šeima sumokėjo už elektrą",
+      "to": "išlaidos"
+    },
+    {
+      "lt": "Senelis gavo pensiją",
+      "to": "pajamos"
+    },
+    {
+      "lt": "Tėtis nupirko maisto",
+      "to": "išlaidos"
+    }
+  ],
+  "check": [],
+  "answer": "Mama gavo atlyginimą → pajamos; Šeima sumokėjo už elektrą → išlaidos; Senelis gavo pensiją → pajamos; Tėtis nupirko maisto → išlaidos",
+  "steps": {
+    "ru": [
+      "Pajamos — деньги приходят в семью. Išlaidos — деньги уходят из семьи.",
+      "Получили (gavo) — доходы, заплатили или купили (sumokėjo, nupirko) — расходы."
+    ],
+    "en": [
+      "Pajamos: money comes into the family. Išlaidos: money goes out.",
+      "Received (gavo) is income, paid or bought (sumokėjo, nupirko) is spending."
+    ]
+  },
+  "keywords": [
+    "pajamos",
+    "išlaidos",
+    "gavo",
+    "sumokėjo"
+  ],
+  "mistakes": [
+    {
+      "value": "Šeima sumokėjo už elektrą → pajamos",
+      "hint": {
+        "ru": "«Sumokėjo» — заплатили: деньги ушли из семьи. Это расходы.",
+        "en": "\"Sumokėjo\" means paid: the money left the family. That is spending."
+      }
+    },
+    {
+      "value": "Senelis gavo pensiją → išlaidos",
+      "hint": {
+        "ru": "«Gavo» — получил: деньги пришли. Это доходы.",
+        "en": "\"Gavo\" means received: money came in. That is income."
+      }
+    }
+  ]
+}

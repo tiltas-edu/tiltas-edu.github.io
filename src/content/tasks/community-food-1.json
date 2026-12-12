@@ -1,0 +1,51 @@
+{
+  "subject": "society",
+  "topic": "nations",
+  "group": "nations",
+  "grade": 4,
+  "level": 2,
+  "lt": "Sujunk tradicinį patiekalą su tautine bendruomene, kuri jį atsivežė į Lietuvą.",
+  "translation": {
+    "ru": "Соедини традиционное блюдо с национальной общиной, которая привезла его в Литву.",
+    "en": "Match the traditional dish with the national community that brought it to Lithuania."
+  },
+  "pairs": [
+    {
+      "lt": "Kibinai",
+      "to": "karaimai"
+    },
+    {
+      "lt": "Čak čak (medaus saldumynas)",
+      "to": "totoriai"
+    },
+    {
+      "lt": "Cepelinai",
+      "to": "lietuviai"
+    }
+  ],
+  "check": [],
+  "answer": "Kibinai → karaimai; Čak čak (medaus saldumynas) → totoriai; Cepelinai → lietuviai",
+  "steps": {
+    "ru": [
+      "Кибинай — пирожки караимов, их пекут в Тракай.",
+      "Чак-чак — татарская сладость с мёдом. Цепелины — литовское блюдо."
+    ],
+    "en": [
+      "Kibinai are the Karaim pasties baked in Trakai.",
+      "Chak-chak is a Tatar honey sweet. Cepelinai are Lithuanian."
+    ]
+  },
+  "keywords": [
+    "tradicinį patiekalą",
+    "tautine bendruomene"
+  ],
+  "mistakes": [
+    {
+      "value": "Kibinai → lietuviai",
+      "hint": {
+        "ru": "Кибинай едят по всей Литве, но привезли их караимы — вспомни Тракай.",
+        "en": "Kibinai are eaten all over Lithuania, but the Karaims brought them: think of Trakai."
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "subject": "society",
+  "title": {
+    "ru": "Деньги",
+    "en": "Money"
+  },
+  "terms": [
+    {
+      "lt": "pinigai",
+      "ru": "деньги",
+      "en": "money"
+    },
+    {
+      "lt": "prekė",
+      "ru": "товар (вещь, которую покупают)",
+      "en": "goods (a thing you buy)"
+    },
+    {
+      "lt": "paslauga",
+      "ru": "услуга (работа, которую делают для тебя)",
+      "en": "service (work done for you)",
+      "note": {
+        "ru": "Стрижка, ремонт, поездка на такси — услуги: вещь не покупаешь.",
+        "en": "A haircut, a repair, a taxi ride are services: you do not buy a thing."
+      }
+    },
+    {
+      "lt": "pirkėjas",
+      "ru": "покупатель",
+      "en": "buyer"
+    },
+    {
+      "lt": "vartotojas",
+      "ru": "потребитель (кто покупает и пользуется)",
+      "en": "consumer"
+    },
+    {
+      "lt": "pardavėjas",
+      "ru": "продавец",
+      "en": "seller"
+    },
+    {
+      "lt": "verslas",
+      "ru": "бизнес, своё дело",
+      "en": "business"
+    },
+    {
+      "lt": "verslininkas",
+      "ru": "предприниматель",
+      "en": "business owner"
+    },
+    {
+      "lt": "reklama",
+      "ru": "реклама",
+      "en": "advertising, an advert"
+    },
+    {
+      "lt": "konkurencija",
+      "ru": "конкуренция (продавцы соревнуются за покупателя)",
+      "en": "competition (sellers compete for buyers)"
+    },
+    {
+      "lt": "pajamos",
+      "ru": "доходы (деньги, которые получаешь)",
+      "en": "income (money you get)"
+    },
+    {
+      "lt": "išlaidos",
+      "ru": "расходы (деньги, которые тратишь)",
+      "en": "spending, expenses (money you pay out)"
+    },
+    {
+      "lt": "atlyginimas",
+      "ru": "зарплата",
+      "en": "pay, salary"
+    },
+    {
+      "lt": "pensija",
+      "ru": "пенсия",
+      "en": "pension"
+    },
+    {
+      "lt": "taupyti",
+      "ru": "копить, экономить",
+      "en": "to save",
+      "like": [
+        "taupyklė"
+      ]
+    },
+    {
+      "lt": "taupyklė",
+      "ru": "копилка",
+      "en": "piggy bank",
+      "like": [
+        "taupyti"
+      ]
+    },
+    {
+      "lt": "skolintis",
+      "ru": "брать в долг",
+      "en": "to borrow"
+    },
+    {
+      "lt": "paskola",
+      "ru": "кредит, заём",
+      "en": "loan"
+    },
+    {
+      "lt": "bankas",
+      "ru": "банк",
+      "en": "bank"
+    },
+    {
+      "lt": "palūkanos",
+      "ru": "проценты (плата банку за заём)",
+      "en": "interest (what you pay the bank for a loan)"
+    },
+    {
+      "lt": "mokesčiai",
+      "ru": "налоги",
+      "en": "taxes"
+    },
+    {
+      "lt": "biudžetas",
+      "ru": "бюджет (план доходов и расходов)",
+      "en": "budget (a plan of income and spending)"
+    },
+    {
+      "lt": "kaina",
+      "ru": "цена",
+      "en": "price"
+    },
+    {
+      "lt": "nuolaida",
+      "ru": "скидка",
+      "en": "discount"
+    },
+    {
+      "lt": "nekokybiška prekė",
+      "ru": "некачественный товар (с браком)",
+      "en": "faulty goods"
+    },
+    {
+      "lt": "grynieji pinigai",
+      "ru": "наличные",
+      "en": "cash"
+    },
+    {
+      "lt": "dešimtadaliu daugiau",
+      "ru": "на одну десятую больше (+10 %)",
+      "en": "a tenth more (+10 %)",
+      "note": {
+        "ru": "900 Eur + 900 : 10 = 990 Eur.",
+        "en": "900 Eur + 900 : 10 = 990 Eur."
+      }
+    }
+  ]
+}

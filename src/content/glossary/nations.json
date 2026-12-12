@@ -1,0 +1,93 @@
+{
+  "subject": "society",
+  "title": {
+    "ru": "Народы Литвы",
+    "en": "Peoples of Lithuania"
+  },
+  "terms": [
+    {
+      "lt": "tauta",
+      "ru": "народ, нация",
+      "en": "nation, people"
+    },
+    {
+      "lt": "tautybė",
+      "ru": "национальность",
+      "en": "nationality"
+    },
+    {
+      "lt": "tautinė bendruomenė",
+      "ru": "национальная община",
+      "en": "national community",
+      "note": {
+        "ru": "Люди одной национальности в Литве, которые берегут свой язык и традиции.",
+        "en": "People of one nationality in Lithuania who keep their language and traditions."
+      }
+    },
+    {
+      "lt": "tautinė mažuma",
+      "ru": "национальное меньшинство",
+      "en": "national minority"
+    },
+    {
+      "lt": "gyventojai",
+      "ru": "жители, население",
+      "en": "inhabitants, population"
+    },
+    {
+      "lt": "surašymas",
+      "ru": "перепись (подсчёт жителей)",
+      "en": "census"
+    },
+    {
+      "lt": "tradicija",
+      "ru": "традиция",
+      "en": "tradition"
+    },
+    {
+      "lt": "lenkai",
+      "ru": "поляки",
+      "en": "Poles"
+    },
+    {
+      "lt": "rusai",
+      "ru": "русские",
+      "en": "Russians"
+    },
+    {
+      "lt": "baltarusiai",
+      "ru": "белорусы",
+      "en": "Belarusians"
+    },
+    {
+      "lt": "ukrainiečiai",
+      "ru": "украинцы",
+      "en": "Ukrainians"
+    },
+    {
+      "lt": "totoriai",
+      "ru": "татары",
+      "en": "Tatars"
+    },
+    {
+      "lt": "karaimai",
+      "ru": "караимы",
+      "en": "Karaims"
+    },
+    {
+      "lt": "žydai",
+      "ru": "евреи",
+      "en": "Jews"
+    },
+    {
+      "lt": "vokiečiai",
+      "ru": "немцы",
+      "en": "Germans"
+    },
+    {
+      "lt": "romai",
+      "ru": "ромы (цыгане)",
+      "en": "Roma"
+    }
+  ]
+}

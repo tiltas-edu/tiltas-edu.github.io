@@ -1,0 +1,62 @@
+{
+  "subject": "society",
+  "topic": "money",
+  "group": "money",
+  "grade": 4,
+  "level": 1,
+  "lt": "Sujunk: kas yra prekė, o kas – paslauga?",
+  "translation": {
+    "ru": "Соедини: что товар, а что услуга?",
+    "en": "Match: which is goods and which is a service?"
+  },
+  "pairs": [
+    {
+      "lt": "Dviratis",
+      "to": "prekė"
+    },
+    {
+      "lt": "Plaukų kirpimas",
+      "to": "paslauga"
+    },
+    {
+      "lt": "Knyga",
+      "to": "prekė"
+    },
+    {
+      "lt": "Kelionė taksi",
+      "to": "paslauga"
+    }
+  ],
+  "check": [],
+  "answer": "Dviratis → prekė; Plaukų kirpimas → paslauga; Knyga → prekė; Kelionė taksi → paslauga",
+  "steps": {
+    "ru": [
+      "Prekė (товар) — вещь: её покупают и уносят с собой.",
+      "Paslauga (услуга) — работа, которую для тебя делают: стрижка, поездка, ремонт."
+    ],
+    "en": [
+      "Prekė (goods) is a thing: you buy it and take it with you.",
+      "Paslauga (a service) is work done for you: a haircut, a ride, a repair."
+    ]
+  },
+  "keywords": [
+    "prekė",
+    "paslauga"
+  ],
+  "mistakes": [
+    {
+      "value": "Plaukų kirpimas → prekė",
+      "hint": {
+        "ru": "Стрижку нельзя унести с собой как вещь: мастер делает работу. Это услуга.",
+        "en": "You cannot take a haircut home as a thing: someone does the work. It is a service."
+      }
+    },
+    {
+      "value": "Kelionė taksi → prekė",
+      "hint": {
+        "ru": "За поездку платят водителю за работу — вещь не покупаешь. Это услуга.",
+        "en": "A ride pays the driver for work; you do not buy a thing. It is a service."
+      }
+    }
+  ]
+}

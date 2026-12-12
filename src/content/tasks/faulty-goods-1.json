@@ -1,0 +1,52 @@
+{
+  "subject": "society",
+  "topic": "money",
+  "group": "money",
+  "grade": 4,
+  "level": 2,
+  "lt": "Ugnė nusipirko batus, o po savaitės atplyšo padas. Ką ji, kaip vartotoja, turi teisę reikalauti parduotuvėje?",
+  "translation": {
+    "ru": "Угне купила ботинки, а через неделю отклеилась подошва. Что она как потребитель имеет право потребовать в магазине?",
+    "en": "Ugnė bought shoes, and a week later the sole came off. As a consumer, what does she have the right to ask for in the shop?"
+  },
+  "choices": [
+    "Nemokamai sutaisyti batus arba pakeisti juos kitais.",
+    "Gauti nuolaidą visoms kitoms parduotuvės prekėms.",
+    "Gauti naujus batus kas mėnesį."
+  ],
+  "check": [
+    "Nemokamai sutaisyti batus arba pakeisti juos kitais."
+  ],
+  "answer": "Nemokamai sutaisyti batus arba pakeisti juos kitais.",
+  "steps": {
+    "ru": [
+      "Prekė с браком (nekokybiška) — у покупателя есть права.",
+      "Можно требовать бесплатно починить или заменить на качественную."
+    ],
+    "en": [
+      "Faulty goods (nekokybiška prekė) give the buyer rights.",
+      "You can ask for a free repair or for a replacement that works."
+    ]
+  },
+  "keywords": [
+    "vartotoja",
+    "teisę",
+    "reikalauti"
+  ],
+  "mistakes": [
+    {
+      "value": "Gauti nuolaidą visoms kitoms parduotuvės prekėms.",
+      "hint": {
+        "ru": "Права касаются именно этого товара: его чинят или меняют. Скидки на всё — нет.",
+        "en": "The rights are about this item: it is repaired or replaced. Not a discount on everything."
+      }
+    },
+    {
+      "value": "Gauti naujus batus kas mėnesį.",
+      "hint": {
+        "ru": "Права дают одну починку или замену, а не новые ботинки каждый месяц.",
+        "en": "The rights give one repair or replacement, not new shoes every month."
+      }
+    }
+  ]
+}

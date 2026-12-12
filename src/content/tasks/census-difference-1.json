@@ -1,0 +1,47 @@
+{
+  "subject": "society",
+  "topic": "nations",
+  "group": "nations",
+  "grade": 4,
+  "level": 2,
+  "lt": "2021 m. Lietuvoje gyveno 2 142 totoriai ir 192 karaimai. Keliais totorių buvo daugiau negu karaimų?",
+  "translation": {
+    "ru": "В 2021 г. в Литве жили 2 142 татарина и 192 караима. На сколько татар было больше, чем караимов?",
+    "en": "In 2021, 2 142 Tatars and 192 Karaims lived in Lithuania. How many more Tatars were there than Karaims?"
+  },
+  "check": [
+    "1950",
+    "1 950"
+  ],
+  "answer": "1 950",
+  "steps": {
+    "ru": [
+      "«Keliais daugiau» — на сколько больше: из большего вычитаем меньшее.",
+      "2 142 − 192 = 1 950."
+    ],
+    "en": [
+      "\"Keliais daugiau\" asks how many more: take the smaller from the bigger.",
+      "2 142 − 192 = 1 950."
+    ]
+  },
+  "keywords": [
+    "Keliais",
+    "daugiau negu"
+  ],
+  "mistakes": [
+    {
+      "value": "2334",
+      "hint": {
+        "ru": "2 334 — это сумма. «На сколько больше» решают вычитанием.",
+        "en": "2 334 is the sum. \"How many more\" is a subtraction."
+      }
+    },
+    {
+      "value": "2050",
+      "hint": {
+        "ru": "Проверь вычитание: 2 142 − 192. Сначала 2 142 − 100 = 2 042, потом − 92.",
+        "en": "Check the subtraction: 2 142 − 192. First 2 142 − 100 = 2 042, then − 92."
+      }
+    }
+  ]
+}

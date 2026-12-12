@@ -1,0 +1,52 @@
+{
+  "subject": "society",
+  "topic": "nations",
+  "group": "nations",
+  "grade": 4,
+  "level": 1,
+  "lt": "Kas yra tautinė bendruomenė?",
+  "translation": {
+    "ru": "Что такое национальная община?",
+    "en": "What is a national community?"
+  },
+  "choices": [
+    "Lietuvoje gyvenantys kitos tautybės žmonės, kurie puoselėja savo kalbą ir tradicijas.",
+    "Visi vienos klasės mokiniai.",
+    "Turistai, atvykę į Lietuvą savaitei."
+  ],
+  "check": [
+    "Lietuvoje gyvenantys kitos tautybės žmonės, kurie puoselėja savo kalbą ir tradicijas."
+  ],
+  "answer": "Lietuvoje gyvenantys kitos tautybės žmonės, kurie puoselėja savo kalbą ir tradicijas.",
+  "steps": {
+    "ru": [
+      "Tautinė bendruomenė — люди одной национальности, которые живут в Литве.",
+      "Они берегут (puoselėja) свой язык и традиции."
+    ],
+    "en": [
+      "A national community (tautinė bendruomenė) is people of one nationality living in Lithuania.",
+      "They keep (puoselėja) their language and traditions."
+    ]
+  },
+  "keywords": [
+    "tautinė bendruomenė",
+    "tautybės",
+    "tradicijas"
+  ],
+  "mistakes": [
+    {
+      "value": "Visi vienos klasės mokiniai.",
+      "hint": {
+        "ru": "Класс — это не народ. Ищи слово «tautybė» — национальность.",
+        "en": "A class is not a people. Look for the word \"tautybė\", nationality."
+      }
+    },
+    {
+      "value": "Turistai, atvykę į Lietuvą savaitei.",
+      "hint": {
+        "ru": "Туристы приезжают ненадолго. Община живёт в Литве постоянно.",
+        "en": "Tourists come for a short time. A community lives in Lithuania."
+      }
+    }
+  ]
+}

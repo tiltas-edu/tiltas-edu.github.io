@@ -1,0 +1,54 @@
+{
+  "subject": "society",
+  "topic": "money",
+  "group": "money",
+  "grade": 4,
+  "level": 2,
+  "lt": "Gabijos taupyklėje yra 45 Eur. Sugedo jos ausinės – pataisyti kainuoja 30 Eur. Ji dar norėjo nusipirkti knygą už 20 Eur. Kiek eurų Gabijai trūksta, kad galėtų padaryti abu?",
+  "translation": {
+    "ru": "В копилке у Габии 45 €. Сломались наушники — ремонт стоит 30 €. Ещё она хотела купить книгу за 20 €. Скольких евро Габии не хватает, чтобы сделать и то, и другое?",
+    "en": "Gabija has 45 Eur in her piggy bank. Her headphones broke: the repair costs 30 Eur. She also wanted a book for 20 Eur. How many euros is Gabija short to do both?"
+  },
+  "check": [
+    "5"
+  ],
+  "answer": "5 Eur",
+  "steps": {
+    "ru": [
+      "Сколько нужно на оба дела: 30 + 20 = 50 (€).",
+      "«Kiek trūksta» — скольких не хватает: 50 − 45 = 5 (€)."
+    ],
+    "en": [
+      "What both things cost: 30 + 20 = 50 (Eur).",
+      "\"Kiek trūksta\" asks how much is missing: 50 − 45 = 5 (Eur)."
+    ]
+  },
+  "keywords": [
+    "Kiek eurų",
+    "trūksta",
+    "abu"
+  ],
+  "mistakes": [
+    {
+      "value": "50",
+      "hint": {
+        "ru": "50 € — это сколько нужно всего. Спрашивают, сколько не хватает: вычти то, что уже есть.",
+        "en": "50 Eur is what she needs in all. The task asks what is missing: take away what she has."
+      }
+    },
+    {
+      "value": "15",
+      "hint": {
+        "ru": "15 € остаётся после ремонта. Но книгу она тоже хочет: сложи обе траты.",
+        "en": "15 Eur is left after the repair. She also wants the book: add both costs."
+      }
+    },
+    {
+      "value": "95",
+      "hint": {
+        "ru": "Деньги в копилке не прибавляют к тратам. Нужно: всё, что надо заплатить, минус то, что есть.",
+        "en": "The money she has is not added to the costs. Take what she must pay minus what she has."
+      }
+    }
+  ]
+}

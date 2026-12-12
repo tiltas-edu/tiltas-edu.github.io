@@ -1,0 +1,52 @@
+{
+  "subject": "society",
+  "topic": "money",
+  "group": "money",
+  "grade": 4,
+  "level": 2,
+  "lt": "Toje pačioje gatvėje atsidarė dvi kepyklos. Kodėl ši konkurencija naudinga pirkėjui?",
+  "translation": {
+    "ru": "На одной улице открылись две пекарни. Почему эта конкуренция выгодна покупателю?",
+    "en": "Two bakeries opened in the same street. Why is this competition good for the buyer?"
+  },
+  "choices": [
+    "Pirkėjas gali rinktis, o kepyklos stengiasi kepti geriau ir pigiau.",
+    "Abiejose kepyklose kainos bus vienodos.",
+    "Pirkėjui reikės pirkti dvigubai daugiau duonos."
+  ],
+  "check": [
+    "Pirkėjas gali rinktis, o kepyklos stengiasi kepti geriau ir pigiau."
+  ],
+  "answer": "Pirkėjas gali rinktis, o kepyklos stengiasi kepti geriau ir pigiau.",
+  "steps": {
+    "ru": [
+      "Konkurencija — продавцы соревнуются за покупателя.",
+      "Покупатель выбирает, а пекарни стараются быть лучше и дешевле."
+    ],
+    "en": [
+      "Konkurencija: sellers compete for buyers.",
+      "The buyer can choose, and the bakeries try to be better and cheaper."
+    ]
+  },
+  "keywords": [
+    "konkurencija",
+    "naudinga",
+    "pirkėjui"
+  ],
+  "mistakes": [
+    {
+      "value": "Abiejose kepyklose kainos bus vienodos.",
+      "hint": {
+        "ru": "Конкуренция не делает цены одинаковыми: пекарни как раз стараются предложить лучше.",
+        "en": "Competition does not make prices the same: the bakeries try to offer more."
+      }
+    },
+    {
+      "value": "Pirkėjui reikės pirkti dvigubai daugiau duonos.",
+      "hint": {
+        "ru": "Покупатель не обязан покупать больше. Польза — в выборе.",
+        "en": "The buyer does not have to buy more. The good part is the choice."
+      }
+    }
+  ]
+}

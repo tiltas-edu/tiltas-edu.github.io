@@ -1,0 +1,50 @@
+{
+  "subject": "society",
+  "topic": "money",
+  "group": "money",
+  "grade": 4,
+  "level": 1,
+  "lt": "Kuris iš šių yra reklama?",
+  "translation": {
+    "ru": "Что из этого — реклама?",
+    "en": "Which of these is an advert?"
+  },
+  "choices": [
+    "Plakatas, kviečiantis pirkti naujas sultis.",
+    "Laiškas draugui apie atostogas.",
+    "Pamokų tvarkaraštis."
+  ],
+  "check": [
+    "Plakatas, kviečiantis pirkti naujas sultis."
+  ],
+  "answer": "Plakatas, kviečiantis pirkti naujas sultis.",
+  "steps": {
+    "ru": [
+      "Reklama зовёт что-то купить или куда-то прийти.",
+      "Плакат «покупайте новый сок» — реклама."
+    ],
+    "en": [
+      "An advert (reklama) asks you to buy something or to come somewhere.",
+      "A poster asking you to buy new juice is an advert."
+    ]
+  },
+  "keywords": [
+    "reklama"
+  ],
+  "mistakes": [
+    {
+      "value": "Laiškas draugui apie atostogas.",
+      "hint": {
+        "ru": "Письмо другу ничего не продаёт. Ищи, где зовут купить.",
+        "en": "A letter to a friend sells nothing. Look for what asks you to buy."
+      }
+    },
+    {
+      "value": "Pamokų tvarkaraštis.",
+      "hint": {
+        "ru": "Расписание просто сообщает, когда уроки. Ищи, где зовут купить.",
+        "en": "A timetable just tells when the lessons are. Look for what asks you to buy."
+      }
+    }
+  ]
+}

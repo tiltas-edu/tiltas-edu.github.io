@@ -1,0 +1,52 @@
+{
+  "subject": "society",
+  "topic": "money",
+  "group": "money",
+  "grade": 4,
+  "level": 2,
+  "lt": "Gyventojai moka mokesčius. Ką valstybė apmoka iš surinktų mokesčių?",
+  "translation": {
+    "ru": "Жители платят налоги. Что государство оплачивает из собранных налогов?",
+    "en": "People pay taxes. What does the state pay for with the taxes it collects?"
+  },
+  "choices": [
+    "Mokytojų atlyginimus valstybinėse mokyklose.",
+    "Kaimyno naują automobilį.",
+    "Draugo gimtadienio tortą."
+  ],
+  "check": [
+    "Mokytojų atlyginimus valstybinėse mokyklose."
+  ],
+  "answer": "Mokytojų atlyginimus valstybinėse mokyklose.",
+  "steps": {
+    "ru": [
+      "Налоги (mokesčiai) идут на общие дела: школы, больницы, дороги, чистоту.",
+      "Из вариантов общее дело — зарплаты учителей."
+    ],
+    "en": [
+      "Taxes (mokesčiai) pay for shared things: schools, hospitals, roads, clean water.",
+      "Of the options, the shared thing is teachers' pay."
+    ]
+  },
+  "keywords": [
+    "mokesčius",
+    "valstybė",
+    "apmoka"
+  ],
+  "mistakes": [
+    {
+      "value": "Kaimyno naują automobilį.",
+      "hint": {
+        "ru": "Машину соседа покупает сам сосед. Налоги идут на общее.",
+        "en": "The neighbour pays for his own car. Taxes pay for shared things."
+      }
+    },
+    {
+      "value": "Draugo gimtadienio tortą.",
+      "hint": {
+        "ru": "Торт покупает семья друга. Налоги идут на общее: школы, больницы.",
+        "en": "The friend's family buys the cake. Taxes pay for shared things: schools, hospitals."
+      }
+    }
+  ]
+}

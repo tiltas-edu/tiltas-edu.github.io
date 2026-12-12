@@ -1,0 +1,59 @@
+{
+  "subject": "society",
+  "topic": "nations",
+  "group": "nations",
+  "grade": 4,
+  "level": 1,
+  "lt": "2021 m. surašymo duomenys: Lietuvoje gyveno lenkų – 183 421, rusų – 141 122, baltarusių – 28 183, ukrainiečių – 14 168. Kurios tautinės bendruomenės žmonių iš šių buvo daugiausia?",
+  "translation": {
+    "ru": "Данные переписи 2021 г.: в Литве жили поляков — 183 421, русских — 141 122, белорусов — 28 183, украинцев — 14 168. Людей какой из этих общин было больше всего?",
+    "en": "2021 census: Lithuania had 183 421 Poles, 141 122 Russians, 28 183 Belarusians and 14 168 Ukrainians. Which of these communities had the most people?"
+  },
+  "choices": [
+    "Lenkai",
+    "Rusai",
+    "Baltarusiai",
+    "Ukrainiečiai"
+  ],
+  "check": [
+    "Lenkai"
+  ],
+  "answer": "Lenkai",
+  "steps": {
+    "ru": [
+      "Сравни числа: у кого больше разрядов и больше первая цифра.",
+      "183 421 больше, чем 141 122. Больше всего поляков (lenkai)."
+    ],
+    "en": [
+      "Compare the numbers: more digits, then the bigger first digit.",
+      "183 421 is more than 141 122. The Poles (lenkai) are the most."
+    ]
+  },
+  "keywords": [
+    "surašymo",
+    "daugiausia"
+  ],
+  "mistakes": [
+    {
+      "value": "Rusai",
+      "hint": {
+        "ru": "141 122 — много, но 183 421 больше: сравни сотни тысяч и десятки тысяч.",
+        "en": "141 122 is a lot, but 183 421 is more: compare the ten thousands."
+      }
+    },
+    {
+      "value": "Ukrainiečiai",
+      "hint": {
+        "ru": "14 168 — самое маленькое число из четырёх. Спрашивают, где больше всего (daugiausia).",
+        "en": "14 168 is the smallest of the four. The task asks for the most (daugiausia)."
+      }
+    },
+    {
+      "value": "Baltarusiai",
+      "hint": {
+        "ru": "28 183 — пятизначное число, а 183 421 — шестизначное. Ищи самое большое.",
+        "en": "28 183 has five digits, 183 421 has six. Look for the biggest."
+      }
+    }
+  ]
+}

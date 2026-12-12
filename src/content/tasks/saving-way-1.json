@@ -1,0 +1,52 @@
+{
+  "subject": "society",
+  "topic": "money",
+  "group": "money",
+  "grade": 4,
+  "level": 1,
+  "lt": "Rokas nori susitaupyti naujam kamuoliui. Kuris būdas jam padės?",
+  "translation": {
+    "ru": "Рокас хочет накопить на новый мяч. Какой способ ему поможет?",
+    "en": "Rokas wants to save up for a new ball. Which way will help him?"
+  },
+  "choices": [
+    "Kas savaitę dalį kišenpinigių įsidėti į taupyklę.",
+    "Visus kišenpinigius tą pačią dieną išleisti saldainiams.",
+    "Pirkti viską, ką mato reklamoje."
+  ],
+  "check": [
+    "Kas savaitę dalį kišenpinigių įsidėti į taupyklę."
+  ],
+  "answer": "Kas savaitę dalį kišenpinigių įsidėti į taupyklę.",
+  "steps": {
+    "ru": [
+      "Taupyti — откладывать часть денег, а не тратить всё сразу.",
+      "Помогает только первый вариант: каждую неделю часть карманных денег — в копилку."
+    ],
+    "en": [
+      "Taupyti means putting part of the money aside instead of spending it all at once.",
+      "Only the first option helps: part of the pocket money goes into the piggy bank every week."
+    ]
+  },
+  "keywords": [
+    "susitaupyti",
+    "taupyklę",
+    "kišenpinigių"
+  ],
+  "mistakes": [
+    {
+      "value": "Visus kišenpinigius tą pačią dieną išleisti saldainiams.",
+      "hint": {
+        "ru": "Если всё потратить сразу, на мяч ничего не останется. Ищи, где деньги откладывают.",
+        "en": "If everything is spent at once, nothing is left for the ball. Look for where money is put aside."
+      }
+    },
+    {
+      "value": "Pirkti viską, ką mato reklamoje.",
+      "hint": {
+        "ru": "Реклама зовёт тратить. А копить — значит тратить меньше.",
+        "en": "Adverts ask you to spend. Saving means spending less."
+      }
+    }
+  ]
+}

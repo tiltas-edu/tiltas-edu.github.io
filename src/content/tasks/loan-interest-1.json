@@ -1,0 +1,54 @@
+{
+  "subject": "society",
+  "topic": "money",
+  "group": "money",
+  "grade": 4,
+  "level": 3,
+  "lt": "Šeima pasiskolino iš banko 600 Eur. Grąžinti reikės dešimtadaliu daugiau, negu pasiskolino. Kiek eurų šeima grąžins bankui?",
+  "translation": {
+    "ru": "Семья взяла в банке в долг 600 €. Вернуть нужно на одну десятую больше, чем заняли. Сколько евро семья вернёт банку?",
+    "en": "A family borrowed 600 Eur from a bank. They must pay back a tenth more than they borrowed. How many euros will the family pay back?"
+  },
+  "check": [
+    "660"
+  ],
+  "answer": "660 Eur",
+  "steps": {
+    "ru": [
+      "Одна десятая от 600: 600 : 10 = 60 (€) — это palūkanos (проценты).",
+      "Вернуть нужно заём и проценты: 600 + 60 = 660 (€)."
+    ],
+    "en": [
+      "A tenth of 600: 600 : 10 = 60 (Eur), the interest (palūkanos).",
+      "Pay back the loan and the interest: 600 + 60 = 660 (Eur)."
+    ]
+  },
+  "keywords": [
+    "pasiskolino",
+    "dešimtadaliu daugiau",
+    "grąžins"
+  ],
+  "mistakes": [
+    {
+      "value": "60",
+      "hint": {
+        "ru": "60 € — только проценты. Спрашивают, сколько вернут всего: заём плюс проценты.",
+        "en": "60 Eur is only the interest. The task asks what they pay back in all: the loan plus the interest."
+      }
+    },
+    {
+      "value": "610",
+      "hint": {
+        "ru": "«Dešimtadaliu daugiau» — не на 10 €, а на десятую часть: 600 : 10.",
+        "en": "\"Dešimtadaliu daugiau\" is not 10 Eur more but a tenth more: 600 : 10."
+      }
+    },
+    {
+      "value": "540",
+      "hint": {
+        "ru": "Банку возвращают больше, чем заняли, а не меньше. Прибавь десятую часть.",
+        "en": "You pay the bank back more than you borrowed, not less. Add the tenth."
+      }
+    }
+  ]
+}
