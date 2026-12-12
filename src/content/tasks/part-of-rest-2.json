@@ -1,0 +1,125 @@
+{
+  "subject": "math",
+  "topic": "fractions",
+  "group": "fractions",
+  "grade": 4,
+  "level": 2,
+  "lt": "Kioske buvo 240 bandelių. Rytą pardavė 1/4 visų bandelių, o per dieną – 2/3 likusių bandelių. Kiek bandelių pardavė per dieną?",
+  "translation": {
+    "ru": "В киоске было 240 булочек. Утром продали 1/4 всех булочек, а за день — 2/3 оставшихся булочек. Сколько булочек продали за день?",
+    "en": "A kiosk had 240 buns. In the morning they sold 1/4 of all the buns, and during the day 2/3 of the buns left. How many buns did they sell during the day?"
+  },
+  "steps": {
+    "ru": [
+      "Утром: 240 : 4 = 60 булочек.",
+      "Осталось: 240 − 60 = 180.",
+      "«likusių» — от оставшихся: 180 : 3 · 2 = 120."
+    ],
+    "en": [
+      "Morning: 240 : 4 = 60 buns.",
+      "Left: 240 − 60 = 180.",
+      "\"likusių\" means of the ones left: 180 : 3 · 2 = 120."
+    ]
+  },
+  "answer": "120 bandelių",
+  "check": [
+    "120"
+  ],
+  "keywords": [
+    "visų",
+    "likusių",
+    "pardavė"
+  ],
+  "mistakes": [
+    {
+      "value": "160",
+      "hint": {
+        "ru": "Похоже, 2/3 взяты от 240. Но «likusių» — от оставшихся после утра: от 180.",
+        "en": "It looks like 2/3 was taken of 240. But \"likusių\" means of the ones left after the morning: of 180."
+      }
+    },
+    {
+      "value": "180",
+      "hint": {
+        "ru": "180 булочек осталось после утра. Из них за день продали 2/3.",
+        "en": "180 buns were left after the morning. Of them, 2/3 were sold during the day."
+      }
+    },
+    {
+      "value": "60",
+      "hint": {
+        "ru": "60 булочек продали утром. Спрашивают про день.",
+        "en": "60 buns were sold in the morning. The task asks about the day."
+      }
+    }
+  ],
+  "scheme": {
+    "kind": "bar",
+    "total": {
+      "lt": "buvo",
+      "ru": "было",
+      "en": "there were",
+      "value": "240"
+    },
+    "parts": [
+      {
+        "w": 1,
+        "lbl": {
+          "lt": "rytą 1/4",
+          "ru": "утром 1/4",
+          "en": "morning 1/4",
+          "value": "60"
+        },
+        "mark": false
+      },
+      {
+        "w": 2,
+        "lbl": {
+          "lt": "2/3 likusių",
+          "ru": "2/3 остатка",
+          "en": "2/3 of the rest",
+          "value": "120",
+          "find": true
+        },
+        "mark": true
+      },
+      {
+        "w": 1,
+        "lbl": {
+          "lt": "liko",
+          "ru": "осталось",
+          "en": "left",
+          "value": "60"
+        },
+        "mark": false
+      }
+    ]
+  },
+  "see": [
+    "fractions"
+  ],
+  "asked": {
+    "what": {
+      "ru": "сколько булочек продали днём",
+      "en": "how many buns were sold during the day"
+    },
+    "traps": [
+      {
+        "ru": "сколько булочек продали утром",
+        "en": "how many buns were sold in the morning",
+        "hint": {
+          "ru": "Утро — шаг. «per dieną» — за день.",
+          "en": "The morning is a step. \"per dieną\" means during the day."
+        }
+      },
+      {
+        "ru": "сколько булочек осталось",
+        "en": "how many buns were left",
+        "hint": {
+          "ru": "Остаток — шаг. «Kiek pardavė» — сколько продали.",
+          "en": "The rest is a step. \"Kiek pardavė\" means how many were sold."
+        }
+      }
+    ]
+  }
+}

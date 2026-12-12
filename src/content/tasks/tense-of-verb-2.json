@@ -1,0 +1,59 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "verb-tenses",
+  "level": 2,
+  "lt": "Kuriuo laiku parašytas veiksmažodis „peršoka“? Šuo peršoka griovį ir nubėga į mišką.",
+  "translation": {
+    "ru": "В каком времени глагол «peršoka»? Собака перепрыгивает канаву и убегает в лес.",
+    "en": "Which tense is the verb \"peršoka\" in? The dog jumps over the ditch and runs off into the forest."
+  },
+  "choices": [
+    "Esamasis laikas",
+    "Būtasis kartinis laikas",
+    "Būtasis dažninis laikas",
+    "Būsimasis laikas"
+  ],
+  "check": [
+    "Esamasis laikas"
+  ],
+  "answer": "Esamasis laikas",
+  "steps": {
+    "ru": [
+      "Окончание -a: perš-oka. Так говорят о том, что идёт сейчас.",
+      "Второй глагол тоже сейчас: nubėga. Прошлое было бы peršoko, nubėgo."
+    ],
+    "en": [
+      "The ending -a: peršok-a. That is said about what is happening now.",
+      "The second verb is now too: nubėga. The past would be peršoko, nubėgo."
+    ]
+  },
+  "keywords": [
+    "laiku",
+    "veiksmažodis"
+  ],
+  "mistakes": [
+    {
+      "value": "Būtasis kartinis laikas",
+      "hint": {
+        "ru": "Прошлое было бы «peršoko» (-o). Здесь «peršoka» (-a) — сейчас.",
+        "en": "The past would be \"peršoko\" (-o). Here it is \"peršoka\" (-a): now."
+      }
+    },
+    {
+      "value": "Būtasis dažninis laikas",
+      "hint": {
+        "ru": "Для «бывало» нужно -davo-: peršokdavo. Здесь его нет.",
+        "en": "\"Used to\" needs -davo-: peršokdavo. It is not here."
+      }
+    },
+    {
+      "value": "Būsimasis laikas",
+      "hint": {
+        "ru": "Будущее было бы «peršoks» (-s). Здесь -a — сейчас.",
+        "en": "The future would be \"peršoks\" (-s). Here -a is now."
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "verb-tenses",
+  "level": 2,
+  "lt": "Sujunk veiksmažodį su jo laiku.",
+  "translation": {
+    "ru": "Соедини глагол с его временем.",
+    "en": "Link each verb to its tense."
+  },
+  "pairs": [
+    {
+      "lt": "užšoka",
+      "to": "Esamasis laikas"
+    },
+    {
+      "lt": "užšoko",
+      "to": "Būtasis kartinis laikas"
+    },
+    {
+      "lt": "užšokdavo",
+      "to": "Būtasis dažninis laikas"
+    },
+    {
+      "lt": "užšoks",
+      "to": "Būsimasis laikas"
+    }
+  ],
+  "answer": "užšoka → Esamasis laikas; užšoko → Būtasis kartinis laikas; užšokdavo → Būtasis dažninis laikas; užšoks → Būsimasis laikas",
+  "steps": {
+    "ru": [
+      "Смотри на последнюю букву: užšok-a — сейчас (šiandien užšoka).",
+      "užšok-o — уже было один раз (vakar užšoko).",
+      "-davo- — бывало много раз; -s — будет (rytoj užšoks)."
+    ],
+    "en": [
+      "Look at the last letter: užšok-a is now (šiandien užšoka).",
+      "užšok-o already happened once (vakar užšoko).",
+      "-davo- is used to, many times; -s is will (rytoj užšoks)."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "laiku"
+  ],
+  "mistakes": [
+    {
+      "value": "užšoka → Būtasis kartinis laikas",
+      "hint": {
+        "ru": "-a — это сейчас: šiandien užšoka. Вчера было бы užšoko (-o).",
+        "en": "-a is now: šiandien užšoka. Yesterday would be užšoko (-o)."
+      }
+    },
+    {
+      "value": "užšoko → Esamasis laikas",
+      "hint": {
+        "ru": "-o — уже было: vakar užšoko. Сейчас — užšoka (-a).",
+        "en": "-o already happened: vakar užšoko. Now is užšoka (-a)."
+      }
+    },
+    {
+      "value": "užšokdavo → Būtasis kartinis laikas",
+      "hint": {
+        "ru": "-davo- — бывало много раз: būtasis dažninis.",
+        "en": "-davo- is many times, used to: būtasis dažninis."
+      }
+    }
+  ]
+}

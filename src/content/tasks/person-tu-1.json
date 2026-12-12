@@ -1,0 +1,61 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "verb-tenses",
+  "group": "verb-person",
+  "level": 1,
+  "lt": "Kokį klausimą reikia užduoti veiksmažodžiui „rašai“? Ugne, kam tu rašai laišką?",
+  "translation": {
+    "ru": "Какой вопрос нужно задать глаголу «rašai»? Угне, кому ты пишешь письмо?",
+    "en": "Which question should you ask the verb \"rašai\"? Ugnė, who are you writing a letter to?"
+  },
+  "choices": [
+    "Ką aš veikiu?",
+    "Ką tu veiki?",
+    "Ką ji veikia?",
+    "Ką mes veikiame?"
+  ],
+  "check": [
+    "Ką tu veiki?"
+  ],
+  "answer": "Ką tu veiki?",
+  "steps": {
+    "ru": [
+      "Окончание -ai в настоящем времени: tu rašai, tu skaitai.",
+      "Ещё подсказка: в предложении есть «tu» и обращение «Ugne».",
+      "Вопрос: Ką tu veiki?"
+    ],
+    "en": [
+      "The ending -ai in the present tense: tu rašai, tu skaitai.",
+      "Another clue: the sentence has \"tu\" and calls \"Ugne\".",
+      "The question: Ką tu veiki?"
+    ]
+  },
+  "keywords": [
+    "klausimą",
+    "veiksmažodžiui"
+  ],
+  "mistakes": [
+    {
+      "value": "Ką ji veikia?",
+      "hint": {
+        "ru": "Про неё сказали бы «ji rašo» (-o). «Rašai» с -ai — это tu.",
+        "en": "About her it would be \"ji rašo\" (-o). \"Rašai\" with -ai is tu."
+      }
+    },
+    {
+      "value": "Ką aš veikiu?",
+      "hint": {
+        "ru": "Про себя: «aš rašau» (-au). «Rašai» — это tu.",
+        "en": "About yourself: \"aš rašau\" (-au). \"Rašai\" is tu."
+      }
+    },
+    {
+      "value": "Ką mes veikiame?",
+      "hint": {
+        "ru": "Про нас: «mes rašome» (-ome). «Rašai» — это tu.",
+        "en": "About us: \"mes rašome\" (-ome). \"Rašai\" is tu."
+      }
+    }
+  ]
+}
