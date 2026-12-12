@@ -7,7 +7,7 @@ type Labels = (typeof visual)['ru' | 'en'];
 type Lang = 'ru' | 'en';
 const ROWS = Array.from({ length: MAX_DEN }, (_, i) => i + 1);
 
-function Stepper({ value, min, max, set, label }: { value: number; min: number; max: number; set: (v: number) => void; label: string }) {
+export function Stepper({ value, min, max, set, label }: { value: number; min: number; max: number; set: (v: number) => void; label: string }) {
   return (
     <span className="fw__stepper" role="group" aria-label={label}>
       <button type="button" className="btn btn--soft" disabled={value <= min} onClick={() => set(value - 1)} aria-label={`${label} −`}>−</button>

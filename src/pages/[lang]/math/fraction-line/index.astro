@@ -1,0 +1,21 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import FractionLine from '../../../../components/FractionLine';
+import NativeToggle from '../../../../components/NativeToggle.astro';
+import { languages, t, type Lang, base } from '../../../../i18n/ui';
+import { visual, visualLt } from '../../../../i18n/visual';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+const v = visual[lang];
+---
+<Layout lang={lang} title={v.lineTitle} description={v.lineLead}>
+  <p><a href={`${base}/${lang}/math/`}>← {tr.math}</a> · <a href={`${base}/${lang}/math/fractions/`}>{v.fractionsTitle}</a></p>
+  <h1>{v.lineTitle} <small class="note" lang="lt">({visualLt.lineTitle})</small></h1>
+  <p>{v.lineLead}</p>
+  <NativeToggle hide={v.hideTr} show={v.showTr} />
+  <FractionLine client:load labels={v} lang={lang} />
+</Layout>

@@ -86,3 +86,113 @@ export function meaning(a: number, n: number): Tri {
     en: `The strip is split into ${n} equal parts, we take ${a}.`,
   };
 }
+
+// ── Simplifying and adding (the number line page). ──
+export const MAX_SIMPLE_DEN = 24;
+
+export function gcd(a: number, b: number): number {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+export function lcm(a: number, b: number) {
+  return (a / gcd(a, b)) * b;
+}
+/** "3/4", or "1" / "2" when the denominator is 1. */
+export function fmt(a: number, n: number) {
+  return n === 1 ? String(a) : `${a}/${n}`;
+}
+
+export interface Step { by: number; a: number; n: number }
+// Divide by the smallest common prime each time, so the chain is easy to follow: 12/18 → :2 → 6/9 → :3 → 2/3.
+export function simplifySteps(a: number, n: number): Step[] {
+  const out: Step[] = [];
+  let x = a;
+  let y = n;
+  for (let p = 2; p <= Math.min(x, y); ) {
+    if (x % p === 0 && y % p === 0) {
+      x /= p;
+      y /= p;
+      out.push({ by: p, a: x, n: y });
+    } else p++;
+  }
+  return out;
+}
+
+export function simplifyText(a: number, n: number): Tri {
+  const g = gcd(a, n);
+  if (g === 1) {
+    return {
+      lt: `${a}/${n} suprastinti negalima: skaitiklis ir vardiklis neturi bendro daliklio, didesnio už 1.`,
+      ru: `${a}/${n} не сокращается: у числителя и знаменателя нет общего делителя больше 1.`,
+      en: `${a}/${n} cannot be simplified: the numerator and the denominator have no common divisor greater than 1.`,
+    };
+  }
+  const r = fmt(a / g, n / g);
+  return {
+    lt: `Didžiausias bendrasis daliklis – ${g}. ${a} : ${g} = ${a / g}, ${n} : ${g} = ${n / g}. Taigi ${a}/${n} = ${r}.`,
+    ru: `Наибольший общий делитель — ${g}. ${a} : ${g} = ${a / g}, ${n} : ${g} = ${n / g}. Значит, ${a}/${n} = ${r}.`,
+    en: `The greatest common divisor is ${g}. ${a} : ${g} = ${a / g}, ${n} : ${g} = ${n / g}. So ${a}/${n} = ${r}.`,
+  };
+}
+
+export interface Sum {
+  /** Common denominator and the two numerators over it. */
+  d: number; x: number; y: number;
+  /** The sum over d, then simplified (p/q). */
+  s: number; p: number; q: number;
+  lines: Tri[];
+}
+// a/n + b/m, explained the way a pupil writes it: common denominator, add the numerators, simplify, whole part.
+export function addFractions(a: number, n: number, b: number, m: number): Sum {
+  const d = lcm(n, m);
+  const x = a * (d / n);
+  const y = b * (d / m);
+  const s = x + y;
+  const g = gcd(s, d);
+  const p = s / g;
+  const q = d / g;
+  const lines: Tri[] = [];
+  if (n === m) {
+    lines.push({
+      lt: `Vardikliai vienodi – sudedame skaitiklius, vardiklis lieka tas pats: ${a}/${n} + ${b}/${n} = ${s}/${d}.`,
+      ru: `Знаменатели одинаковые — складываем числители, знаменатель остаётся тем же: ${a}/${n} + ${b}/${n} = ${s}/${d}.`,
+      en: `Same denominators: add the numerators, the denominator stays: ${a}/${n} + ${b}/${n} = ${s}/${d}.`,
+    });
+  } else {
+    lines.push({
+      lt: `Vardikliai skirtingi. Bendras vardiklis – ${d}: mažiausias skaičius, kuris dalijasi ir iš ${n}, ir iš ${m}.`,
+      ru: `Знаменатели разные. Общий знаменатель — ${d}: самое маленькое число, которое делится и на ${n}, и на ${m}.`,
+      en: `Different denominators. The common denominator is ${d}: the smallest number that divides by both ${n} and ${m}.`,
+    });
+    const k = (f: number, den: number, top: number) =>
+      d === den ? `${f}/${den}` : `${f}/${den} → · ${d / den} → ${top}/${d}`;
+    const both = `${k(a, n, x)}; ${k(b, m, y)}.`;
+    lines.push({
+      lt: `Skaitiklį ir vardiklį dauginame iš to paties skaičiaus: ${both}`,
+      ru: `Числитель и знаменатель умножаем на одно и то же число: ${both}`,
+      en: `Multiply the numerator and the denominator by the same number: ${both}`,
+    });
+    lines.push({
+      lt: `Dabar dalys vienodos: ${x}/${d} + ${y}/${d} = ${s}/${d}.`,
+      ru: `Теперь доли одинаковые: ${x}/${d} + ${y}/${d} = ${s}/${d}.`,
+      en: `Now the parts are the same: ${x}/${d} + ${y}/${d} = ${s}/${d}.`,
+    });
+  }
+  if (g > 1) {
+    lines.push({
+      lt: `Suprastiname (dalijame iš ${g}): ${s}/${d} = ${fmt(p, q)}.`,
+      ru: `Сокращаем (делим на ${g}): ${s}/${d} = ${fmt(p, q)}.`,
+      en: `Simplify (divide by ${g}): ${s}/${d} = ${fmt(p, q)}.`,
+    });
+  }
+  if (q > 1 && p > q) {
+    const w = Math.floor(p / q);
+    const r = `${w} ${p % q}/${q}`;
+    lines.push({
+      lt: `Tai daugiau už 1: ${p}/${q} = ${r} (mišrusis skaičius).`,
+      ru: `Это больше 1: ${p}/${q} = ${r} (смешанное число).`,
+      en: `That is more than 1: ${p}/${q} = ${r} (a mixed number).`,
+    });
+  }
+  return { d, x, y, s, p, q, lines };
+}

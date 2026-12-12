@@ -67,7 +67,7 @@ const asWritten = (w: { lemma: string; forms: string[] }) => w.forms.find((f) =>
 const v = visual[lang];
 const pages = {
   column: [v.columnTitle, v.columnLead], formulas: [v.formulasTitle, v.formulasLead], 'times-table': [v.timesTitle, v.timesLead],
-  units: [v.unitsTitle, v.unitsLead], fractions: [v.fractionsTitle, v.fractionsLead],
+  units: [v.unitsTitle, v.unitsLead], fractions: [v.fractionsTitle, v.fractionsLead], 'fraction-line': [v.lineTitle, v.lineLead],
 } as const;
 const see = d.see.map((href) => ({ href, title: pages[href][0], lead: pages[href][1] }));
 const unit = d.choices || d.pairs || !/^\d/.test(d.answer) ? undefined : d.answer.replace(/^[\d\s.,]+/, '') || undefined;

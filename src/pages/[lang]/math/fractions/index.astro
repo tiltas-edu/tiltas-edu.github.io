@@ -18,4 +18,5 @@ const v = visual[lang];
   <p>{v.fractionsLead}</p>
   <NativeToggle hide={v.hideTr} show={v.showTr} />
   <FractionWall client:load labels={v} lang={lang} />
+  <p><a class="btn btn--soft" href={`${base}/${lang}/math/fraction-line/`}>{v.lineCard} →</a></p>
 </Layout>

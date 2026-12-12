@@ -96,7 +96,7 @@ const tasks = defineCollection({
     // Solution picture, the first hint: "?" where the task asks, numbers in the solution.
     scheme: scheme.optional(),
     // Visual maths pages that show the idea of this task (/<lang>/math/<page>/).
-    see: z.array(z.enum(['column', 'formulas', 'times-table', 'units', 'fractions'])).default([]),
+    see: z.array(z.enum(['column', 'formulas', 'times-table', 'units', 'fractions', 'fraction-line'])).default([]),
     // "What is asked?" trainer (/<lang>/asked/): the child does not solve, only picks what the question asks
     // (in the child's language) among typical traps, then the unit of the answer (`units` holds every option).
     asked: z

@@ -412,6 +412,32 @@ button.choice { font: inherit; font-weight: 700; color: var(--c-ink); text-align
 .fw__group--on span { background: var(--c-brand); }
 @media (prefers-reduced-motion: reduce) { .fw__mark { transition: none; } }
 
+/* Number line (fraction-line page): pieces above the axis, marks at every part, whole numbers under it. */
+.nl { position: relative; margin: var(--s-6) var(--s-4) var(--s-4); }
+.nl__bars { position: relative; height: 2.75rem; }
+.nl__bar { position: absolute; bottom: var(--s-1); height: 0.75rem; border-radius: 0.375rem; transition: left var(--dur) var(--ease), width var(--dur) var(--ease); }
+.nl__bar--a { background: var(--c-brand); }
+.nl__bar--b { background: var(--c-math); }
+/* A gap where the second piece starts, so the two pieces read as two jumps. */
+.nl__bar--b { border-left: 0.2rem solid var(--c-bg); }
+.nl__lbl { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 0.125rem; font-weight: 900; white-space: nowrap; color: var(--c-ink); }
+.nl__bar--b .nl__lbl { color: var(--c-math); }
+.nl__mark { position: absolute; top: 0; transform: translateX(-50%); font-weight: 900; color: var(--c-brand); white-space: nowrap; }
+.nl__marks { position: relative; height: 1.75rem; }
+.nl-pair { position: relative; }
+.nl-pair__guide { position: absolute; top: var(--s-5); bottom: var(--s-6); width: 0; border-left: 0.15rem dashed var(--c-ink); left: calc(var(--s-4) + (100% - 2 * var(--s-4)) * var(--at)); transition: left var(--dur) var(--ease); }
+.nl__axis { position: relative; height: 0.75rem; border-top: 0.2rem solid var(--c-ink); }
+.nl__tick { position: absolute; top: -0.2rem; width: 0.125rem; height: 0.6rem; margin-left: -0.0625rem; background: var(--c-muted); }
+.nl__tick--whole { height: 1rem; width: 0.2rem; margin-left: -0.1rem; background: var(--c-ink); }
+.nl__nums { position: relative; height: 1.5rem; font-weight: 800; }
+.nl__nums span { position: absolute; transform: translateX(-50%); }
+.nl__by { color: var(--c-muted); font-size: var(--fs-base); }
+.nl-pair__same { margin: 0 var(--s-4); }
+.nl-sum { align-items: center; }
+.nl-steps { padding-left: var(--s-5); }
+.nl-steps li { margin-block: var(--s-2); }
+@media (prefers-reduced-motion: reduce) { .nl__bar, .nl-pair__guide { transition: none; } }
+
 /* Task hints and solution schemes. */
 .hints { display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start; margin-block: var(--s-4); }
 .hint-card { width: 100%; padding: var(--s-4); border-radius: var(--radius); background: var(--c-hint-bg); }
