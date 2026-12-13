@@ -24,10 +24,22 @@ export interface GlossaryTerm { lt: string; ru: string; en: string }
 // Same matching as the "Words from the task" table: nasal letters folded, endings cut off long words.
 export const fold = (s: string) => s.toLowerCase().replace(/[ąęįų]/g, (c) => ({ ą: 'a', ę: 'e', į: 'i', ų: 'u' })[c]!);
 export const stem = (w: string) => w.slice(0, w.length >= 7 ? w.length - 2 : w.length >= 5 ? w.length - 1 : w.length);
+// A 5–6 letter noun or adjective loses only one letter in `stem`, so "bankas" missed "banko" and "sodas" missed
+// "sodo". For these the base before -as / -is / -ys / -us also matches when the rest is a case ending of that same
+// type, folded. Not any ending: "plotas" must not open "plotis", "kubas" not "kubeliai", "kuris" not "kur".
+const CASES: Record<string, string[]> = {
+  as: ['as', 'o', 'ui', 'a', 'u', 'e', 'ai', 'ams', 'us', 'ais', 'uose'],
+  is: ['is', 'io', 'iui', 'i', 'iu', 'yje', 'iai', 'iams', 'ius', 'iais', 'iuose', 's', 'imi', 'ys', 'ims', 'imis', 'yse'],
+  ys: ['ys', 'io', 'iui', 'i', 'iu', 'yje', 'y', 'iai', 'iams', 'ius', 'iais', 'iuose'],
+  us: ['us', 'aus', 'ui', 'u', 'umi', 'uje', 'au', 'ums', 'umis', 'uose', 'i', 'ios', 'ias', 'ia', 'iam', 'iame', 'ioje', 'iems', 'iais'],
+};
 export const matches = (word: string, token: string) => {
   const a = fold(word);
   const b = fold(token);
-  return a.length < 5 ? a === b : b.startsWith(stem(a));
+  if (a.length < 5) return a === b;
+  if (b.startsWith(stem(a))) return true;
+  const type = a.length < 7 ? a.slice(-2) : '';
+  return !!CASES[type] && b.startsWith(a.slice(0, -2)) && CASES[type].includes(b.slice(a.length - 2));
 };
 
 const WORD = /([\p{L}\p{M}]+)/u;

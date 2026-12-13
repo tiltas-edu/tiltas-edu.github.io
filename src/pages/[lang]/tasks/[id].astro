@@ -9,7 +9,7 @@ import { languages, t, type Lang, base } from '../../../i18n/ui';
 import { groupKey, type Subject } from '../../../lib/subjects';
 import { frequency } from '../../../lib/frequency';
 import { wordsInText } from '../../../lib/pos';
-import { fold, stem, tokenize } from '../../../lib/lookup';
+import { fold, matches, tokenize } from '../../../lib/lookup';
 import TapText from '../../../components/TapText';
 
 export async function getStaticPaths() {
@@ -47,7 +47,7 @@ const taskWords = fold(fullText).match(/[\p{L}\p{M}]+/gu) ?? [];
 // A term with an abbreviation in brackets ("daugiskaita (dgs.)") also matches where the abbreviation is written.
 const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const abbr = (lt: string) => [...lt.matchAll(/\(([^)]*\.)\)/g)].some(([, a]) => new RegExp(`(^|[^\\p{L}])${esc(fold(a))}`, 'u').test(fold(fullText)));
-const has = (word: string) => taskWords.some((w) => (word.length < 5 ? w === word : w.startsWith(stem(word))));
+const has = (word: string) => taskWords.some((w) => matches(word, w));
 const seen = new Set<string>();
 const words = glossaries.flatMap((g) => g.data.terms).filter((term) => {
   const parts = fold(term.lt.split(' / ')[0].replace(/\(.*?\)/g, '')).match(/[\p{L}\p{M}]+/gu) ?? [];

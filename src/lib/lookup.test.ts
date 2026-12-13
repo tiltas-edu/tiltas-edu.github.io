@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { base, bases, tokenize } from './lookup';
+import { base, bases, matches, tokenize } from './lookup';
 import { frequency } from './frequency';
 import type { RankedWord } from './pos';
 
@@ -80,5 +80,16 @@ describe('forms the textbooks did not use', () => {
     const { tokens, entries } = tokenize('Ilgis 20 cm, masė 3 kg, kaina 50 ct. Kas yra cm?', [], []);
     const units = tokens.filter((t) => t.w !== undefined).map((t) => `${t.t}:${entries[t.w!].lemma}`);
     expect(units).toEqual(['cm:centimetras', 'kg:kilogramas', 'ct:centas']);
+  });
+});
+
+describe('matches a glossary term in the text', () => {
+  it('finds other cases of a short noun or adjective', () => {
+    for (const [term, token] of [['bankas', 'banko'], ['sodas', 'sodo'], ['kampas', 'kampus'], ['obelis', 'obelys'], ['lygus', 'lygias'], ['plotas', 'plotą']])
+      expect(matches(term, token), `${term} ~ ${token}`).toBe(true);
+  });
+  it('does not take a look-alike word or a longer word for it', () => {
+    for (const [term, token] of [['plotas', 'plotis'], ['plotis', 'plotas'], ['plotis', 'plotą'], ['kubas', 'kubeliai'], ['daržas', 'darželio'], ['lygus', 'lygti'], ['kuris', 'kur']])
+      expect(matches(term, token), `${term} ≁ ${token}`).toBe(false);
   });
 });
