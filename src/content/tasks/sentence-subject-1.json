@@ -1,0 +1,59 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "sentence",
+  "group": "sentence",
+  "level": 1,
+  "lt": "Kuris žodis sakinyje yra veiksnys? Rytą kieme garsiai lojo šuo.",
+  "translation": {
+    "ru": "Какое слово в предложении — подлежащее? Утром во дворе громко лаяла собака.",
+    "en": "Which word in the sentence is the subject? In the morning a dog barked loudly in the yard."
+  },
+  "choices": [
+    "Rytą",
+    "kieme",
+    "lojo",
+    "šuo"
+  ],
+  "check": [
+    "šuo"
+  ],
+  "answer": "šuo",
+  "steps": {
+    "ru": [
+      "Найди действие: что делали? — lojo (лаяла).",
+      "Спроси: kas lojo? (кто лаял?) — šuo. Это veiksnys."
+    ],
+    "en": [
+      "Find the action: what happened? lojo (barked).",
+      "Ask: kas lojo? (who barked?) šuo. That is the veiksnys."
+    ]
+  },
+  "keywords": [
+    "veiksnys",
+    "sakinyje"
+  ],
+  "mistakes": [
+    {
+      "value": "lojo",
+      "hint": {
+        "ru": "«Lojo» — это действие, то есть tarinys. Veiksnys отвечает на «kas?»: kas lojo?",
+        "en": "\"Lojo\" is the action, the tarinys. The veiksnys answers \"kas?\": kas lojo?"
+      }
+    },
+    {
+      "value": "kieme",
+      "hint": {
+        "ru": "«Kieme» отвечает на «kur?» (где?). Спроси: kas lojo?",
+        "en": "\"Kieme\" answers \"kur?\" (where?). Ask: kas lojo?"
+      }
+    },
+    {
+      "value": "Rytą",
+      "hint": {
+        "ru": "«Rytą» отвечает на «kada?» (когда?). Veiksnys — тот, кто делает: kas lojo?",
+        "en": "\"Rytą\" answers \"kada?\" (when?). The veiksnys is who does it: kas lojo?"
+      }
+    }
+  ]
+}

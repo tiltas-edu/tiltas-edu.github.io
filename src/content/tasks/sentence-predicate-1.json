@@ -1,0 +1,59 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "sentence",
+  "group": "sentence",
+  "level": 1,
+  "lt": "Kuris žodis sakinyje yra tarinys? Mano sesuo vakare piešė gėles.",
+  "translation": {
+    "ru": "Какое слово в предложении — сказуемое? Моя сестра вечером рисовала цветы.",
+    "en": "Which word in the sentence is the predicate? My sister drew flowers in the evening."
+  },
+  "choices": [
+    "sesuo",
+    "vakare",
+    "piešė",
+    "gėles"
+  ],
+  "check": [
+    "piešė"
+  ],
+  "answer": "piešė",
+  "steps": {
+    "ru": [
+      "Кто делает? — sesuo (veiksnys).",
+      "Спроси: ką veikė sesuo? (что делала сестра?) — piešė. Это tarinys."
+    ],
+    "en": [
+      "Who does it? sesuo (the veiksnys).",
+      "Ask: ką veikė sesuo? (what did the sister do?) piešė. That is the tarinys."
+    ]
+  },
+  "keywords": [
+    "tarinys",
+    "sakinyje"
+  ],
+  "mistakes": [
+    {
+      "value": "sesuo",
+      "hint": {
+        "ru": "«Sesuo» отвечает на «kas?» — это veiksnys. Tarinys — что она делала.",
+        "en": "\"Sesuo\" answers \"kas?\", so it is the veiksnys. The tarinys is what she did."
+      }
+    },
+    {
+      "value": "gėles",
+      "hint": {
+        "ru": "«Gėles» отвечает на «ką?» (что рисовала?). Спроси: ką veikė sesuo?",
+        "en": "\"Gėles\" answers \"ką?\" (drew what?). Ask: ką veikė sesuo?"
+      }
+    },
+    {
+      "value": "vakare",
+      "hint": {
+        "ru": "«Vakare» отвечает на «kada?» (когда?). Tarinys — действие.",
+        "en": "\"Vakare\" answers \"kada?\" (when?). The tarinys is the action."
+      }
+    }
+  ]
+}

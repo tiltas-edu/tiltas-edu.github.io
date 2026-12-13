@@ -34,6 +34,30 @@
       "tags": [
         "LT"
       ]
+    },
+    {
+      "name": "NMPP užduotys: 4 klasė",
+      "url": "https://www.nsa.smsm.lt/pasiekimu-departamentas/egzaminai-ir-pasiekimu-patikrinimai/nacionaliniai-mokiniu-pasiekimu-patikrinimai/nmpp-uzduotys/4-klase/",
+      "desc": {
+        "ru": "Настоящие проверочные работы 4 класса (математика, чтение) за 2023–2026 годы: можно пройти онлайн. Математика есть и на русском.",
+        "en": "Real grade 4 national tests (maths, reading), 2023–2026, to try online. Maths also in Russian."
+      },
+      "tags": [
+        "LT",
+        "RU"
+      ]
+    },
+    {
+      "name": "NMPP užduotys iki 2019 m.",
+      "url": "https://www.nsa.smsm.lt/pasiekimu-departamentas/egzaminai-ir-pasiekimu-patikrinimai/nacionaliniai-mokiniu-pasiekimu-patikrinimai/nmpp-uzduotys/nmpp-uzduotys-iki-2019-m/",
+      "desc": {
+        "ru": "Прошлые работы 2012–2019 годов в PDF с ответами, в том числе по окружающему миру. Есть официальный перевод на русский: удобно сравнить формулировки.",
+        "en": "Past tests 2012–2019 as PDF with answer keys, including pasaulio pažinimas. Official Russian versions help compare the wording."
+      },
+      "tags": [
+        "LT",
+        "RU"
+      ]
     }
   ]
 }

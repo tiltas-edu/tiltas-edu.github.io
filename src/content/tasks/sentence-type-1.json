@@ -1,0 +1,67 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "sentence",
+  "group": "sentence",
+  "level": 2,
+  "lt": "Sujunk sakinį su jo rūšimi.",
+  "translation": {
+    "ru": "Соедини предложение с его типом.",
+    "en": "Link each sentence to its type."
+  },
+  "pairs": [
+    {
+      "lt": "Lauke sninga.",
+      "to": "tiesioginis"
+    },
+    {
+      "lt": "Ar tu jau pavalgei?",
+      "to": "klausiamasis"
+    },
+    {
+      "lt": "Uždaryk langą.",
+      "to": "skatinamasis"
+    }
+  ],
+  "check": [],
+  "answer": "Lauke sninga. → tiesioginis; Ar tu jau pavalgei? → klausiamasis; Uždaryk langą. → skatinamasis",
+  "steps": {
+    "ru": [
+      "Сообщает что-то — tiesioginis.",
+      "Спрашивает (есть ?) — klausiamasis.",
+      "Просит или велит что-то сделать — skatinamasis."
+    ],
+    "en": [
+      "Tells something: tiesioginis.",
+      "Asks (has ?): klausiamasis.",
+      "Asks or tells someone to do something: skatinamasis."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "rūšimi"
+  ],
+  "mistakes": [
+    {
+      "value": "Uždaryk langą. → tiesioginis",
+      "hint": {
+        "ru": "В конце точка, но предложение велит сделать: uždaryk (закрой). Это skatinamasis.",
+        "en": "It ends with a full stop, but it tells someone to act: uždaryk (close). That is skatinamasis."
+      }
+    },
+    {
+      "value": "Lauke sninga. → skatinamasis",
+      "hint": {
+        "ru": "«Lauke sninga» (на улице идёт снег) просто сообщает. Никого не просят.",
+        "en": "\"Lauke sninga\" (it is snowing outside) just tells. Nobody is asked to do anything."
+      }
+    },
+    {
+      "value": "Ar tu jau pavalgei? → tiesioginis",
+      "hint": {
+        "ru": "Есть «ar» и klaustukas (?): это вопрос.",
+        "en": "It has \"ar\" and a question mark: it is a question."
+      }
+    }
+  ]
+}

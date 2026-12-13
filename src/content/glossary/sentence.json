@@ -1,0 +1,102 @@
+{
+  "subject": "lithuanian",
+  "title": {
+    "ru": "Предложение",
+    "en": "The sentence"
+  },
+  "terms": [
+    {
+      "lt": "sakinio dalys",
+      "ru": "члены предложения",
+      "en": "parts of a sentence"
+    },
+    {
+      "lt": "pagrindinės sakinio dalys",
+      "ru": "главные члены предложения",
+      "en": "main parts of a sentence",
+      "note": {
+        "ru": "Это veiksnys и tarinys.",
+        "en": "These are veiksnys and tarinys."
+      }
+    },
+    {
+      "lt": "veiksnys",
+      "ru": "подлежащее",
+      "en": "subject",
+      "note": {
+        "ru": "Отвечает на вопрос «kas?» (кто? что?): кто делает действие.",
+        "en": "Answers \"kas?\" (who? what?): who does the action."
+      }
+    },
+    {
+      "lt": "tarinys",
+      "ru": "сказуемое",
+      "en": "predicate",
+      "note": {
+        "ru": "Отвечает на вопрос «ką veikia?» (что делает?) или «ką veikė?», «ką veiks?». Обычно это глагол.",
+        "en": "Answers \"ką veikia?\" (what does it do?) or \"ką veikė?\", \"ką veiks?\". Usually a verb."
+      }
+    },
+    {
+      "lt": "tiesioginis sakinys",
+      "ru": "повествовательное предложение",
+      "en": "statement",
+      "note": {
+        "ru": "Сообщает что-то. В конце точка: Lauke sninga.",
+        "en": "Tells something. Ends with a full stop: Lauke sninga."
+      }
+    },
+    {
+      "lt": "klausiamasis sakinys",
+      "ru": "вопросительное предложение",
+      "en": "question",
+      "note": {
+        "ru": "Спрашивает. В конце klaustukas (?).",
+        "en": "Asks something. Ends with a question mark (?)."
+      }
+    },
+    {
+      "lt": "skatinamasis sakinys",
+      "ru": "побудительное предложение",
+      "en": "request, command",
+      "note": {
+        "ru": "Просит или велит сделать: Uždaryk langą.",
+        "en": "Asks or tells someone to do something: Uždaryk langą."
+      }
+    },
+    {
+      "lt": "šauktinis sakinys",
+      "ru": "восклицательное предложение",
+      "en": "exclamation",
+      "note": {
+        "ru": "Сказано с сильным чувством. В конце šauktukas (!).",
+        "en": "Said with strong feeling. Ends with an exclamation mark (!)."
+      }
+    },
+    {
+      "lt": "skyrybos ženklas",
+      "ru": "знак препинания",
+      "en": "punctuation mark"
+    },
+    {
+      "lt": "taškas",
+      "ru": "точка",
+      "en": "full stop"
+    },
+    {
+      "lt": "klaustukas",
+      "ru": "вопросительный знак",
+      "en": "question mark"
+    },
+    {
+      "lt": "šauktukas",
+      "ru": "восклицательный знак",
+      "en": "exclamation mark"
+    },
+    {
+      "lt": "kablelis",
+      "ru": "запятая",
+      "en": "comma"
+    }
+  ]
+}

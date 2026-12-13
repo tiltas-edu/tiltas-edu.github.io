@@ -239,6 +239,122 @@
       "lt": "tilps",
       "ru": "поместится",
       "en": "will fit"
+    },
+    {
+      "lt": "kodėl",
+      "ru": "почему",
+      "en": "why",
+      "note": {
+        "ru": "«Kodėl?» — нужно написать причину. Ответ часто начинается с «Nes…» (потому что…).",
+        "en": "\"Kodėl?\": write the reason. The answer often starts with \"Nes…\" (because…)."
+      }
+    },
+    {
+      "lt": "paaiškink",
+      "ru": "объясни",
+      "en": "explain",
+      "note": {
+        "ru": "Одного числа мало: напиши словами, как ты думал(а) или почему так.",
+        "en": "A number alone is not enough: write in words how you thought or why."
+      }
+    },
+    {
+      "lt": "pagrįsk",
+      "ru": "обоснуй",
+      "en": "justify",
+      "note": {
+        "ru": "Покажи, на чём основан ответ: расчёт, правило или слова из текста.",
+        "en": "Show what the answer rests on: a calculation, a rule or words from the text."
+      }
+    },
+    {
+      "lt": "perskaityk",
+      "ru": "прочитай",
+      "en": "read"
+    },
+    {
+      "lt": "panagrinėk",
+      "ru": "рассмотри",
+      "en": "look closely at, examine",
+      "note": {
+        "ru": "«Panagrinėk paveikslą / žemėlapį» — внимательно рассмотри картинку или карту, ответ на ней.",
+        "en": "\"Panagrinėk paveikslą / žemėlapį\": look closely at the picture or map; the answer is there."
+      }
+    },
+    {
+      "lt": "remdamasis tekstu / lentele",
+      "ru": "опираясь на текст / таблицу",
+      "en": "using the text / table",
+      "note": {
+        "ru": "Ответ ищи в тексте или таблице, а не в том, что знаешь сам(а).",
+        "en": "Find the answer in the text or table, not in what you already know."
+      }
+    },
+    {
+      "lt": "nuspalvink",
+      "ru": "закрась",
+      "en": "colour in",
+      "note": {
+        "ru": "«Nuspalvink 3/4 figūros» — закрась такую часть фигуры.",
+        "en": "\"Nuspalvink 3/4 figūros\": colour in that part of the shape."
+      }
+    },
+    {
+      "lt": "nubrėžk",
+      "ru": "начерти",
+      "en": "draw (with a ruler)",
+      "note": {
+        "ru": "Чертят линейкой: отрезок, прямоугольник. «Nupiešk» — нарисуй от руки.",
+        "en": "Drawn with a ruler: a segment, a rectangle. \"Nupiešk\" means draw freehand."
+      }
+    },
+    {
+      "lt": "nupiešk",
+      "ru": "нарисуй",
+      "en": "draw (a picture)"
+    },
+    {
+      "lt": "pabrauk",
+      "ru": "подчеркни",
+      "en": "underline",
+      "like": [
+        "apibrauk"
+      ]
+    },
+    {
+      "lt": "apibrauk",
+      "ru": "обведи",
+      "en": "circle",
+      "note": {
+        "ru": "Обведи кружком нужное слово или число. «Pabrauk» — подчеркни.",
+        "en": "Draw a circle around the right word or number. \"Pabrauk\" means underline."
+      },
+      "like": [
+        "pabrauk"
+      ]
+    },
+    {
+      "lt": "pateik pavyzdį",
+      "ru": "приведи пример",
+      "en": "give an example"
+    },
+    {
+      "lt": "išreikšk",
+      "ru": "вырази",
+      "en": "express (in units)",
+      "note": {
+        "ru": "«Išreikšk centimetrais» — переведи в сантиметры: 2 m = 200 cm.",
+        "en": "\"Išreikšk centimetrais\": convert to centimetres: 2 m = 200 cm."
+      }
+    },
+    {
+      "lt": "taip / ne",
+      "ru": "да / нет",
+      "en": "yes / no",
+      "note": {
+        "ru": "Для каждого утверждения (teiginys) отметь, верно оно или нет.",
+        "en": "For each statement (teiginys) mark whether it is true or not."
+      }
     }
   ]
 }

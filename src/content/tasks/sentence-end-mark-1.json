@@ -1,0 +1,77 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "sentence",
+  "group": "sentence",
+  "level": 1,
+  "lt": "Kokį skyrybos ženklą reikia padėti sakinio gale? Kada prasideda pamoka",
+  "translation": {
+    "ru": "Какой знак препинания нужно поставить в конце предложения? Когда начинается урок",
+    "en": "Which punctuation mark goes at the end of the sentence? When does the lesson start"
+  },
+  "choices": [
+    "taškas",
+    "klaustukas",
+    "šauktukas",
+    "kablelis"
+  ],
+  "check": [
+    "klaustukas"
+  ],
+  "answer": "klaustukas",
+  "choiceNotes": {
+    "taškas": {
+      "ru": "точка (.)",
+      "en": "full stop (.)"
+    },
+    "klaustukas": {
+      "ru": "вопросительный знак (?)",
+      "en": "question mark (?)"
+    },
+    "šauktukas": {
+      "ru": "восклицательный знак (!)",
+      "en": "exclamation mark (!)"
+    },
+    "kablelis": {
+      "ru": "запятая (,)",
+      "en": "comma (,)"
+    }
+  },
+  "steps": {
+    "ru": [
+      "Слово «kada?» (когда?) — вопрос. Предложение спрашивает: это klausiamasis sakinys.",
+      "В конце вопроса ставят klaustukas: Kada prasideda pamoka?"
+    ],
+    "en": [
+      "\"Kada?\" (when?) asks a question: it is a klausiamasis sakinys.",
+      "A question ends with a klaustukas: Kada prasideda pamoka?"
+    ]
+  },
+  "keywords": [
+    "skyrybos ženklą",
+    "gale"
+  ],
+  "mistakes": [
+    {
+      "value": "taškas",
+      "hint": {
+        "ru": "Taškas ставят, когда сообщают. А здесь есть «kada?» — это вопрос.",
+        "en": "A taškas ends a statement. Here \"kada?\" makes it a question."
+      }
+    },
+    {
+      "value": "šauktukas",
+      "hint": {
+        "ru": "Šauktukas — для сильного чувства. Здесь спрашивают: kada?",
+        "en": "A šauktukas is for strong feeling. Here someone asks: kada?"
+      }
+    },
+    {
+      "value": "kablelis",
+      "hint": {
+        "ru": "Kablelis ставят внутри предложения, а не в конце.",
+        "en": "A kablelis goes inside a sentence, not at the end."
+      }
+    }
+  ]
+}

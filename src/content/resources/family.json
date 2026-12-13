@@ -23,6 +23,50 @@
       "tags": [
         "LT"
       ]
+    },
+    {
+      "name": "Lietuvių kalba pagal kalbos mokėjimo lygius A1, A2, B1",
+      "url": "https://emokykla.lt/skaitmenines-mokymo-priemones/priemone/398",
+      "desc": {
+        "ru": "Бесплатный курс литовского для детей 1–4 классов, приехавших из-за границы: задания, игра, тесты, словарик к каждой теме.",
+        "en": "Free Lithuanian course for grade 1–4 children who came from abroad: tasks, a game, tests and a word list for each topic."
+      },
+      "tags": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Kalbu. Klausau. Skaitau. Rašau (A1)",
+      "url": "https://emokykla.lt/metodine-medziaga/medziaga/perziura/453",
+      "desc": {
+        "ru": "Курс литовского для начинающих (1–2 класс) с аудио и видео: школа, дом, семья. Открывается без входа.",
+        "en": "Beginner Lithuanian course (grades 1–2) with audio and video: school, home, family. Opens without signing in."
+      },
+      "tags": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Mokomės skaityti lietuviškai",
+      "url": "https://www.llti.lt/lt/e_leidiniai/",
+      "desc": {
+        "ru": "Бесплатная хрестоматия для детей, которые учат литовский: тексты с ударениями, словарик и задания.",
+        "en": "Free reader for children learning Lithuanian: texts with stress marks, a word list and tasks."
+      },
+      "tags": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Skaitykime lengvai suprantama kalba (LNB)",
+      "url": "https://www.lnb.lt/skaitykime-lsk",
+      "desc": {
+        "ru": "Тексты простым языком и задания к ним от Национальной библиотеки: для тех, кому читать пока трудно.",
+        "en": "Easy-to-read texts with tasks from the National Library, for children who still find reading hard."
+      },
+      "tags": [
+        "LT"
+      ]
     }
   ]
 }

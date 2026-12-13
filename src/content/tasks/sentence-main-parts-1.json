@@ -1,0 +1,59 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "sentence",
+  "group": "sentence",
+  "level": 2,
+  "lt": "Kurie žodžiai yra pagrindinės sakinio dalys? Vaikai po pamokų žaidė futbolą.",
+  "translation": {
+    "ru": "Какие слова — главные члены предложения? Дети после уроков играли в футбол.",
+    "en": "Which words are the main parts of the sentence? The children played football after lessons."
+  },
+  "choices": [
+    "Vaikai žaidė",
+    "žaidė futbolą",
+    "po pamokų",
+    "Vaikai futbolą"
+  ],
+  "check": [
+    "Vaikai žaidė"
+  ],
+  "answer": "Vaikai žaidė",
+  "steps": {
+    "ru": [
+      "Pagrindinės sakinio dalys — это veiksnys и tarinys.",
+      "Kas? — vaikai (veiksnys). Ką veikė? — žaidė (tarinys)."
+    ],
+    "en": [
+      "The main parts are the veiksnys and the tarinys.",
+      "Kas? vaikai (veiksnys). Ką veikė? žaidė (tarinys)."
+    ]
+  },
+  "keywords": [
+    "pagrindinės",
+    "sakinio dalys"
+  ],
+  "mistakes": [
+    {
+      "value": "žaidė futbolą",
+      "hint": {
+        "ru": "«Žaidė» — tarinys, а «futbolą» отвечает на «ką?». Кто играл? Это veiksnys.",
+        "en": "\"Žaidė\" is the tarinys, but \"futbolą\" answers \"ką?\". Who played? That is the veiksnys."
+      }
+    },
+    {
+      "value": "Vaikai futbolą",
+      "hint": {
+        "ru": "«Vaikai» — veiksnys. Но «futbolą» — не действие. Ką veikė vaikai?",
+        "en": "\"Vaikai\" is the veiksnys. But \"futbolą\" is not the action. Ką veikė vaikai?"
+      }
+    },
+    {
+      "value": "po pamokų",
+      "hint": {
+        "ru": "«Po pamokų» отвечает на «kada?». Главные: кто? и что делали?",
+        "en": "\"Po pamokų\" answers \"kada?\". The main parts are who? and what did they do?"
+      }
+    }
+  ]
+}

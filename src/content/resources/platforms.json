@@ -45,6 +45,28 @@
       "tags": [
         "LT"
       ]
+    },
+    {
+      "name": "Matematika 1–4 klasėms (NŠA)",
+      "url": "https://smp.emokykla.lt/kategorijos/perziura/ID6197/matematika-1-4-klasems",
+      "desc": {
+        "ru": "Бесплатный интерактивный учебник математики для 1–4 классов от Национального агентства образования.",
+        "en": "Free interactive maths textbook for grades 1–4 from the National Agency for Education."
+      },
+      "tags": [
+        "LT"
+      ]
+    },
+    {
+      "name": "Užduotukas",
+      "url": "https://uzduotukas.lt/",
+      "desc": {
+        "ru": "Бесплатные листы для печати по математике (столбик, умножение, дроби) с ответами, без регистрации и рекламы.",
+        "en": "Free printable maths worksheets (column sums, multiplication, fractions) with answers, no sign-up or ads."
+      },
+      "tags": [
+        "LT"
+      ]
     }
   ]
 }
