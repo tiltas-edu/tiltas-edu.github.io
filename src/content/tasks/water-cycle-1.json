@@ -1,0 +1,68 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "matter-states",
+  "group": "matter-states",
+  "level": 2,
+  "lt": "Sujunk vandens apytakos dalį su tuo, kas vyksta.",
+  "translation": {
+    "ru": "Соедини часть круговорота воды с тем, что происходит.",
+    "en": "Link each part of the water cycle to what happens."
+  },
+  "pairs": [
+    {
+      "lt": "garavimas",
+      "to": "vanduo virsta garais"
+    },
+    {
+      "lt": "kondensacija",
+      "to": "iš garų susidaro debesys"
+    },
+    {
+      "lt": "krituliai",
+      "to": "lyja arba sninga"
+    }
+  ],
+  "check": [],
+  "answer": "garavimas → vanduo virsta garais; kondensacija → iš garų susidaro debesys; krituliai → lyja arba sninga",
+  "steps": {
+    "ru": [
+      "Garavimas — вода становится паром (vanduo virsta garais).",
+      "Kondensacija — пар остывает, из него образуются облака.",
+      "Krituliai — из облаков идёт дождь или снег."
+    ],
+    "en": [
+      "Garavimas: water turns into vapour.",
+      "Kondensacija: vapour cools and clouds form.",
+      "Krituliai: rain or snow falls from the clouds."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "apytakos",
+    "vyksta"
+  ],
+  "mistakes": [
+    {
+      "value": "kondensacija → vanduo virsta garais",
+      "hint": {
+        "ru": "Наоборот: при kondensacija пар снова становится каплями — так появляются облака.",
+        "en": "The other way round: in kondensacija vapour turns back into drops, which makes clouds."
+      }
+    },
+    {
+      "value": "garavimas → iš garų susidaro debesys",
+      "hint": {
+        "ru": "Garavimas — вода только становится паром. Облака из пара — это kondensacija.",
+        "en": "Garavimas is only water becoming vapour. Clouds from vapour are kondensacija."
+      }
+    },
+    {
+      "value": "krituliai → iš garų susidaro debesys",
+      "hint": {
+        "ru": "Krituliai — то, что падает с неба: дождь, снег.",
+        "en": "Krituliai is what falls from the sky: rain, snow."
+      }
+    }
+  ]
+}

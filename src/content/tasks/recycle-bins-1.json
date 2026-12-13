@@ -1,0 +1,67 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "materials",
+  "group": "materials",
+  "level": 1,
+  "lt": "Sujunk atlieką su konteineriu, į kurį ją reikia išmesti.",
+  "translation": {
+    "ru": "Соедини отход с контейнером, в который его нужно выбросить.",
+    "en": "Link each piece of waste to the bin it goes into."
+  },
+  "pairs": [
+    {
+      "lt": "stiklainis",
+      "to": "stiklui"
+    },
+    {
+      "lt": "laikraštis",
+      "to": "popieriui"
+    },
+    {
+      "lt": "plastikinis butelis",
+      "to": "plastikui"
+    }
+  ],
+  "check": [],
+  "answer": "stiklainis → stiklui; laikraštis → popieriui; plastikinis butelis → plastikui",
+  "steps": {
+    "ru": [
+      "Сначала спроси: из какого материала вещь?",
+      "Stiklainis (банка) — стекло, laikraštis (газета) — бумага, plastikinis butelis — пластик."
+    ],
+    "en": [
+      "First ask: what is it made of?",
+      "Stiklainis (a jar) is glass, laikraštis (a newspaper) is paper, plastikinis butelis is plastic."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "atlieką",
+    "konteineriu",
+    "išmesti"
+  ],
+  "mistakes": [
+    {
+      "value": "stiklainis → plastikui",
+      "hint": {
+        "ru": "Stiklainis — стеклянная банка (в слове есть «stikl-»). Её место — stiklui.",
+        "en": "Stiklainis is a glass jar (it has \"stikl-\" in it). It goes into stiklui."
+      }
+    },
+    {
+      "value": "laikraštis → plastikui",
+      "hint": {
+        "ru": "Laikraštis (газета) сделан из бумаги: popieriui.",
+        "en": "Laikraštis (a newspaper) is made of paper: popieriui."
+      }
+    },
+    {
+      "value": "plastikinis butelis → stiklui",
+      "hint": {
+        "ru": "В названии сказано: plastikinis — пластиковый.",
+        "en": "The name says it: plastikinis, plastic."
+      }
+    }
+  ]
+}

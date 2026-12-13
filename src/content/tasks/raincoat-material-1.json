@@ -1,0 +1,65 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "materials",
+  "group": "materials",
+  "level": 2,
+  "lt": "Kuri medžiaga netinka lietpalčiui, nes praleidžia vandenį?",
+  "translation": {
+    "ru": "Какой материал НЕ подходит для дождевика, потому что пропускает воду?",
+    "en": "Which material is NOT suitable for a raincoat because it lets water through?"
+  },
+  "choices": [
+    "guma",
+    "plastikas",
+    "popierius"
+  ],
+  "check": [
+    "popierius"
+  ],
+  "answer": "popierius",
+  "choiceNotes": {
+    "guma": {
+      "ru": "резина",
+      "en": "rubber"
+    },
+    "plastikas": {
+      "ru": "пластик",
+      "en": "plastic"
+    },
+    "popierius": {
+      "ru": "бумага",
+      "en": "paper"
+    }
+  },
+  "steps": {
+    "ru": [
+      "Внимание: «netinka» — НЕ подходит. Ищем плохой материал.",
+      "Резина и пластик воду не пропускают. Бумага намокает и рвётся — popierius."
+    ],
+    "en": [
+      "Careful: \"netinka\" means is NOT suitable. Look for the bad material.",
+      "Rubber and plastic keep water out. Paper gets wet and tears: popierius."
+    ]
+  },
+  "keywords": [
+    "netinka",
+    "praleidžia"
+  ],
+  "mistakes": [
+    {
+      "value": "guma",
+      "hint": {
+        "ru": "Резина как раз хорошо защищает от воды. В вопросе «netinka» — какой НЕ подходит?",
+        "en": "Rubber keeps water out well. The question says \"netinka\": which one is NOT suitable?"
+      }
+    },
+    {
+      "value": "plastikas",
+      "hint": {
+        "ru": "Пластик не промокает, из него делают дождевики. Ищи тот, что НЕ подходит.",
+        "en": "Plastic does not get wet; raincoats are made of it. Look for the one that is NOT suitable."
+      }
+    }
+  ]
+}

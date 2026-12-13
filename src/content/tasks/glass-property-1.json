@@ -1,0 +1,78 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "materials",
+  "group": "materials",
+  "level": 1,
+  "lt": "Stiklinė nukrito ant grindų ir sudužo. Kokią stiklo savybę tai rodo?",
+  "translation": {
+    "ru": "Стакан упал на пол и разбился. Какое свойство стекла это показывает?",
+    "en": "A glass fell on the floor and broke. Which property of glass does this show?"
+  },
+  "choices": [
+    "trapus",
+    "lankstus",
+    "skaidrus",
+    "minkštas"
+  ],
+  "check": [
+    "trapus"
+  ],
+  "answer": "trapus",
+  "choiceNotes": {
+    "trapus": {
+      "ru": "хрупкий",
+      "en": "brittle"
+    },
+    "lankstus": {
+      "ru": "гибкий",
+      "en": "flexible"
+    },
+    "skaidrus": {
+      "ru": "прозрачный",
+      "en": "transparent"
+    },
+    "minkštas": {
+      "ru": "мягкий",
+      "en": "soft"
+    }
+  },
+  "steps": {
+    "ru": [
+      "«Sudužo» — разбился.",
+      "Если вещь легко разбивается, она trapus (хрупкая)."
+    ],
+    "en": [
+      "\"Sudužo\" means it broke.",
+      "Something that breaks easily is trapus (brittle)."
+    ]
+  },
+  "keywords": [
+    "savybę",
+    "rodo",
+    "sudužo"
+  ],
+  "mistakes": [
+    {
+      "value": "skaidrus",
+      "hint": {
+        "ru": "Стекло правда прозрачное, но падение показывает другое: оно разбилось.",
+        "en": "Glass is transparent, but the fall shows something else: it broke."
+      }
+    },
+    {
+      "value": "lankstus",
+      "hint": {
+        "ru": "Lankstus — гнётся и не ломается. А стакан разбился.",
+        "en": "Lankstus bends without breaking. The glass broke."
+      }
+    },
+    {
+      "value": "minkštas",
+      "hint": {
+        "ru": "Minkštas — мягкий. Стекло твёрдое, но легко бьётся.",
+        "en": "Minkštas means soft. Glass is hard but breaks easily."
+      }
+    }
+  ]
+}

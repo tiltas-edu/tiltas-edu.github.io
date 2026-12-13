@@ -1,0 +1,138 @@
+{
+  "subject": "nature",
+  "title": {
+    "ru": "Материалы и их свойства",
+    "en": "Materials and their properties"
+  },
+  "terms": [
+    {
+      "lt": "savybė",
+      "ru": "свойство",
+      "en": "property"
+    },
+    {
+      "lt": "skaidrus",
+      "ru": "прозрачный",
+      "en": "transparent",
+      "note": {
+        "ru": "Сквозь него видно: стекло, вода.",
+        "en": "You can see through it: glass, water."
+      }
+    },
+    {
+      "lt": "trapus",
+      "ru": "хрупкий",
+      "en": "brittle",
+      "note": {
+        "ru": "Легко разбивается: стекло, фарфор.",
+        "en": "Breaks easily: glass, china."
+      }
+    },
+    {
+      "lt": "lankstus",
+      "ru": "гибкий",
+      "en": "flexible",
+      "note": {
+        "ru": "Гнётся и не ломается: резина, проволока.",
+        "en": "Bends without breaking: rubber, wire."
+      }
+    },
+    {
+      "lt": "kietas",
+      "ru": "твёрдый",
+      "en": "hard"
+    },
+    {
+      "lt": "minkštas",
+      "ru": "мягкий",
+      "en": "soft"
+    },
+    {
+      "lt": "praleidžia vandenį",
+      "ru": "пропускает воду",
+      "en": "lets water through",
+      "note": {
+        "ru": "«Nepraleidžia vandens» — не пропускает воду, не промокает.",
+        "en": "\"Nepraleidžia vandens\" means it does not let water through."
+      }
+    },
+    {
+      "lt": "stiklas",
+      "ru": "стекло",
+      "en": "glass"
+    },
+    {
+      "lt": "metalas",
+      "ru": "металл",
+      "en": "metal"
+    },
+    {
+      "lt": "medis / mediena",
+      "ru": "дерево / древесина",
+      "en": "tree / wood"
+    },
+    {
+      "lt": "popierius",
+      "ru": "бумага",
+      "en": "paper"
+    },
+    {
+      "lt": "plastikas",
+      "ru": "пластик",
+      "en": "plastic"
+    },
+    {
+      "lt": "guma",
+      "ru": "резина",
+      "en": "rubber"
+    },
+    {
+      "lt": "audinys",
+      "ru": "ткань",
+      "en": "fabric"
+    },
+    {
+      "lt": "atliekos",
+      "ru": "отходы, мусор",
+      "en": "waste"
+    },
+    {
+      "lt": "rūšiuoti",
+      "ru": "сортировать",
+      "en": "sort"
+    },
+    {
+      "lt": "perdirbti",
+      "ru": "перерабатывать",
+      "en": "recycle"
+    },
+    {
+      "lt": "grįžtamasis pokytis",
+      "ru": "обратимое изменение",
+      "en": "reversible change",
+      "note": {
+        "ru": "Вещество можно вернуть назад: лёд растаял — воду можно снова заморозить.",
+        "en": "The substance can be got back: melted ice can be frozen again."
+      }
+    },
+    {
+      "lt": "negrįžtamasis pokytis",
+      "ru": "необратимое изменение",
+      "en": "irreversible change",
+      "note": {
+        "ru": "Назад не вернуть: бумага сгорела, гвоздь заржавел.",
+        "en": "It cannot be undone: burnt paper, a rusty nail."
+      }
+    },
+    {
+      "lt": "degti / degimas",
+      "ru": "гореть / горение",
+      "en": "burn / burning"
+    },
+    {
+      "lt": "rūdyti / rūdijimas",
+      "ru": "ржаветь / ржавление",
+      "en": "rust / rusting"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "matter-states",
+  "group": "matter-states",
+  "level": 2,
+  "lt": "Kuriame sakinyje žodis „tirpsta“ reiškia, kad medžiaga susimaišo su vandeniu ir jos nebesimato?",
+  "translation": {
+    "ru": "В каком предложении слово «tirpsta» значит, что вещество смешивается с водой и его больше не видно?",
+    "en": "In which sentence does \"tirpsta\" mean that the substance mixes with water and can no longer be seen?"
+  },
+  "choices": [
+    "Pavasarį tirpsta sniegas.",
+    "Cukrus tirpsta arbatoje.",
+    "Ledai tirpsta saulėje.",
+    "Sviestas tirpsta keptuvėje."
+  ],
+  "check": [
+    "Cukrus tirpsta arbatoje."
+  ],
+  "answer": "Cukrus tirpsta arbatoje.",
+  "choiceNotes": {
+    "Pavasarį tirpsta sniegas.": {
+      "ru": "Весной тает снег.",
+      "en": "In spring the snow melts."
+    },
+    "Cukrus tirpsta arbatoje.": {
+      "ru": "Сахар растворяется в чае.",
+      "en": "Sugar dissolves in tea."
+    },
+    "Ledai tirpsta saulėje.": {
+      "ru": "Мороженое тает на солнце.",
+      "en": "Ice cream melts in the sun."
+    },
+    "Sviestas tirpsta keptuvėje.": {
+      "ru": "Масло тает на сковороде.",
+      "en": "Butter melts in the pan."
+    }
+  },
+  "steps": {
+    "ru": [
+      "«Tirpti» имеет два смысла: таять (от тепла) и растворяться (в воде).",
+      "Растворяется то, что смешивается с водой и исчезает из виду: сахар в чае."
+    ],
+    "en": [
+      "\"Tirpti\" has two meanings: melt (from heat) and dissolve (in water).",
+      "What mixes with water and disappears from view dissolves: sugar in tea."
+    ]
+  },
+  "keywords": [
+    "tirpsta",
+    "reiškia",
+    "susimaišo"
+  ],
+  "mistakes": [
+    {
+      "value": "Pavasarį tirpsta sniegas.",
+      "hint": {
+        "ru": "Снег тает от тепла и становится водой. А нужно «смешивается с водой»: что кладут в воду?",
+        "en": "Snow melts from warmth into water. The question is about mixing with water: what is put into water?"
+      }
+    },
+    {
+      "value": "Ledai tirpsta saulėje.",
+      "hint": {
+        "ru": "Ledai здесь — мороженое, оно тает от солнца. Ищи, что смешивается с водой.",
+        "en": "Ledai here is ice cream, melting in the sun. Look for something that mixes with water."
+      }
+    },
+    {
+      "value": "Sviestas tirpsta keptuvėje.",
+      "hint": {
+        "ru": "Масло тает от жара сковороды, воды там нет.",
+        "en": "Butter melts from the heat of the pan; there is no water."
+      }
+    }
+  ]
+}

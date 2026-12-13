@@ -20,8 +20,8 @@ const medalNames = Object.fromEntries(BADGES.map((b) => [b.id, { name: tr[`badge
 // Set by the Release workflow; the releases page lists what changed in each version.
 const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases';
 // "Subjects" menu in the header: the subject pages, the ones not ready yet greyed out (as on the home page).
-const navSubjects = ['math', 'lithuanian', 'society'] as const;
-const navSoon = ['nature', 'physics'] as const;
+const navSubjects = ['math', 'lithuanian', 'society', 'nature'] as const;
+const navSoon = ['physics'] as const;
 const subjectNow = section === 'asked' ? 'math' : navSubjects.find((id) => id === section);
 // The service worker (scripts/offline.mjs) exists only in the build, not in `astro dev`.
 const offline = import.meta.env.PROD;

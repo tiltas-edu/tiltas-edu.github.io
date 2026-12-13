@@ -1,0 +1,68 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "matter-states",
+  "group": "matter-states",
+  "level": 1,
+  "lt": "Sujunk medžiagą su jos būsena.",
+  "translation": {
+    "ru": "Соедини вещество с его состоянием.",
+    "en": "Link each substance to its state."
+  },
+  "pairs": [
+    {
+      "lt": "ledas",
+      "to": "kietoji"
+    },
+    {
+      "lt": "vanduo",
+      "to": "skystoji"
+    },
+    {
+      "lt": "vandens garai",
+      "to": "dujinė"
+    }
+  ],
+  "check": [],
+  "answer": "ledas → kietoji; vanduo → skystoji; vandens garai → dujinė",
+  "steps": {
+    "ru": [
+      "Ledas держит форму — kietoji būsena.",
+      "Vanduo течёт — skystoji būsena.",
+      "Vandens garai разлетаются, их почти не видно — dujinė būsena."
+    ],
+    "en": [
+      "Ice keeps its shape: kietoji (solid).",
+      "Water flows: skystoji (liquid).",
+      "Water vapour spreads out and is almost invisible: dujinė (gas)."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "medžiagą",
+    "būsena"
+  ],
+  "mistakes": [
+    {
+      "value": "vandens garai → skystoji",
+      "hint": {
+        "ru": "Garai — это уже не капли, а газ: они разлетаются. Это dujinė būsena.",
+        "en": "Vapour is no longer drops but a gas that spreads out: dujinė."
+      }
+    },
+    {
+      "value": "ledas → skystoji",
+      "hint": {
+        "ru": "Ledas не течёт, он держит форму: kietoji būsena.",
+        "en": "Ice does not flow, it keeps its shape: kietoji."
+      }
+    },
+    {
+      "value": "vanduo → dujinė",
+      "hint": {
+        "ru": "Vanduo течёт и наливается в стакан: skystoji būsena.",
+        "en": "Water flows and fills a glass: skystoji."
+      }
+    }
+  ]
+}

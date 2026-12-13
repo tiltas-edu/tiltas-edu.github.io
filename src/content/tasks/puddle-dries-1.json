@@ -1,0 +1,77 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "matter-states",
+  "group": "matter-states",
+  "level": 1,
+  "lt": "Po lietaus kieme buvo bala. Saulėtą dieną ji išnyko. Kaip vadinamas šis reiškinys?",
+  "translation": {
+    "ru": "После дождя во дворе была лужа. В солнечный день она исчезла. Как называется это явление?",
+    "en": "After the rain there was a puddle in the yard. On a sunny day it disappeared. What is this called?"
+  },
+  "choices": [
+    "garavimas",
+    "tirpimas",
+    "užšalimas",
+    "virimas"
+  ],
+  "check": [
+    "garavimas"
+  ],
+  "answer": "garavimas",
+  "choiceNotes": {
+    "garavimas": {
+      "ru": "испарение",
+      "en": "evaporation"
+    },
+    "tirpimas": {
+      "ru": "таяние; растворение",
+      "en": "melting; dissolving"
+    },
+    "užšalimas": {
+      "ru": "замерзание",
+      "en": "freezing"
+    },
+    "virimas": {
+      "ru": "кипение",
+      "en": "boiling"
+    }
+  },
+  "steps": {
+    "ru": [
+      "Вода из лужи никуда не утекла — она стала паром и ушла в воздух.",
+      "Вода → пар: это garavimas (испарение)."
+    ],
+    "en": [
+      "The water did not flow away: it turned into vapour and went into the air.",
+      "Water → vapour: garavimas (evaporation)."
+    ]
+  },
+  "keywords": [
+    "reiškinys",
+    "bala"
+  ],
+  "mistakes": [
+    {
+      "value": "tirpimas",
+      "hint": {
+        "ru": "Tirpimas — когда тает лёд или снег. В луже была вода, и она стала паром.",
+        "en": "Tirpimas is ice or snow melting. The puddle was water and it turned into vapour."
+      }
+    },
+    {
+      "value": "užšalimas",
+      "hint": {
+        "ru": "Užšalimas — вода становится льдом, а в солнечный день тепло.",
+        "en": "Užšalimas is water turning into ice, but a sunny day is warm."
+      }
+    },
+    {
+      "value": "virimas",
+      "hint": {
+        "ru": "Virimas — кипение при 100 °C. Лужа не кипит, она медленно испаряется.",
+        "en": "Virimas is boiling at 100 °C. A puddle does not boil, it slowly evaporates."
+      }
+    }
+  ]
+}

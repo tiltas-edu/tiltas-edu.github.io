@@ -1,0 +1,77 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "materials",
+  "group": "materials",
+  "level": 1,
+  "lt": "Iš kokios medžiagos geriausia padaryti langą, kad pro jį būtų matyti?",
+  "translation": {
+    "ru": "Из какого материала лучше всего сделать окно, чтобы сквозь него было видно?",
+    "en": "What material is best for a window so that you can see through it?"
+  },
+  "choices": [
+    "stiklas",
+    "medis",
+    "metalas",
+    "popierius"
+  ],
+  "check": [
+    "stiklas"
+  ],
+  "answer": "stiklas",
+  "choiceNotes": {
+    "stiklas": {
+      "ru": "стекло",
+      "en": "glass"
+    },
+    "medis": {
+      "ru": "дерево",
+      "en": "wood"
+    },
+    "metalas": {
+      "ru": "металл",
+      "en": "metal"
+    },
+    "popierius": {
+      "ru": "бумага",
+      "en": "paper"
+    }
+  },
+  "steps": {
+    "ru": [
+      "«Kad pro jį būtų matyti» — чтобы сквозь него было видно. Нужно свойство skaidrus (прозрачный).",
+      "Прозрачное из списка — stiklas."
+    ],
+    "en": [
+      "\"Kad pro jį būtų matyti\": so you can see through it. That needs the property skaidrus (transparent).",
+      "The transparent one in the list is stiklas."
+    ]
+  },
+  "keywords": [
+    "medžiagos",
+    "matyti"
+  ],
+  "mistakes": [
+    {
+      "value": "medis",
+      "hint": {
+        "ru": "Дерево прочное, но сквозь него не видно. Нужен skaidrus материал.",
+        "en": "Wood is strong, but you cannot see through it. You need a skaidrus material."
+      }
+    },
+    {
+      "value": "metalas",
+      "hint": {
+        "ru": "Сквозь металл не видно. Что прозрачное?",
+        "en": "You cannot see through metal. What is transparent?"
+      }
+    },
+    {
+      "value": "popierius",
+      "hint": {
+        "ru": "Бумага пропускает немного света, но сквозь неё не видно.",
+        "en": "Paper lets a little light through, but you cannot see through it."
+      }
+    }
+  ]
+}

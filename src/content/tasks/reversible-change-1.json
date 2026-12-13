@@ -1,0 +1,77 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "materials",
+  "group": "materials",
+  "level": 2,
+  "lt": "Kuris pokytis yra grįžtamasis?",
+  "translation": {
+    "ru": "Какое изменение обратимое?",
+    "en": "Which change is reversible?"
+  },
+  "choices": [
+    "Ledas ištirpo ir virto vandeniu.",
+    "Popierius sudegė.",
+    "Vinis surūdijo.",
+    "Kiaušinis išvirė."
+  ],
+  "check": [
+    "Ledas ištirpo ir virto vandeniu."
+  ],
+  "answer": "Ledas ištirpo ir virto vandeniu.",
+  "choiceNotes": {
+    "Ledas ištirpo ir virto vandeniu.": {
+      "ru": "Лёд растаял и стал водой.",
+      "en": "The ice melted into water."
+    },
+    "Popierius sudegė.": {
+      "ru": "Бумага сгорела.",
+      "en": "The paper burnt."
+    },
+    "Vinis surūdijo.": {
+      "ru": "Гвоздь заржавел.",
+      "en": "The nail rusted."
+    },
+    "Kiaušinis išvirė.": {
+      "ru": "Яйцо сварилось.",
+      "en": "The egg was boiled."
+    }
+  },
+  "steps": {
+    "ru": [
+      "Grįžtamasis — можно вернуть как было.",
+      "Воду можно снова заморозить в лёд. Сгоревшую бумагу, ржавчину и варёное яйцо назад не вернуть."
+    ],
+    "en": [
+      "Grįžtamasis means it can be turned back.",
+      "Water can be frozen into ice again. Burnt paper, rust and a boiled egg cannot be undone."
+    ]
+  },
+  "keywords": [
+    "pokytis",
+    "grįžtamasis"
+  ],
+  "mistakes": [
+    {
+      "value": "Popierius sudegė.",
+      "hint": {
+        "ru": "Из пепла бумагу не сделать снова — это negrįžtamasis pokytis.",
+        "en": "Ash cannot become paper again: negrįžtamasis pokytis."
+      }
+    },
+    {
+      "value": "Vinis surūdijo.",
+      "hint": {
+        "ru": "Ржавчина не превратится обратно в блестящий гвоздь сама. Это negrįžtamasis.",
+        "en": "Rust does not turn back into a shiny nail. It is negrįžtamasis."
+      }
+    },
+    {
+      "value": "Kiaušinis išvirė.",
+      "hint": {
+        "ru": "Варёное яйцо не станет снова сырым. Подумай про лёд и воду.",
+        "en": "A boiled egg never becomes raw again. Think about ice and water."
+      }
+    }
+  ]
+}

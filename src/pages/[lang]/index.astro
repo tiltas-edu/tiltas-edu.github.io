@@ -12,7 +12,7 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const tr = t(lang);
-const ready = ['math', 'lithuanian', 'society'] as const;
+const ready = ['math', 'lithuanian', 'society', 'nature'] as const;
 // Task ids per subject for the progress line on each tile (filled in the browser).
 const tasks = (await getCollection('tasks')).map((x) => ({ id: x.id, subject: x.data.subject, group: x.data.group }));
 // "For today" (src/lib/today.ts): every task in the order of the subject pages, with a short start of its text.
@@ -26,7 +26,6 @@ const todayTasks: TodayItem[] = all
   .sort((a, b) => groupIds.indexOf(a.group as (typeof groupIds)[number]) - groupIds.indexOf(b.group as (typeof groupIds)[number]) || a.level - b.level);
 const askedIds = all.filter((x) => x.data.asked).map((x) => x.id);
 const soon = [
-  { id: 'nature', name: tr.nature },
   { id: 'physics', name: tr.physics },
 ] as const;
 ---

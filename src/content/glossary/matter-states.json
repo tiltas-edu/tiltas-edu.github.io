@@ -1,0 +1,149 @@
+{
+  "subject": "nature",
+  "title": {
+    "ru": "Лёд, вода, пар",
+    "en": "Ice, water, steam"
+  },
+  "terms": [
+    {
+      "lt": "medžiaga",
+      "ru": "вещество; материал",
+      "en": "substance; material"
+    },
+    {
+      "lt": "būsena",
+      "ru": "состояние",
+      "en": "state"
+    },
+    {
+      "lt": "kietoji būsena",
+      "ru": "твёрдое состояние",
+      "en": "solid state",
+      "note": {
+        "ru": "Держит форму: лёд, камень.",
+        "en": "Keeps its shape: ice, stone."
+      }
+    },
+    {
+      "lt": "skystoji būsena",
+      "ru": "жидкое состояние",
+      "en": "liquid state",
+      "note": {
+        "ru": "Течёт и принимает форму сосуда: вода, молоко.",
+        "en": "Flows and takes the shape of its container: water, milk."
+      }
+    },
+    {
+      "lt": "dujinė būsena",
+      "ru": "газообразное состояние",
+      "en": "gas state",
+      "note": {
+        "ru": "Разлетается во все стороны, часто невидимо: vandens garai.",
+        "en": "Spreads everywhere, often invisible: vandens garai."
+      }
+    },
+    {
+      "lt": "ledas",
+      "ru": "лёд",
+      "en": "ice"
+    },
+    {
+      "lt": "vandens garai",
+      "ru": "водяной пар",
+      "en": "water vapour"
+    },
+    {
+      "lt": "garuoti / garavimas",
+      "ru": "испаряться / испарение",
+      "en": "evaporate / evaporation",
+      "note": {
+        "ru": "Вода становится паром: лужа высыхает.",
+        "en": "Water turns into vapour: a puddle dries up."
+      }
+    },
+    {
+      "lt": "virti / virimas",
+      "ru": "кипеть / кипение",
+      "en": "boil / boiling",
+      "note": {
+        "ru": "Вода кипит при 100 °C.",
+        "en": "Water boils at 100 °C."
+      }
+    },
+    {
+      "lt": "užšalti / užšalimas",
+      "ru": "замёрзнуть / замерзание",
+      "en": "freeze / freezing",
+      "note": {
+        "ru": "Вода становится льдом при 0 °C.",
+        "en": "Water turns into ice at 0 °C."
+      }
+    },
+    {
+      "lt": "tirpti / tirpimas",
+      "ru": "таять; растворяться",
+      "en": "melt; dissolve",
+      "note": {
+        "ru": "Одно слово — два смысла: «ledas tirpsta» — лёд тает; «cukrus tirpsta vandenyje» — сахар растворяется в воде.",
+        "en": "One word, two meanings: \"ledas tirpsta\" ice melts; \"cukrus tirpsta vandenyje\" sugar dissolves in water."
+      },
+      "like": [
+        "tirpalas"
+      ]
+    },
+    {
+      "lt": "tirpalas",
+      "ru": "раствор",
+      "en": "solution",
+      "like": [
+        "tirpimas"
+      ]
+    },
+    {
+      "lt": "kondensacija",
+      "ru": "конденсация",
+      "en": "condensation",
+      "note": {
+        "ru": "Пар остывает и снова становится каплями: так появляются облака и капли на холодном стекле.",
+        "en": "Vapour cools and turns back into drops: that is how clouds and drops on cold glass appear."
+      }
+    },
+    {
+      "lt": "krituliai",
+      "ru": "осадки",
+      "en": "precipitation",
+      "note": {
+        "ru": "Всё, что падает с неба: дождь, снег, град.",
+        "en": "Everything that falls from the sky: rain, snow, hail."
+      }
+    },
+    {
+      "lt": "vandens apytaka",
+      "ru": "круговорот воды",
+      "en": "water cycle"
+    },
+    {
+      "lt": "reiškinys",
+      "ru": "явление",
+      "en": "phenomenon",
+      "note": {
+        "ru": "«Kaip vadinamas šis reiškinys?» — как называется это явление?",
+        "en": "\"Kaip vadinamas šis reiškinys?\": what is this called?"
+      }
+    },
+    {
+      "lt": "temperatūra",
+      "ru": "температура",
+      "en": "temperature"
+    },
+    {
+      "lt": "laipsnis",
+      "ru": "градус",
+      "en": "degree",
+      "note": {
+        "ru": "0 °C читается «nulis laipsnių».",
+        "en": "0 °C is read \"nulis laipsnių\"."
+      }
+    }
+  ]
+}

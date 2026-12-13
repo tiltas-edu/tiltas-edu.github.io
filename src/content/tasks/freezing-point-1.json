@@ -1,0 +1,59 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "matter-states",
+  "group": "matter-states",
+  "level": 1,
+  "lt": "Kokioje temperatūroje vanduo virsta ledu?",
+  "translation": {
+    "ru": "При какой температуре вода превращается в лёд?",
+    "en": "At what temperature does water turn into ice?"
+  },
+  "choices": [
+    "0 °C",
+    "10 °C",
+    "50 °C",
+    "100 °C"
+  ],
+  "check": [
+    "0 °C"
+  ],
+  "answer": "0 °C",
+  "steps": {
+    "ru": [
+      "«Virsta ledu» — становится льдом, то есть замерзает (užšąla).",
+      "Вода замерзает при 0 °C."
+    ],
+    "en": [
+      "\"Virsta ledu\" means turns into ice, so it freezes (užšąla).",
+      "Water freezes at 0 °C."
+    ]
+  },
+  "keywords": [
+    "temperatūroje",
+    "virsta"
+  ],
+  "mistakes": [
+    {
+      "value": "100 °C",
+      "hint": {
+        "ru": "При 100 °C вода кипит (verda). «Virsta ledu» — станет льдом, для этого нужен холод.",
+        "en": "At 100 °C water boils (verda). \"Virsta ledu\" means becoming ice: that needs cold."
+      }
+    },
+    {
+      "value": "10 °C",
+      "hint": {
+        "ru": "При 10 °C прохладно, но вода ещё жидкая.",
+        "en": "At 10 °C it is cool, but water is still liquid."
+      }
+    },
+    {
+      "value": "50 °C",
+      "hint": {
+        "ru": "50 °C — горячая вода. Лёд бывает только на холоде.",
+        "en": "50 °C is hot water. Ice forms only in the cold."
+      }
+    }
+  ]
+}
