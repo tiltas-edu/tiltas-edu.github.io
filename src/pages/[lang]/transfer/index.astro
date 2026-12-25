@@ -5,7 +5,8 @@ import Transfer from '../../../components/Transfer';
 import { getCollection } from 'astro:content';
 import { languages, t, type Lang, base } from '../../../i18n/ui';
 import { frequency } from '../../../lib/frequency';
-import { unitEntries } from '../../../lib/lookup';
+import { unitEntries, type TaskWord } from '../../../lib/lookup';
+import taskWords from '../../../data/task-words.json';
 import type { Dict } from '../../../lib/transfer';
 
 export function getStaticPaths() {
@@ -15,10 +16,11 @@ const lang = Astro.params.lang as Lang;
 const tr = t(lang);
 
 // Every word a tap can add with its translation, so "My words" travel as bare lemmas (src/lib/transfer.ts).
-// Same order as tokenize: frequency words win over glossary terms, glossary terms over units.
+// Same order as tokenize: frequency words, then task words, then glossary terms, units last.
 const dict: Dict = {};
 const put = (lemma: string, ru: string, en: string) => { dict[lemma.toLowerCase()] ??= [ru, en]; };
 for (const w of frequency.words) put(w.lemma, w.ru, w.en);
+for (const w of taskWords as TaskWord[]) if (w.ru && w.en) put(w.lemma, w.ru, w.en);
 for (const g of await getCollection('glossary')) for (const x of g.data.terms) put(x.lt, x.ru, x.en);
 for (const u of unitEntries()) put(u.lemma, u.ru, u.en);
 ---

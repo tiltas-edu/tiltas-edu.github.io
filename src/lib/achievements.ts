@@ -14,6 +14,8 @@ export interface Facts {
   days: string[];
   /** Tasks of the "What is asked?" trainer answered right at the first try. */
   asked: string[];
+  /** Medals already given: they stay whatever happens later (a new mistake, a forgotten word, a new task in a group). */
+  given?: BadgeId[];
 }
 
 export type BadgeId = 'first-task' | 'read-myself' | 'fixed' | 'group-master' | 'first-words' | 'asked' | 'know-10' | 'know-50' | 'three-days';
@@ -77,8 +79,9 @@ export const BADGES: Badge[] = [
   { id: 'know-50', lt: 'Žinau 50 žodžių', color: 'lithuanian', icon: 'star', goal: 50, have: (f) => f.words.filter(isKnown).length },
 ];
 
-export const progressOf = (b: Badge, f: Facts) => Math.min(b.have(f), b.goal);
-export const earned = (f: Facts) => BADGES.filter((b) => b.have(f) >= b.goal).map((b) => b.id);
+/** How far a medal is; a medal once given stays full. */
+export const progressOf = (b: Badge, f: Facts) => (f.given?.includes(b.id) ? b.goal : Math.min(b.have(f), b.goal));
+export const earned = (f: Facts) => BADGES.filter((b) => progressOf(b, f) >= b.goal).map((b) => b.id);
 
 // ---- Storage. Every access is wrapped: private mode or blocked storage simply remembers nothing.
 
@@ -104,7 +107,7 @@ export function saveDays(days: string[]) {
   try { localStorage.setItem(DAYS, JSON.stringify(days)); } catch { /* nothing to remember */ }
 }
 
-/** Badges the child has already been told about; null before the first visit with achievements. */
+/** Medals already given (and announced), kept forever; null before the first visit with achievements. */
 export function loadSeen(): BadgeId[] | null {
   try {
     const raw = localStorage.getItem(SEEN);

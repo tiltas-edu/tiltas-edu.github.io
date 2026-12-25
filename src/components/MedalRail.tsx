@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icon';
 import Medal from './Medal';
-import { BADGES, earned, loadSeen, saveSeen, type BadgeId, type Facts } from '../lib/achievements';
+import { BADGES, earned, loadSeen, progressOf, saveSeen, type BadgeId, type Facts } from '../lib/achievements';
 import { factsFrom, loadCatalog } from '../lib/catalog';
 
 export interface BadgeText { name: string; how: string }
@@ -46,10 +46,10 @@ export default function MedalRail({ base, lang, href, rail, names, labels }: Pro
   }, [base]);
 
   if (!facts) return null;
-  const have = (b: (typeof BADGES)[number]) => b.have(facts);
+  const have = (b: (typeof BADGES)[number]) => progressOf(b, facts);
   const count = BADGES.filter((b) => have(b) >= b.goal).length;
   const of = labels.of.replace('{n}', String(count)).replace('{total}', String(BADGES.length));
-  const title = (b: (typeof BADGES)[number]) => `${b.lt} — ${names[b.id].name}. ${names[b.id].how} (${Math.min(have(b), b.goal)}/${b.goal})`;
+  const title = (b: (typeof BADGES)[number]) => `${b.lt} — ${names[b.id].name}. ${names[b.id].how} (${have(b)}/${b.goal})`;
   const news = BADGES.filter((b) => fresh.includes(b.id));
 
   return (
@@ -70,7 +70,7 @@ export default function MedalRail({ base, lang, href, rail, names, labels }: Pro
                     <strong lang="lt">{b.lt}</strong>
                     <span className="medal-tip__name">{names[b.id].name}</span>
                     <span>{names[b.id].how}</span>
-                    <span className="medal-tip__have">{Math.min(have(b), b.goal)} / {b.goal}</span>
+                    <span className="medal-tip__have">{have(b)} / {b.goal}</span>
                   </span>
                 </a>
               </li>

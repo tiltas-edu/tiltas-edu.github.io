@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import { languages, t, type Lang, base } from '../../../i18n/ui';
 import { frequency } from '../../../lib/frequency';
 import { tokenize } from '../../../lib/lookup';
+import taskWords from '../../../data/task-words.json';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -26,7 +27,7 @@ const items: AskedItem[] = (await getCollection('tasks'))
     return {
       id,
       href: `${base}/${lang}/tasks/${id}/`,
-      ...tokenize(d.lt, frequency.words, terms),
+      ...tokenize(d.lt, frequency.words, terms, [], taskWords),
       translation: d.translation[lang],
       what: a.what[lang],
       traps: a.traps.map((x) => ({ text: x[lang], hint: x.hint[lang] })),

@@ -3,7 +3,6 @@ import '../styles/base.css';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import { languages, t, type Lang, base } from '../i18n/ui';
-import { version } from '../../package.json';
 import MedalRail from '../components/MedalRail';
 import { BADGES, type BadgeId } from '../lib/achievements';
 import type { BadgeText } from '../components/MedalRail';
@@ -17,7 +16,7 @@ const rest = path.slice(base.length).replace(/^\/(ru|en)\//, '');
 const pageTitle = title ? `${title} · Tiltas` : `Tiltas · ${tr.tagline}`;
 const section = rest.split('/')[0];
 const medalNames = Object.fromEntries(BADGES.map((b) => [b.id, { name: tr[`badge_${b.id}`], how: tr[`badge_${b.id}_how`] }])) as Record<BadgeId, BadgeText>;
-// Set by the Release workflow; the releases page lists what changed in each version.
+// The version comes from /version.json (a script below), not from the page; the releases page lists what changed in each version.
 const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases';
 // "Subjects" menu in the header: the subject pages, the ones not ready yet greyed out (as on the home page).
 const navSubjects = ['math', 'lithuanian', 'society', 'nature'] as const;
@@ -96,7 +95,7 @@ const offline = import.meta.env.PROD;
     <main class:list={['wrap', { 'wrap--wide': wide }]}><slot /></main>
     <footer class="site-footer">
       <div class="wrap footer-row">
-        <span class="footer-about"><span class="footer-about__txt">{tr.footer}</span> <a href={tr.licenseUrl} rel="license">{tr.contentLicense}</a> · <a href={releasesUrl} title={tr.whatsNew}>v{version}</a></span>
+        <span class="footer-about"><span class="footer-about__txt">{tr.footer}</span> <a href={tr.licenseUrl} rel="license">{tr.contentLicense}</a> · <a href={releasesUrl} title={tr.whatsNew} data-version>{tr.whatsNew}</a></span>
         <span class="offline-ready" data-offline-ready hidden title={tr.offlineReady}><Icon name="download" /> <span class="offline-ready__txt">{tr.offlineReady}</span></span>
         <span class="palette-pick">
           <span id="palette-label">{tr.paletteLabel}</span>
@@ -145,6 +144,13 @@ const offline = import.meta.env.PROD;
           menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
         });
       })();
+    </script>
+    <script is:inline define:vars={{ base }}>
+      // The version in the footer: "What's new" until it is known. It is not in the page itself, so a release
+      // does not change every page and a phone downloads only what really changed.
+      fetch(base + '/version.json').then(function (r) { return r.json(); }).then(function (v) {
+        document.querySelector('[data-version]').textContent = 'v' + v.version;
+      }).catch(function () {});
     </script>
     <script is:inline define:vars={{ base, offline }}>
       // Offline: register the service worker; say when the site is saved and when there is no internet.

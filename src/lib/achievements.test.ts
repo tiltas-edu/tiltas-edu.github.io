@@ -49,6 +49,13 @@ describe('badges', () => {
     const know10 = BADGES.find((b) => b.id === 'know-10')!;
     expect(progressOf(know10, { ...none, words })).toBe(2);
   });
+  it('a medal once given is never lost', () => {
+    const first = BADGES.find((b) => b.id === 'first-task')!;
+    const f: Facts = { ...none, tasks: [{ id: 'a', group: 'g', log: log({ state: 'review' }) }] };
+    expect(earned(f)).toEqual([]);
+    expect(earned({ ...f, given: ['first-task', 'group-master'] })).toEqual(['first-task', 'group-master']);
+    expect(progressOf(first, { ...f, given: ['first-task'] })).toBe(first.goal);
+  });
   it('progress never goes past the goal', () => {
     const days = ['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26'];
     const b = BADGES.find((x) => x.id === 'three-days')!;

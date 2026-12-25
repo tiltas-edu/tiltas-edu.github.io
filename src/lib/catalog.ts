@@ -1,7 +1,7 @@
 // Client side: loads /catalog.json once per page and builds the achievement facts from this browser's storage.
 import { load } from './progress';
 import { loadWords } from './mywords';
-import { loadDays, type Facts } from './achievements';
+import { loadDays, loadSeen, type Facts } from './achievements';
 import { loadAsked } from './asked';
 
 export interface Catalog { tasks: [string, string][]; top: { lemma: string; ru: string; en: string }[] }
@@ -18,4 +18,5 @@ export const factsFrom = (c: Catalog): Facts => ({
   top: c.top.map((w) => w.lemma),
   days: loadDays(),
   asked: loadAsked(),
+  given: loadSeen() ?? [],
 });

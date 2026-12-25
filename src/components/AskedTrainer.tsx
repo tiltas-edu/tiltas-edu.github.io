@@ -4,6 +4,7 @@ import TapText from './TapText';
 import type { Entry, Token } from '../lib/lookup';
 import { loadAsked, markAsked, pickRound, unitChoices, whatChoices } from '../lib/asked';
 import { markDay } from '../lib/achievements';
+import { markRound } from '../lib/today';
 
 export interface AskedItem {
   id: string;
@@ -73,6 +74,8 @@ export default function AskedTrainer({ items, lang, total, myWordsHref, tapLabel
   const finish = (ok: boolean) => {
     next('done', true);
     markDay();
+    // The last task of the round: the step of "For today" is done.
+    if (at === round.length - 1) markRound();
     if (ok) { setScore((n) => n + 1); markAsked(item.id); }
     window.dispatchEvent(new Event('tiltas:asked'));
   };

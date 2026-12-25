@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Medal from './Medal';
 import type { BadgeText } from './MedalRail';
-import { BADGES, WEEK_GOAL, daysThisWeek, knownTop, type BadgeId, type Facts } from '../lib/achievements';
+import { BADGES, WEEK_GOAL, daysThisWeek, knownTop, progressOf, type BadgeId, type Facts } from '../lib/achievements';
 import { factsFrom, loadCatalog } from '../lib/catalog';
 
 interface Props {
@@ -43,7 +43,7 @@ export default function Achievements({ base, names, wordsHref, labels }: Props) 
 
       <ul className="medal-grid">
         {BADGES.map((b) => {
-          const have = Math.min(b.have(facts), b.goal);
+          const have = progressOf(b, facts);
           const got = have >= b.goal;
           return (
             <li key={b.id} id={b.id} className={got ? 'got' : ''}>

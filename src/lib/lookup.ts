@@ -20,6 +20,8 @@ export interface Token {
   mark?: boolean;
 }
 export interface GlossaryTerm { lt: string; ru: string; en: string }
+/** A checked word of our own task texts (src/data/task-words.json): exact forms; ru/en only when the ranking has no such lemma. */
+export interface TaskWord { lemma: string; ru?: string; en?: string; forms: string[] }
 
 // Same matching as the "Words from the task" table: nasal letters folded, endings cut off long words.
 export const fold = (s: string) => s.toLowerCase().replace(/[ąęįų]/g, (c) => ({ ą: 'a', ę: 'e', į: 'i', ų: 'u' })[c]!);
@@ -100,10 +102,13 @@ const endsLike = (b: string, token: string) => {
 // Units after a number ("20 cm", "3 h"): their Lithuanian names from the units ladder, plus money.
 const UNITS = new Map<string, Entry>([
   ...Object.values(LADDERS).flat().map((u) => [u.sym.lt, { lemma: u.name.lt, ru: u.name.ru, en: u.name.en }] as [string, Entry]),
+  ['val', { lemma: 'valanda', ru: 'час', en: 'hour' }],
   ['ct', { lemma: 'centas', ru: 'цент', en: 'cent' }],
   ['Eur', { lemma: 'euras', ru: 'евро', en: 'euro' }],
   ['eur', { lemma: 'euras', ru: 'евро', en: 'euro' }],
 ]);
+
+const YEAR: Entry = { lemma: 'metai', ru: 'год', en: 'year' };
 
 /** Unit and money words a tap can show (for the transfer dictionary). */
 export const unitEntries = () => [...UNITS.values()];
@@ -121,10 +126,12 @@ function markRanges(text: string, keywords: string[]) {
 }
 
 /**
- * Splits `text` into tokens. A word gets an entry from the frequency list when one of its forms is the word
- * as written, otherwise from a one-word glossary term that matches it (glossaries in priority order).
+ * Splits `text` into tokens. A word gets an entry from the checked task words (`extra`) or from the frequency list
+ * when one of its forms is the word as written, otherwise from a one-word glossary term that matches it (glossaries
+ * in priority order), and only then by a guess from its ending. A glossary term with the same dictionary form gives
+ * a ranked word the meaning of the topic ("reiškinys": an expression in maths, a phenomenon in science).
  */
-export function tokenize(text: string, words: RankedWord[], terms: GlossaryTerm[], keywords: string[] = []) {
+export function tokenize(text: string, words: RankedWord[], terms: GlossaryTerm[], keywords: string[] = [], extra: TaskWord[] = []) {
   const entries: Entry[] = [];
   const index = new Map<string, number>();
   const add = (e: Entry) => {
@@ -134,6 +141,12 @@ export function tokenize(text: string, words: RankedWord[], terms: GlossaryTerm[
   };
   const byForm = new Map<string, RankedWord>();
   for (const w of words) for (const f of [...w.forms, w.lemma]) if (!byForm.has(f.toLowerCase())) byForm.set(f.toLowerCase(), w);
+  const checked = (part: string): Entry | undefined => {
+    const x = extra.find((e) => e.forms.includes(part.toLowerCase()));
+    if (!x) return undefined;
+    const w = x.ru === undefined ? words.find((y) => y.lemma === x.lemma) : undefined;
+    return w ? { lemma: w.lemma, ru: w.ru, en: w.en, tasks: w.tasks } : x.ru !== undefined && x.en !== undefined ? { lemma: x.lemma, ru: x.ru, en: x.en } : undefined;
+  };
   // Bases of the ranked words, most frequent word first (the list is ranked), computed once per text.
   let byBase: [string, RankedWord][] | null = null;
   const guess = (token: string) => {
@@ -141,26 +154,44 @@ export function tokenize(text: string, words: RankedWord[], terms: GlossaryTerm[
     byBase ??= words.filter((w) => INFLECTED.has(w.pos)).flatMap((w) => bases(w).map((b) => [b, w] as [string, RankedWord]));
     return byBase.find(([b]) => endsLike(b, token.toLowerCase()))?.[1];
   };
-  const single = terms.filter((g) => WORD.test(g.lt) && g.lt.split(' / ')[0].replace(/\(.*?\)/g, '').trim().split(/\s+/).length === 1);
+  const head = (g: GlossaryTerm) => g.lt.split(' / ')[0].replace(/\(.*?\)/g, '').trim();
+  const single = terms.filter((g) => WORD.test(g.lt) && head(g).split(/\s+/).length === 1);
   const ranges = markRanges(text, keywords);
 
   const tokens: Token[] = [];
   let at = 0;
   let prev = '';
+  let unitBefore = false;
   for (const part of text.split(WORD)) {
     if (!part) continue;
     const tok: Token = { t: part };
     if (WORD.test(part)) {
-      const f = byForm.get(part.toLowerCase());
-      const g = f ? null : single.find((x) => termMatches(x.lt.split(' / ')[0].replace(/\(.*?\)/g, '').trim(), part));
+      const before = text.slice(0, at);
+      const after = text.slice(at + part.length);
+      // A piece of a word with a gap ("ke…davo") is not a word.
+      const piece = before.endsWith('…') || after.startsWith('…');
+      const listed = checked(part);
+      const f = listed ? undefined : byForm.get(part.toLowerCase());
+      // "2021 m." is a year, "20 m" metres; "km/h": the unit after the slash.
+      const year = part === 'm' && after.startsWith('.') && /(^|\D)[12]\d{3}\s$/.test(before) ? YEAR : undefined;
+      const unit: Entry | undefined = year ?? (/\d\s*$/.test(prev) || (prev === '/' && unitBefore) ? UNITS.get(part) : undefined);
+      const x = unit ? undefined : listed;
+      const g = f || x ? null : single.find((t) => termMatches(head(t), part));
       // A capitalised word inside a sentence is a name (Ugnė, Tomas): left as plain text.
-      const before = text.slice(0, at).trimEnd();
-      const name = /^\p{Lu}/u.test(part) && before !== '' && !/[.!?:„"«]$/.test(before);
-      const unit = /\d\s*$/.test(prev) ? UNITS.get(part) : undefined;
-      const r = f ?? (g || name || unit || part.length < 4 ? undefined : guess(part));
-      if (f || r) tok.w = add({ lemma: (f ?? r)!.lemma, ru: (f ?? r)!.ru, en: (f ?? r)!.en, tasks: (f ?? r)!.tasks });
+      const lead = before.trimEnd();
+      const name = /^\p{Lu}/u.test(part) && lead !== '' && !/[.!?:„"«]$/.test(lead);
+      const r = f ?? (x || g || name || unit || part.length < 4 ? undefined : guess(part));
+      if (piece) { /* plain text */ }
+      else if (year) tok.w = add(year);
+      else if (r) {
+        // Not from a row of several words ("trečdalis / ketvirtadalis / …"): it translates them all at once.
+        const topic = single.find((t) => head(t) === r.lemma && t.lt.split(' / ').length < 3) ?? r;
+        tok.w = add({ lemma: r.lemma, ru: topic.ru, en: topic.en, tasks: r.tasks });
+      }
+      else if (x) tok.w = add(x);
       else if (g) tok.w = add({ lemma: g.lt, ru: g.ru, en: g.en });
       else if (unit) tok.w = add(unit);
+      unitBefore = !!unit;
     }
     // A word is marked when it touches a keyword; the space inside "kiek atpigo" only when fully inside one.
     const end = at + part.length;

@@ -19,7 +19,7 @@ const tasks = (await getCollection('tasks')).map((x) => ({ id: x.id, subject: x.
 const all = await getCollection('tasks');
 const todayTasks: TodayItem[] = all
   .map(({ id, data: d }) => ({
-    id, group: d.group, level: d.level, href: `${base}/${lang}/tasks/${id}/`,
+    id, subject: d.subject, group: d.group, level: d.level, href: `${base}/${lang}/tasks/${id}/`,
     lt: d.lt.length > 80 ? `${d.lt.slice(0, 80).replace(/\s+\S*$/, '')} …` : d.lt,
     groupTitle: tr[groupKey(d.group) as keyof typeof tr] ?? d.group,
   }))
@@ -35,7 +35,7 @@ const soon = [
   <Today client:only="react" tasks={todayTasks} askedIds={askedIds}
     hrefs={{ myWords: `${base}/${lang}/my-words/`, asked: `${base}/${lang}/asked/` }}
     labels={{
-      title: tr.todayTitle, done: tr.todayDone, words: tr.todayWords, wordsSub: tr.todayWordsSub, firstWords: tr.todayFirstWords,
+      title: tr.todayTitle, done: tr.todayDone, ticked: tr.todayTicked, words: tr.todayWords, wordsSub: tr.todayWordsSub, firstWords: tr.todayFirstWords,
       firstWordsSub: tr.todayFirstWordsSub, again: tr.todayAgain, fix: tr.todayFix, asked: tr.todayAsked, askedSub: tr.todayAskedSub, next: tr.todayNext,
     }} />
   <section class="hero">

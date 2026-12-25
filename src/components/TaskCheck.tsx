@@ -21,11 +21,13 @@ interface Props {
   choices?: string[];
   /** What a short or coded option means, in the page language ("dgs. I asm." → "plural, 1st person: we"). */
   notes?: Record<string, string>;
+  /** Where to go after a right answer: the next task, or the list when this was the last one. */
+  next?: { href: string; label: string };
   /** A "Sujunk" task: link each left item to an option on the right. */
   pairs?: Pair[];
 }
 
-export default function TaskCheck({ taskId, lang, accepted, mistakes = [], labels, unit, choices, notes = {}, pairs, labelledBy }: Props) {
+export default function TaskCheck({ taskId, lang, accepted, mistakes = [], labels, unit, choices, notes = {}, pairs, labelledBy, next: onward }: Props) {
   const [value, setValue] = useState('');
   // Match tasks: the links so far, the left item waiting for its option, the rows that were wrong.
   const [links, setLinks] = useState<Links>({});
@@ -142,6 +144,7 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
             {after?.state === 'recheck' && <> {labels.recheckNote}</>}
           </p>
         )}
+        {state === 'ok' && onward && <p className="row"><a className="btn" href={onward.href}>{onward.label}</a></p>}
         {state === 'bad' && hint && (
           <p className="callout callout--hint"><Icon name="bulb" /> {hint} {labels.tryAgain}</p>
         )}
