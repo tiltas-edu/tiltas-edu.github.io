@@ -71,10 +71,16 @@ const groups = subjects[subject]
     </a>
   )}
   {subject === 'math' && (
-    <a class="card" href={`${base}/${lang}/games/order/`}>
-      <strong><Icon name="math" /> {tr.gameOrder}</strong>
-      <div class="note">{tr.gameOrderLead}</div>
-    </a>
+    <div class="grid">
+      <a class="card" href={`${base}/${lang}/games/order/`}>
+        <strong><Icon name="math" /> {tr.gameOrder}</strong>
+        <div class="note">{tr.gameOrderLead}</div>
+      </a>
+      <a class="card" href={`${base}/${lang}/games/plot/`}>
+        <strong><Icon name="math" /> {tr.gamePlot}</strong>
+        <div class="note">{tr.gamePlotLead}</div>
+      </a>
+    </div>
   )}
   {subject === 'lithuanian' && (
     <a class="card" href={`${base}/${lang}/games/listen/`}>

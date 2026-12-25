@@ -622,3 +622,21 @@ mark .tap-word { text-decoration-color: currentColor; }
 .spell-tiles { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-3); }
 .spell-tiles .choice { justify-content: center; min-width: var(--tap); font-size: var(--fs-big); }
 .spell-tiles .spell-tiles__used { border-style: dashed; color: var(--c-muted); cursor: default; }
+.plot__ask { font-size: var(--fs-base); }
+.plot__words { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-5); }
+.plot__words > span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.plot__field { display: block; width: 100%; max-width: 30rem; background: var(--c-surface); border-radius: var(--radius-sm); }
+.plot__land { fill: var(--c-success-bg); }
+.plot__grid { stroke: var(--c-muted); stroke-width: 0.25; fill: none; }
+.plot__fence { fill: none; stroke: var(--c-brand); stroke-width: 1.5; }
+.plot__sides { display: grid; gap: var(--s-3); max-width: 30rem; margin-block: var(--s-3); }
+.plot__side { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--s-3); }
+.plot__m { font-size: var(--fs-big); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plot__say { margin-top: var(--s-4); }
+.plot__say .callout + p { margin-top: var(--s-4); }
+.plot__all { list-style: none; padding: 0; margin: 0 0 var(--s-4); display: grid; gap: var(--s-2); max-width: 30rem; }
+.plot__all li { display: grid; grid-template-columns: 1fr 9.5em; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-3); border-radius: var(--radius-sm); }
+.plot__all svg { display: block; width: 100%; max-width: 9rem; }
+.plot__all rect { fill: var(--c-muted); }
+.plot__all .on { background: var(--c-success-bg); font-weight: 900; }
+.plot__all .on rect { fill: var(--c-success); }
