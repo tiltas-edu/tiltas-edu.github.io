@@ -12,6 +12,7 @@ describe('offline files', () => {
   it('keeps out the worker itself and hidden files', () => {
     expect(fileUrl('sw.js', '')).toBeNull();
     expect(fileUrl('.nojekyll', '')).toBeNull();
+    expect(fileUrl('audio/abc.mp3', '')).toBeNull();
     expect(fileUrl('_astro/x.js.map', '')).toBeNull();
   });
   it('gives a sorted list and a version that follows the content', () => {

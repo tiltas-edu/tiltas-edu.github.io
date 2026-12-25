@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icon';
+import SpeakButton from './SpeakButton';
 import { markDay } from '../lib/achievements';
 import { addWord, answer, dueWords, isKnown, loadWords, putWord, removeWord, stage, type MyWord } from '../lib/mywords';
 import { loadCatalog, type Catalog } from '../lib/catalog';
@@ -11,7 +12,7 @@ interface Props {
   labels: {
     empty: string; openTasks: string; total: string; due: string; known: string;
     start: string; flip: string; know: string; notYet: string; card: string; doneToday: string; nextTime: string;
-    list: string; remove: string; removed: string; undo: string; addTop: string; addTopLead: string; knowTop: string; stage_new: string; stage_learning: string; stage_known: string;
+    list: string; remove: string; removed: string; undo: string; addTop: string; addTopLead: string; knowTop: string; stage_new: string; stage_learning: string; stage_known: string; listen: string;
   };
 }
 
@@ -95,6 +96,7 @@ export default function MyWords({ base, lang, tasksHref, labels }: Props) {
           </div>
         </div>
         <div className="row">
+          <SpeakButton word={w.lemma} label={labels.listen} />
           <button className="btn btn--soft" onClick={flip}><Icon name="flip" /> {labels.flip}</button>
           <button className="btn btn--soft" onClick={() => next(false)}>{labels.notYet}</button>
           <button className="btn" onClick={() => next(true)}><Icon name="check" /> {labels.know}</button>
@@ -124,6 +126,7 @@ export default function MyWords({ base, lang, tasksHref, labels }: Props) {
       <ul className="my-words">
         {all.map((w) => (
           <li key={w.lemma}>
+            <SpeakButton word={w.lemma} label={labels.listen} />
             <span className="my-words__lt" lang="lt">{w.lemma}</span>
             <span className="my-words__tr">{w[lang]}</span>
             <span className={`badge badge--${stage(w)}`}>{labels[`stage_${stage(w)}`]}</span>

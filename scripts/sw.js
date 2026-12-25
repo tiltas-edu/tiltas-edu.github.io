@@ -76,5 +76,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(`${BASE}/`)) return;
+  // Recordings are not saved, and Safari asks for them in parts: the browser loads them itself.
+  if (url.pathname.startsWith(`${BASE}/audio/`)) return;
   event.respondWith(request.mode === 'navigate' ? page(request, url) : file(request, url));
 });

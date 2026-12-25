@@ -3,6 +3,8 @@
 
 /** A file of the build (relative to dist, "/" separated) -> the URL the browser asks for; null when not kept. */
 export function fileUrl(file: string, base: string): string | null {
+  // About 6 MB of word recordings: loaded on a tap, not saved with the site.
+  if (file.startsWith('audio/')) return null;
   if (file === 'sw.js' || file.endsWith('.map') || file.startsWith('.')) return null;
   if (file === 'index.html') return `${base}/`;
   if (file.endsWith('/index.html')) return `${base}/${file.slice(0, -'index.html'.length)}`;

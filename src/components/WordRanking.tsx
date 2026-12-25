@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Flashcards from './Flashcards';
 import Icon from './Icon';
+import SpeakButton from './SpeakButton';
 import { GROUPS, forSubject, inGroup, studyDeck, type Filter, type Group, type RankedWord } from '../lib/pos';
 
 const PREVIEW = 3;
@@ -60,7 +61,7 @@ export default function WordRanking({ words: allWords, total: allTotal, subjects
         <li className="word" key={`${w.pos}:${w.lemma}`}>
           <span className="word__rank">{i + 1}</span>
           <span>
-            <strong lang="lt">{w.lemma}</strong>
+            <span className="said"><SpeakButton word={w.lemma} label={cardLabels.listen} /><strong lang="lt">{w.lemma}</strong></span>
             {w.forms.some((f) => f !== w.lemma) && <small lang="lt">{w.forms.join(', ')}</small>}
           </span>
           <span>{w[lang]}</span>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Icon from './Icon';
+import SpeakButton from './SpeakButton';
 import Marked from './Marked';
 import { entryWords } from '../lib/confusable';
 
@@ -7,7 +8,7 @@ interface Term { lt: string; ru: string; en: string; like?: string[]; note?: { r
 interface Props {
   terms: Term[];
   lang: 'ru' | 'en';
-  labels: { flip: string; know: string; again: string; done: string; restart: string; card: string };
+  labels: { flip: string; know: string; again: string; done: string; restart: string; card: string; listen: string };
 }
 
 export default function Flashcards({ terms, lang, labels }: Props) {
@@ -68,6 +69,7 @@ export default function Flashcards({ terms, lang, labels }: Props) {
       </div>
       </div>
       <div className="row">
+        <SpeakButton word={term.lt} label={labels.listen} />
         <button className="btn btn--soft" onClick={() => setFlipped((f) => !f)}><Icon name="flip" /> {labels.flip}</button>
         <button className="btn btn--soft" onClick={() => next(false)}>{labels.again}</button>
         <button className="btn" onClick={() => next(true)}><Icon name="check" /> {labels.know}</button>

@@ -42,7 +42,7 @@ const items: AskedItem[] = (await getCollection('tasks'))
   <h1>{tr.askedTitle}</h1>
   <p class="lead">{tr.askedLead}</p>
   <AskedTrainer client:only="react" items={items} lang={lang} total={frequency.tasks} myWordsHref={`${base}/${lang}/my-words/`}
-    tapLabels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close }}
+    tapLabels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close, listen: tr.listen }}
     labels={{
       what: tr.askedWhat, unit: tr.askedUnit, unitHint: tr.askedUnitHint, of: tr.askedOf, next: tr.askedNext, done: tr.askedDone,
       doneLead: tr.askedDoneLead, again: tr.askedAgain, solve: tr.askedSolve, correct: tr.correct, showTranslation: tr.showTranslation, options: tr.options,

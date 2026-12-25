@@ -1,10 +1,11 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Flashcards from '../../../components/Flashcards';
+import SpeakButton from '../../../components/SpeakButton';
 import Marked from '../../../components/Marked';
 import { entryWords } from '../../../lib/confusable';
 import { getCollection } from 'astro:content';
-import { languages, t, type Lang, base } from '../../../i18n/ui';
+import { languages, t, voiceUrl, type Lang, base } from '../../../i18n/ui';
 
 export async function getStaticPaths() {
   const glossary = await getCollection('glossary');
@@ -23,7 +24,7 @@ const { entry } = Astro.props;
 
   <h2>{tr.flashcards}</h2>
   <Flashcards client:load terms={entry.data.terms} lang={lang} labels={{
-    flip: tr.flip, know: tr.know, again: tr.again, done: tr.done, restart: tr.restart, card: tr.card,
+    flip: tr.flip, know: tr.know, again: tr.again, done: tr.done, restart: tr.restart, card: tr.card, listen: tr.listen,
   }} />
 
   <h2>{tr.glossary}</h2>
@@ -32,11 +33,12 @@ const { entry } = Astro.props;
     <tbody>
       {entry.data.terms.map((term) => (
         <tr>
-          <td><strong lang="lt"><Marked text={term.lt} like={term.like} /></strong></td>
+          <td><span class="said"><SpeakButton word={term.lt} label={tr.listen} /><strong lang="lt"><Marked text={term.lt} like={term.like} /></strong></span></td>
           <td>{term[lang]}{term.note && <div class="note"><Marked text={term.note[lang]} like={term.like && [...term.like, ...entryWords(term.lt)]} /></div>}</td>
           <td>{term[other]}</td>
         </tr>
       ))}
     </tbody>
   </table>
+  <p class="note">{tr.voiceNote} <a href={voiceUrl}>{tr.voiceAuthors}</a></p>
 </Layout>

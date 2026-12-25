@@ -1,4 +1,6 @@
 export const languages = { ru: 'Русский', en: 'English' } as const;
+/** Who made the voice of the "Listen" buttons (CC BY 4.0). */
+export const voiceUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/blob/main/LICENSE-CONTENT.md#voice';
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'ru';
 
@@ -36,6 +38,10 @@ export const ui = {
     task: 'Задание',
     taskOf: 'задание {n} из {total}',
     nextTask: 'Следующее задание',
+    listen: 'Послушать',
+    noSound: 'Звук не загрузился: для него нужен интернет.',
+    voiceNote: 'Слова читает синтезированный голос Reginutė.',
+    voiceAuthors: 'Авторы голоса',
     allTasks: 'Ко всем заданиям',
     pairRight: 'верно',
     pairWrong: 'неверно',
@@ -306,6 +312,10 @@ export const ui = {
     task: 'Task',
     taskOf: 'task {n} of {total}',
     nextTask: 'Next task',
+    listen: 'Listen',
+    noSound: 'The sound did not load: it needs the internet.',
+    voiceNote: 'The words are read by a synthetic voice, Reginutė.',
+    voiceAuthors: 'Voice credits',
     allTasks: 'All tasks',
     pairRight: 'right',
     pairWrong: 'wrong',

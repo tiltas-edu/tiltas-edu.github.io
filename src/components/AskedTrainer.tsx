@@ -24,7 +24,7 @@ interface Props {
   lang: 'ru' | 'en';
   total: number;
   myWordsHref: string;
-  tapLabels: { tapHint: string; inTasks: string; add: string; added: string; remove: string; open: string; close: string };
+  tapLabels: { tapHint: string; inTasks: string; add: string; added: string; remove: string; open: string; close: string; listen: string };
   labels: {
     what: string; unit: string; unitHint: string; of: string; next: string; done: string; doneLead: string; again: string;
     solve: string; correct: string; showTranslation: string; options: string;

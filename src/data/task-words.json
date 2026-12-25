@@ -61,7 +61,7 @@
   {"lemma":"aš","forms":["man"]},
   {"lemma":"lygiakraštis","forms":["lygiakraščio"]},
   {"lemma":"neskaičiuodamas","ru":"не считая","en":"without calculating","forms":["neskaičiuodamas"]},
-  {"lemma":"baigtis","ru":"заканчиваться","en":"to end","forms":["baigiasi"]},
+  {"lemma":"baigti","ru":"закончить; «baigiasi» = заканчивается","en":"to finish; \"baigiasi\" = it ends","forms":["baigiasi"]},
   {"lemma":"šis","forms":["šiais","šias","šią"]},
   {"lemma":"sūnus","ru":"сын","en":"son","forms":["sūnui","sūnų"]},
   {"lemma":"sukakti","ru":"исполниться (о годах)","en":"to turn (an age)","forms":["sukako"]},

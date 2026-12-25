@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icon';
+import SpeakButton from './SpeakButton';
 import type { Entry, Token } from '../lib/lookup';
 import { addWord, hasWord, removeWord } from '../lib/mywords';
 
@@ -10,7 +11,7 @@ interface Props {
   /** Real textbook tasks the frequency list was counted on. */
   total: number;
   myWordsHref: string;
-  labels: { tapHint: string; inTasks: string; add: string; added: string; remove: string; open: string; close: string };
+  labels: { tapHint: string; inTasks: string; add: string; added: string; remove: string; open: string; close: string; listen: string };
 }
 
 // The task text with every known word as a button: a tap shows its dictionary form and translation
@@ -56,6 +57,7 @@ export default function TapText({ tokens, entries, lang, total, myWordsHref, lab
           <div className="word-card pop">
             <div className="word-card__head">
               <strong lang="lt">{e.lemma}</strong>
+              <SpeakButton word={e.lemma} label={labels.listen} />
               <button type="button" className="btn btn--soft btn--icon" aria-label={labels.close} onClick={() => setOpen(null)}><Icon name="x" /></button>
             </div>
             <div className="word-card__tr">{e[lang]}</div>

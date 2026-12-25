@@ -93,6 +93,7 @@ const offline = import.meta.env.PROD;
     </header>
     <div class="wrap" data-offline-now hidden role="status"><p class="offline-note"><Icon name="offline" /> {tr.offlineNow}</p></div>
     <main class:list={['wrap', { 'wrap--wide': wide }]}><slot /></main>
+    <p class="say-fail" data-say-fail role="status"></p>
     <footer class="site-footer">
       <div class="wrap footer-row">
         <span class="footer-about"><span class="footer-about__txt">{tr.footer}</span> <a href={tr.licenseUrl} rel="license">{tr.contentLicense}</a> · <a href={releasesUrl} title={tr.whatsNew} data-version>{tr.whatsNew}</a></span>
@@ -151,6 +152,32 @@ const offline = import.meta.env.PROD;
       fetch(base + '/version.json').then(function (r) { return r.json(); }).then(function (v) {
         document.querySelector('[data-version]').textContent = 'v' + v.version;
       }).catch(function () {});
+    </script>
+    <script is:inline define:vars={{ base, noSound: tr.noSound }}>
+      // "Listen" buttons (SpeakButton) anywhere on the page: one player, a new word stops the one before.
+      (function () {
+        var player = null, now = null;
+        var fail = document.querySelector('[data-say-fail]');
+        function stop() { if (now) now.classList.remove('say--on'); now = null; }
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest && e.target.closest('[data-say]');
+          // The message goes away with the next tap anywhere.
+          fail.textContent = '';
+          if (!btn) return;
+          player = player || new Audio();
+          stop();
+          now = btn;
+          btn.classList.add('say--on');
+          player.onended = stop;
+          player.src = base + '/audio/' + btn.getAttribute('data-say') + '.mp3';
+          player.play().catch(function (err) {
+            // Another word was tapped before this one started: not a failure.
+            if (err.name === 'AbortError') return;
+            stop();
+            fail.textContent = noSound;
+          });
+        });
+      })();
     </script>
     <script is:inline define:vars={{ base, offline }}>
       // Offline: register the service worker; say when the site is saved and when there is no internet.

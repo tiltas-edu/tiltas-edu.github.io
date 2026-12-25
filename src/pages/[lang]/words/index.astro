@@ -4,7 +4,7 @@ import Icon from '../../../components/Icon.astro';
 import WordTabs from '../../../components/WordTabs.astro';
 import WordRanking from '../../../components/WordRanking';
 import { frequency } from '../../../lib/frequency';
-import { languages, t, type Lang, base } from '../../../i18n/ui';
+import { languages, t, voiceUrl, type Lang, base } from '../../../i18n/ui';
 
 // Below this the order still jumps around with every new task.
 const ENOUGH_TASKS = 10;
@@ -38,8 +38,9 @@ const based = new Intl.PluralRules(lang).select(tasks) === 'one' ? tr.basedOnOne
         all: tr.allWords, verb: tr.pos_verb, noun: tr.pos_noun, adj: tr.pos_adj, prep: tr.pos_prep, other: tr.pos_other,
         inTasks: tr.inTasks, allSubjects: tr.allSubjects, bySubject: tr.bySubject, byPos: tr.byPos, more: tr.showMore, study: tr.studyCards, back: tr.backToWords,
       }} cardLabels={{
-        flip: tr.flip, know: tr.know, again: tr.again, done: tr.done, restart: tr.restart, card: tr.card,
+        flip: tr.flip, know: tr.know, again: tr.again, done: tr.done, restart: tr.restart, card: tr.card, listen: tr.listen,
       }} />
+      <p class="note">{tr.voiceNote} <a href={voiceUrl}>{tr.voiceAuthors}</a></p>
     </>
   )}
 </Layout>
