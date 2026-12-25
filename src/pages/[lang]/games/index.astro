@@ -10,6 +10,7 @@ const lang = Astro.params.lang as Lang;
 const tr = t(lang);
 const games = [
   { href: 'listen', icon: 'sound', title: tr.gameListen, lead: tr.gameListenLead },
+  { href: 'spell', icon: 'book', title: tr.gameSpell, lead: tr.gameSpellLead },
   { href: 'order', icon: 'math', title: tr.gameOrder, lead: tr.gameOrderLead },
 ] as const;
 ---

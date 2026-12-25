@@ -596,6 +596,7 @@ mark .tap-word { text-decoration-color: currentColor; }
 .btn:has(input[type='file']:focus-visible) { box-shadow: var(--focus); }
 
 /* Games (/games/): cards to tap, no clock and no points. */
+.game { margin-bottom: var(--s-5); }
 .game__play { font-size: var(--fs-big); min-height: calc(1.4 * var(--tap)); }
 .game__ask { font-size: var(--fs-big); font-weight: 900; }
 .game__pair { list-style: none; padding: 0; margin: var(--s-2) 0; display: grid; gap: var(--s-2); }
@@ -615,3 +616,9 @@ mark .tap-word { text-decoration-color: currentColor; }
 .order__strip > .on { background: var(--c-brand); }
 .order__row { display: flex; align-items: center; gap: var(--s-3); }
 .order__row strong { min-width: 3em; }
+.spell { display: flex; flex-wrap: wrap; gap: var(--s-1); font-size: var(--fs-big); font-weight: 900; margin-block: var(--s-3); }
+.spell span { min-width: 1.1em; text-align: center; white-space: pre; border-bottom: var(--border-w) solid var(--c-line); }
+.spell .on { border-color: var(--c-brand); }
+.spell-tiles { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-3); }
+.spell-tiles .choice { justify-content: center; min-width: var(--tap); font-size: var(--fs-big); }
+.spell-tiles .spell-tiles__used { border-style: dashed; color: var(--c-muted); cursor: default; }

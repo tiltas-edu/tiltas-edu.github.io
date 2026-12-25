@@ -1,0 +1,22 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SpellGame from '../../../components/SpellGame';
+import { languages, t, type Lang, base } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+---
+<Layout lang={lang} title={tr.gameSpell} description={tr.gameSpellLead}>
+  <p><a href={`${base}/${lang}/games/`}>← {tr.games}</a></p>
+  <h1>{tr.gameSpell}</h1>
+  <p class="lead">{tr.gameSpellLead}</p>
+  <SpellGame client:only="react" base={base} lang={lang} labels={{
+    of: tr.gameOf, ask: tr.spellAsk, soFar: tr.spellSoFar, tiles: tr.spellTiles, notThis: tr.spellNotThis, open: tr.spellOpen, listen: tr.listen,
+    correct: tr.correct, next: tr.gameNext, done: tr.spellDone, again: tr.askedAgain, add: tr.addToMyWords, added: tr.inMyWords, moved: tr.spellMoved,
+    loading: tr.spellLoading, offline: tr.spellOffline,
+  }} />
+  <p class="note">{tr.spellSource} <a href={`${base}/${lang}/my-words/`}>{tr.myWords}</a></p>
+</Layout>
