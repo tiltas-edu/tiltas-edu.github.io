@@ -640,3 +640,8 @@ mark .tap-word { text-decoration-color: currentColor; }
 .plot__all rect { fill: var(--c-muted); }
 .plot__all .on { background: var(--c-success-bg); font-weight: 900; }
 .plot__all .on rect { fill: var(--c-success); }
+.explain h2 { margin-top: var(--s-5); }
+.explain__pane { scroll-margin-block: var(--s-7) calc(var(--footer-stick, 0px) + var(--s-4)); }
+.explain h2:focus:not(:focus-visible), .explain .note:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+.explain__ask { font-weight: 800; padding-left: 1.2em; }
+.explain__says { margin: 0 0 var(--s-4); padding: var(--s-4) var(--s-5); background: var(--c-accent); color: var(--c-on-accent); border-radius: var(--radius); font-weight: 800; }
