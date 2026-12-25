@@ -45,7 +45,14 @@ export default function MedalRail({ base, lang, href, rail, names, labels }: Pro
     return () => { alive = false; for (const e of evs) window.removeEventListener(e, update); };
   }, [base]);
 
-  if (!facts) return null;
+  // The place of the pill is kept (also in the built page), so the header does not jump when the medals are counted.
+  if (!facts) {
+    return (
+      <span className={`medal-pill medal-pill--wait${rail ? ' medal-pill--rail' : ''}`} aria-hidden="true">
+        <Icon name="medal" /> <span className="medal-pill__lbl">{labels.medals}</span> 0/{BADGES.length}
+      </span>
+    );
+  }
   const have = (b: (typeof BADGES)[number]) => progressOf(b, facts);
   const count = BADGES.filter((b) => have(b) >= b.goal).length;
   const of = labels.of.replace('{n}', String(count)).replace('{total}', String(BADGES.length));

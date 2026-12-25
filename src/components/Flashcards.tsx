@@ -46,18 +46,12 @@ export default function Flashcards({ terms, lang, labels }: Props) {
 
   return (
     <div>
-      <div className="note" aria-live="polite">
+      <div className="note">
         {labels.card} {known + 1} / {terms.length}
       </div>
-      <div
-        key={tick}
-        className="flash pop"
-        role="button"
-        tabIndex={0}
-        aria-label={labels.flip}
-        onClick={() => setFlipped((f) => !f)}
-        onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), setFlipped((f) => !f))}
-      >
+      {/* A tap on the card is a shortcut for the "Flip" button below; a screen reader hears each side as it appears. */}
+      <div aria-live="polite">
+      <div key={tick} className="flash pop" onClick={() => setFlipped((f) => !f)}>
         {flipped ? (
           <div>
             <strong>{term[lang]}</strong>
@@ -71,6 +65,7 @@ export default function Flashcards({ terms, lang, labels }: Props) {
             {term.hint && <small>{term.hint}</small>}
           </div>
         )}
+      </div>
       </div>
       <div className="row">
         <button className="btn btn--soft" onClick={() => setFlipped((f) => !f)}><Icon name="flip" /> {labels.flip}</button>

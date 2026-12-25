@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import { topWords } from '../../lib/frequency';
 import { languages, t, type Lang, base } from '../../i18n/ui';
 import Today, { type TodayItem } from '../../components/Today';
+import { excerpt } from '../../lib/excerpt';
 import { groupIds, groupKey } from '../../lib/subjects';
 
 export function getStaticPaths() {
@@ -20,7 +21,7 @@ const all = await getCollection('tasks');
 const todayTasks: TodayItem[] = all
   .map(({ id, data: d }) => ({
     id, subject: d.subject, group: d.group, level: d.level, href: `${base}/${lang}/tasks/${id}/`,
-    lt: d.lt.length > 80 ? `${d.lt.slice(0, 80).replace(/\s+\S*$/, '')} …` : d.lt,
+    lt: excerpt(d.lt, 80),
     groupTitle: tr[groupKey(d.group) as keyof typeof tr] ?? d.group,
   }))
   .sort((a, b) => groupIds.indexOf(a.group as (typeof groupIds)[number]) - groupIds.indexOf(b.group as (typeof groupIds)[number]) || a.level - b.level);

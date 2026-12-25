@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import Icon from '../../../components/Icon.astro';
 import { languages, t, type Lang, base } from '../../../i18n/ui';
 import { subjects, groupKey, type Subject } from '../../../lib/subjects';
+import { excerpt } from '../../../lib/excerpt';
 import { visual } from '../../../i18n/visual';
 
 export function getStaticPaths() {
@@ -87,7 +88,7 @@ const groups = subjects[subject]
             <span class="badge badge--review" data-review hidden><Icon name="bulb" /> {tr.review}</span>
             <span class="badge badge--recheck" data-recheck hidden><Icon name="check" /> {tr.recheck}</span>
             <div class="note">{x.data.grade} {tr.grade} · {tr.level} {x.data.level}</div>
-            <div lang="lt">{x.data.lt.slice(0, 90)}…</div>
+            <div lang="lt">{excerpt(x.data.lt)}</div>
           </a>
         ))}
       </div>

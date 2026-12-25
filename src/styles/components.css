@@ -36,6 +36,8 @@ main.wrap { min-height: calc(100vh - var(--header-h, 0px) - var(--footer-h, 0px)
   min-height: var(--tap); min-width: var(--tap); padding: 0 var(--s-3); display: inline-flex; align-items: center; justify-content: center;
   border-radius: 999px; border: 0; background: transparent; color: var(--c-ink); font: inherit; font-size: var(--fs-small); font-weight: 800; text-decoration: none; cursor: pointer;
 }
+.size-a { font-weight: 800; font-size: var(--fs-small); line-height: 1; }
+.size-a--big { font-size: var(--fs-h2); }
 .seg__cap { align-self: center; padding: 0 var(--s-2); font-size: var(--fs-small); color: var(--c-muted); }
 .seg [aria-current='true'], .seg [aria-pressed='true'] { background: var(--c-brand); color: var(--c-on-brand); }
 
@@ -124,10 +126,12 @@ input[type='text']:focus-visible { border-color: var(--c-brand); }
 .flash small { display: block; font-size: var(--fs-small); font-weight: 700; color: var(--c-muted); margin-top: var(--s-2); }
 .pop { animation: pop 320ms var(--ease); }
 @keyframes pop { 0% { transform: scale(0.96); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+.start-page { text-align: center; padding-top: 4rem; }
 .row { display: flex; gap: var(--s-3); flex-wrap: wrap; align-items: center; margin-top: var(--s-3); }
 .ok { color: var(--c-success); font-weight: 900; } .bad { color: var(--c-error); font-weight: 900; }
 
 /* ---- Today (home page) ------------------------------------------------------------ */
+.start-page .row { justify-content: center; }
 .today__list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
 .today__step { display: flex; align-items: center; gap: var(--s-4); min-height: var(--tap); }
 .today__icon { display: inline-grid; place-items: center; flex: none; width: var(--tap); height: var(--tap); border-radius: 50%; background: var(--c-surface-2); color: var(--c-brand); }
@@ -522,6 +526,7 @@ mark .tap-word { text-decoration-color: currentColor; }
 }
 /* The word "Medals" in the pill only where the header has room; the link label always says it. */
 /* Word labels in the header only where they fit next to the menu (checked at 375, 1024, 1220 and 1300px). */
+.medal-pill--wait { visibility: hidden; }
 @media (max-width: 76rem) { .medal-pill__lbl, .seg__cap { display: none; } }
 .medal-rail { display: none; }
 @media (min-width: 76rem) {

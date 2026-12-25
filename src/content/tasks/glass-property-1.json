@@ -4,10 +4,10 @@
   "topic": "materials",
   "group": "materials",
   "level": 1,
-  "lt": "Stiklinė nukrito ant grindų ir sudužo. Kokią stiklo savybę tai rodo?",
+  "lt": "Stiklinė nukrito ant grindų ir sudužo. Koks yra stiklas?",
   "translation": {
-    "ru": "Стакан упал на пол и разбился. Какое свойство стекла это показывает?",
-    "en": "A glass fell on the floor and broke. Which property of glass does this show?"
+    "ru": "Стакан упал на пол и разбился. Какое оно, стекло?",
+    "en": "A glass fell on the floor and broke. What is glass like?"
   },
   "choices": [
     "trapus",
@@ -48,9 +48,8 @@
     ]
   },
   "keywords": [
-    "savybę",
-    "rodo",
-    "sudužo"
+    "sudužo",
+    "Koks yra"
   ],
   "mistakes": [
     {

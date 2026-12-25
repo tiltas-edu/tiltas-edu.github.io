@@ -3,7 +3,7 @@
 Audience: schoolchildren in grades 1–8 (and their parents). Tone: friendly, like a soft game. No mascot: logo and icons only.
 
 ## Principles
-- **Two bands.** `data-band="junior"` (grades 1–4): larger type, bigger tap targets (56px), rounder, chunkier. `senior` (5–8): denser and calmer (44px). Chosen by the 1–4 / 5–8 switch, remembered in `localStorage` (`tiltas-band`). Everything is driven by CSS tokens, so components never branch on band.
+- **Two bands.** `data-band="junior"` (grades 1–4): larger type, bigger tap targets (56px), rounder, chunkier. `senior` (5–8): denser and calmer (44px). Chosen by the size switch in the header (a large and a small "A"; it changes only the look, not the tasks), remembered in `localStorage` (`tiltas-band`). Everything is driven by CSS tokens, so components never branch on band.
 - **Accessible by default.** All text/background pairs are WCAG AA (≥ 4.5:1); the `/design/` page shows the ratio of every token pair (light and dark) read from `tokens.css`, and `npm test` fails when one drops below AA in any palette (`src/lib/contrast.ts`). Colour is never the only signal (icon + text). Visible focus ring. Respects `prefers-reduced-motion`. Dark mode follows the device.
 - **Private.** Nunito Variable is self-hosted (`@fontsource-variable/nunito`): no requests to third parties, which matters for children. Supports Lithuanian diacritics and Cyrillic.
 - **Most needed first.** The home page leads to `/words/`: words ranked by the number of real tasks they occur in, grouped by part of speech so that function words do not hide verbs. Show "in 15 of 20", not percentages.

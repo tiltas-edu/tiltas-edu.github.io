@@ -1,0 +1,27 @@
+---
+import '../styles/base.css';
+import { base } from '../i18n/ui';
+// GitHub Pages shows this for every address that does not exist, so the page is in both languages at once.
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Страница не найдена · Page not found · Tiltas</title>
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#29705f" />
+  </head>
+  <body>
+    <main class="wrap start-page">
+      <h1>Такой страницы нет</h1>
+      <p class="lead">Возможно, ссылка устарела. Прогресс на месте, начни с главной.</p>
+      <p class="note" lang="en">There is no such page. The link may be old. Your progress is safe: start from the home page.</p>
+      <div class="row">
+        <a class="btn" href={`${base}/ru/`}>На главную</a>
+        <a class="btn btn--soft" href={`${base}/en/`} lang="en">Home page</a>
+      </div>
+    </main>
+  </body>
+</html>

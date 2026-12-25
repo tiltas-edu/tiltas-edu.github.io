@@ -87,10 +87,12 @@ export default function MyWords({ base, lang, tasksHref, labels }: Props) {
     const flip = () => setFlipped((f) => !f);
     session = (
       <div>
-        <div className="note" aria-live="polite">{labels.card}: {queue.length}</div>
-        <div key={tick} className="flash pop" role="button" tabIndex={0} aria-label={labels.flip} onClick={flip}
-          onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), flip())}>
-          {flipped ? <div><strong>{w[lang]}</strong><small lang="lt">{w.lemma}</small></div> : <div lang="lt">{w.lemma}</div>}
+        <div className="note">{labels.card}: {queue.length}</div>
+        {/* A tap on the card is a shortcut for the "Flip" button below; a screen reader hears each side as it appears. */}
+        <div aria-live="polite">
+          <div key={tick} className="flash pop" onClick={flip}>
+            {flipped ? <div><strong>{w[lang]}</strong><small lang="lt">{w.lemma}</small></div> : <div lang="lt">{w.lemma}</div>}
+          </div>
         </div>
         <div className="row">
           <button className="btn btn--soft" onClick={flip}><Icon name="flip" /> {labels.flip}</button>

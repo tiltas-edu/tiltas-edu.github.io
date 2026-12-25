@@ -40,6 +40,8 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
   const [after, setAfter] = useState<{ state: State; fixed: boolean } | null>(null);
   // A hint opened or a wrong answer on this visit: the task then has to be solved again on another day.
   const helped = useRef(false);
+  // The last wrong answer of this visit: checking the same one again is not a new mistake.
+  const lastWrong = useRef<string | null>(null);
   // The translation of the task was opened on this visit: no "read it yourself" mark then.
   const translated = useRef(false);
 
@@ -58,6 +60,9 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
     const ok = pairs ? wrong.length === 0 : isCorrect(accepted, value);
     setBad(wrong);
     setState(ok ? 'ok' : 'bad');
+    setHint(ok ? null : pairs ? hintForLinks(mistakes, pairs, links) : hintFor(mistakes, value));
+    if (!ok && lastWrong.current === given) return;
+    lastWrong.current = ok ? null : given;
     // Remembered in this browser: the subject page marks the task, "My mistakes" lists it until it is solved without help.
     const prev = load(taskId);
     const next = record(prev, { ok, value: given, helped: helped.current, translated: translated.current, now: Date.now() });
@@ -65,7 +70,6 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
     markDay();
     if (!ok) helped.current = true;
     setAfter(ok ? { state: next.state, fixed: next.state === 'solved' && prev !== null && prev.state !== 'solved' } : null);
-    setHint(ok ? null : pairs ? hintForLinks(mistakes, pairs, links) : hintFor(mistakes, value));
     // Hints opens the solution scheme after a wrong answer.
     window.dispatchEvent(new CustomEvent('tiltas:check', { detail: { taskId, ok } }));
   };
