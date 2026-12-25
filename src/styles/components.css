@@ -594,3 +594,24 @@ mark .tap-word { text-decoration-color: currentColor; }
 .transfer-box ul { margin-block: var(--s-2); }
 .transfer-copy input { width: 100%; }
 .btn:has(input[type='file']:focus-visible) { box-shadow: var(--focus); }
+
+/* Games (/games/): cards to tap, no clock and no points. */
+.game__play { font-size: var(--fs-big); min-height: calc(1.4 * var(--tap)); }
+.game__ask { font-size: var(--fs-big); font-weight: 900; }
+.game__pair { list-style: none; padding: 0; margin: var(--s-2) 0; display: grid; gap: var(--s-2); }
+.game__pair li { display: flex; align-items: center; gap: var(--s-3); }
+.order { list-style: none; counter-reset: order; padding: 0; margin: 0 0 var(--s-4); display: grid; gap: var(--s-2); }
+.order li { counter-increment: order; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); padding: var(--s-2) var(--s-3); border-radius: var(--radius-sm); background: var(--c-success-bg); }
+.order li::before { content: counter(order) '.'; font-weight: 900; color: var(--c-success); }
+.order__big { font-size: var(--fs-big); }
+.order-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.order-cards .order__big { font-size: var(--fs-base); }
+.order__name { display: block; font-weight: 400; font-size: var(--fs-small); }
+/* Strips under each other must have the same length, or the picture lies. */
+.order .order__strip { flex-basis: 100%; }
+.order__strip { display: flex; flex: 1 1 0; height: var(--s-4); border: 1px solid var(--c-brand); border-radius: var(--radius-sm); overflow: hidden; }
+.order__strip > span { flex: 1; border-left: 1px solid var(--c-brand); }
+.order__strip > span:first-child { border-left: 0; }
+.order__strip > .on { background: var(--c-brand); }
+.order__row { display: flex; align-items: center; gap: var(--s-3); }
+.order__row strong { min-width: 3em; }

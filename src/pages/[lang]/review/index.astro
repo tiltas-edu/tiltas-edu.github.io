@@ -85,6 +85,7 @@ const items = tasks.map((x) => ({ id: x.id, subject: x.data.subject, group: x.da
   />
   <script>
     import { clearAll, count, day, loadAll, weakGroups, type Item } from '../../../lib/progress';
+    import { clearListen } from '../../../lib/listen';
     import { clearPlan } from '../../../lib/today';
     import { clearAchievements } from '../../../lib/achievements';
 
@@ -157,6 +158,7 @@ const items = tasks.map((x) => ({ id: x.id, subject: x.data.subject, group: x.da
       clearAll();
       clearAchievements();
       clearPlan();
+      clearListen();
       render();
       confirmBox.hidden = true;
       ask.hidden = false;

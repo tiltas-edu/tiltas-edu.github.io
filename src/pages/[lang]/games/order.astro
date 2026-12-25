@@ -1,0 +1,21 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import OrderGame from '../../../components/OrderGame';
+import { languages, t, type Lang, base } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+---
+<Layout lang={lang} title={tr.gameOrder} description={tr.gameOrderLead}>
+  <p><a href={`${base}/${lang}/games/`}>← {tr.games}</a></p>
+  <h1>{tr.gameOrder}</h1>
+  <p class="lead">{tr.gameOrderLead}</p>
+  <OrderGame client:only="react" labels={{
+    of: tr.gameOf, task: tr.orderTask, placed: tr.orderPlaced, left: tr.orderLeft, smaller: tr.orderSmaller, correct: tr.correct,
+    next: tr.gameNext, done: tr.gameDone, again: tr.askedAgain,
+    rules: { 'same-top': tr.orderSameTop, 'same-bottom': tr.orderSameBottom, half: tr.orderHalf },
+  }} />
+</Layout>

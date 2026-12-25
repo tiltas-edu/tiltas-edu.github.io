@@ -6,6 +6,7 @@ import { day, load, save, storedIds, type Log, type State } from './progress';
 import { loadWords, saveWords, KNOWN_BOX, LAST_BOX, type MyWord } from './mywords';
 import { loadDays, loadSeen, saveDays, saveSeen, type BadgeId } from './achievements';
 import { loadAsked, saveAsked } from './asked';
+import { loadListen, saveListen } from './listen';
 
 export interface Bundle {
   log: Record<string, Log>;
@@ -13,9 +14,11 @@ export interface Bundle {
   days: string[];
   badges: string[];
   asked: string[];
+  /** Pairs of the "By ear" game right at the first try. */
+  listen: string[];
 }
 
-export const emptyBundle = (): Bundle => ({ log: {}, words: {}, days: [], badges: [], asked: [] });
+export const emptyBundle = (): Bundle => ({ log: {}, words: {}, days: [], badges: [], asked: [], listen: [] });
 
 // ---- Merge
 
@@ -45,6 +48,7 @@ export function merge(here: Bundle, other: Bundle): Bundle {
     days: union(here.days, other.days),
     badges: union(here.badges, other.badges),
     asked: union(here.asked, other.asked),
+    listen: union(here.listen, other.listen),
   };
 }
 
@@ -62,7 +66,7 @@ export const summary = (b: Bundle): Summary => ({
   days: b.days.length,
 });
 
-export const isEmpty = (b: Bundle) => Object.values(summary(b)).every((n) => n === 0);
+export const isEmpty = (b: Bundle) => Object.values(summary(b)).every((n) => n === 0) && b.listen.length === 0;
 
 // ---- Compact form: short tuples instead of objects, days as numbers, answer times in minutes (only the order
 // of two devices' answers matters), the day a word was added instead of its time.
@@ -89,7 +93,7 @@ type LogT = [number, number, number, number, number, ...string[]];
 type WordT = [string, number, number, number, string?, string?];
 /** Lemma (lower case) -> [ru, en] of the words a tap can add, built with the page: translations need not travel. */
 export type Dict = Record<string, [string, string]>;
-type Packed = [1, Record<string, LogT>, WordT[], number[], string[], string[]];
+type Packed = [1, Record<string, LogT>, WordT[], number[], string[], string[], string[]?];
 
 export function pack(b: Bundle, dict: Dict = {}): Packed {
   const log = Object.fromEntries(Object.entries(b.log).map(([id, l]): [string, LogT] =>
@@ -99,7 +103,7 @@ export function pack(b: Bundle, dict: Dict = {}): Packed {
     const same = d && d[0] === w.ru && d[1] === w.en;
     return same ? [w.lemma, w.box, dayNum(w.due), dayNum(day(w.added))] : [w.lemma, w.box, dayNum(w.due), dayNum(day(w.added)), w.ru, w.en];
   });
-  return [1, log, words, b.days.map(dayNum), b.badges, b.asked];
+  return [1, log, words, b.days.map(dayNum), b.badges, b.asked, b.listen];
 }
 
 const isStr = (x: unknown): x is string => typeof x === 'string';
@@ -127,6 +131,8 @@ export function unpack(p: unknown, dict: Dict = {}): Bundle | null {
   out.days = (Array.isArray(p[3]) ? p[3] : []).filter(isNum).map(numDay).filter(Boolean).sort();
   out.badges = strs(p[4]);
   out.asked = strs(p[5]);
+  // Codes made before the game have no such part.
+  out.listen = strs(p[6]);
   return out;
 }
 
@@ -167,7 +173,7 @@ export function readLocal(): Bundle {
     const l = load(id);
     if (l) log[id] = l;
   }
-  return { log, words: loadWords(), days: loadDays(), badges: loadSeen() ?? [], asked: loadAsked() };
+  return { log, words: loadWords(), days: loadDays(), badges: loadSeen() ?? [], asked: loadAsked(), listen: loadListen() };
 }
 
 /** Merges the bundle into this browser and tells the open islands (medals, words) to refresh. */
@@ -180,6 +186,7 @@ export function applyLocal(other: Bundle) {
   // Medals seen on the other device are not announced again; the rail adds new ones itself.
   if (all.badges.length || loadSeen() !== null) saveSeen(all.badges as BadgeId[]);
   saveAsked(all.asked);
+  saveListen(all.listen);
   try { window.dispatchEvent(new Event('tiltas:asked')); } catch { /* no window in tests */ }
   return all;
 }

@@ -70,6 +70,18 @@ const groups = subjects[subject]
       <div class="note">{tr.askedCardLead}</div>
     </a>
   )}
+  {subject === 'math' && (
+    <a class="card" href={`${base}/${lang}/games/order/`}>
+      <strong><Icon name="math" /> {tr.gameOrder}</strong>
+      <div class="note">{tr.gameOrderLead}</div>
+    </a>
+  )}
+  {subject === 'lithuanian' && (
+    <a class="card" href={`${base}/${lang}/games/listen/`}>
+      <strong><Icon name="sound" /> {tr.gameListen}</strong>
+      <div class="note">{tr.gameListenLead}</div>
+    </a>
+  )}
   <p><a href={`${base}/${lang}/review/`}><Icon name="bulb" /> {tr.myMistakes}</a></p>
   {groups.map((g) => (
     <>

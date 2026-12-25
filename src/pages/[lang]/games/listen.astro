@@ -1,0 +1,32 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ListenGame from '../../../components/ListenGame';
+import { getCollection } from 'astro:content';
+import { languages, t, type Lang, base } from '../../../i18n/ui';
+import { frequency } from '../../../lib/frequency';
+import { translate } from '../../../lib/words';
+import type { Pair } from '../../../lib/listen';
+import type { TaskWord } from '../../../lib/lookup';
+import raw from '../../../data/listen-pairs.json';
+import checkedWords from '../../../data/task-words.json';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+const terms = (await getCollection('glossary')).flatMap((g) => g.data.terms);
+// listen.test.ts checks that every word is found.
+const pairs = raw.map((p) => p.map((w) => translate(w, terms, checkedWords as TaskWord[], frequency.words)!)) as Pair[];
+---
+<Layout lang={lang} title={tr.gameListen} description={tr.gameListenLead}>
+  <p><a href={`${base}/${lang}/games/`}>← {tr.games}</a></p>
+  <h1>{tr.gameListen}</h1>
+  <p class="lead">{tr.gameListenLead}</p>
+  <ListenGame client:only="react" pairs={pairs} lang={lang} labels={{
+    of: tr.gameOf, listen: tr.listen, which: tr.listenWhich, whichSilent: tr.listenWhichSilent, meaning: tr.listenMeaning, notThis: tr.listenNotThis,
+    compare: tr.listenCompare, options: tr.options, correct: tr.correct, next: tr.gameNext, done: tr.gameDone, again: tr.askedAgain,
+    silent: tr.listenSilent, withSound: tr.listenWithSound, add: tr.addToMyWords, added: tr.inMyWords,
+  }} />
+  <p class="note">{tr.voiceNote}</p>
+</Layout>

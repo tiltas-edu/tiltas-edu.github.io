@@ -28,6 +28,7 @@ function heavy(): Bundle {
   for (let i = 0; i < 56; i++) b.days.push(numDay(dayNum('2026-10-01') + i));
   b.badges = ['first', 'words', 'own', 'week', 'asked'];
   b.asked = taskIds.slice(0, 40);
+  b.listen = ['plotas-plotis', 'kiek-tiek'];
   return b;
 }
 
@@ -64,6 +65,9 @@ describe('pack and code', () => {
     for (const x of ['', 'hello world', 'abc', '#p=!!', 'eyJ2IjoxfQ']) expect(await decode(x)).toBeNull();
     expect(unpack({ v: 1 })).toBeNull();
     expect(unpack([2, {}, [], [], [], []])).toBeNull();
+  });
+  it('reads a code made before the "By ear" game', () => {
+    expect(unpack([1, {}, [], [], [], ['a']])).toMatchObject({ asked: ['a'], listen: [] });
   });
   it('skips broken entries', () => {
     const b = unpack([1, { a: [0, 1, 0, 0, 5, 'x'], b: ['no'], c: [9, 0, 0, 0, 0] }, [['w', 9, 1, 1, 'ru', 'en'], [1, 2], ['u', 1, 1, 1]], [1, 'x'], ['first', 3], 'no']);
