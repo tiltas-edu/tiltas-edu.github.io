@@ -1,0 +1,93 @@
+{
+  "subject": "lithuanian",
+  "title": {
+    "ru": "Части речи",
+    "en": "Parts of speech"
+  },
+  "terms": [
+    {
+      "lt": "kalbos dalis",
+      "ru": "часть речи",
+      "en": "part of speech",
+      "note": {
+        "ru": "Узнают по вопросу к слову: kas? koks? ką veikia? kiek? kaip?",
+        "en": "You find it by the question to the word: kas? koks? ką veikia? kiek? kaip?"
+      }
+    },
+    {
+      "lt": "daiktavardis",
+      "ru": "существительное",
+      "en": "noun",
+      "note": {
+        "ru": "Kas? — кто? что?: mama, medis.",
+        "en": "Kas? who? what?: mama, medis."
+      }
+    },
+    {
+      "lt": "būdvardis",
+      "ru": "прилагательное",
+      "en": "adjective",
+      "note": {
+        "ru": "Koks? kokia? — какой? какая?: geras, gera.",
+        "en": "Koks? kokia? what kind?: geras, gera."
+      },
+      "like": [
+        "įvardis"
+      ]
+    },
+    {
+      "lt": "veiksmažodis",
+      "ru": "глагол",
+      "en": "verb",
+      "note": {
+        "ru": "Ką veikia? — что делает?: eina, miega.",
+        "en": "Ką veikia? what does it do?: eina, miega."
+      }
+    },
+    {
+      "lt": "skaitvardis",
+      "ru": "числительное",
+      "en": "numeral",
+      "note": {
+        "ru": "Kiek? — сколько? Kelintas? — который по счёту?: du, antras.",
+        "en": "Kiek? how many? Kelintas? which in order?: du, antras."
+      }
+    },
+    {
+      "lt": "įvardis",
+      "ru": "местоимение",
+      "en": "pronoun",
+      "note": {
+        "ru": "Стоит вместо имени или предмета: aš, tu, jis, ji.",
+        "en": "Stands for a name or a thing: aš, tu, jis, ji."
+      },
+      "like": [
+        "būdvardis"
+      ]
+    },
+    {
+      "lt": "prieveiksmis",
+      "ru": "наречие",
+      "en": "adverb",
+      "note": {
+        "ru": "Kaip? kada? kur? — как? когда? где?: gerai, vakar, čia. Не меняется.",
+        "en": "Kaip? kada? kur? how? when? where?: gerai, vakar, čia. It never changes."
+      }
+    },
+    {
+      "lt": "daiktas",
+      "ru": "предмет, вещь",
+      "en": "thing"
+    },
+    {
+      "lt": "veiksmas",
+      "ru": "действие",
+      "en": "action"
+    },
+    {
+      "lt": "ypatybė",
+      "ru": "признак, свойство",
+      "en": "quality, feature"
+    }
+  ]
+}

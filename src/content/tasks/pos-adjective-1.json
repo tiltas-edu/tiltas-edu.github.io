@@ -1,0 +1,58 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "parts-of-speech",
+  "group": "parts-of-speech",
+  "level": 1,
+  "lt": "Kuris žodis sakinyje yra būdvardis? Ant stogo tupi juodas varnas.",
+  "translation": {
+    "ru": "Какое слово в предложении — прилагательное? На крыше сидит чёрный ворон.",
+    "en": "Which word in the sentence is an adjective? A black raven is sitting on the roof."
+  },
+  "choices": [
+    "stogo",
+    "tupi",
+    "juodas",
+    "varnas"
+  ],
+  "check": [
+    "juodas"
+  ],
+  "answer": "juodas",
+  "steps": {
+    "ru": [
+      "Būdvardis отвечает на вопрос «koks?» (какой?).",
+      "Varnas koks? — juodas (чёрный)."
+    ],
+    "en": [
+      "Būdvardis answers \"koks?\" (what kind?).",
+      "Varnas koks? juodas (black)."
+    ]
+  },
+  "keywords": [
+    "būdvardis"
+  ],
+  "mistakes": [
+    {
+      "value": "varnas",
+      "hint": {
+        "ru": "«Varnas» (ворон) — кто? Kas? — daiktavardis. А какой он?",
+        "en": "\"Varnas\" (raven) is who? Kas? is daiktavardis. And what is it like?"
+      }
+    },
+    {
+      "value": "tupi",
+      "hint": {
+        "ru": "«Tupi» (сидит) — ką veikia? Это veiksmažodis.",
+        "en": "\"Tupi\" (sits) is ką veikia? That is veiksmažodis."
+      }
+    },
+    {
+      "value": "stogo",
+      "hint": {
+        "ru": "«Stogo» — от stogas (крыша), это предмет: daiktavardis.",
+        "en": "\"Stogo\" comes from stogas (roof), a thing: daiktavardis."
+      }
+    }
+  ]
+}

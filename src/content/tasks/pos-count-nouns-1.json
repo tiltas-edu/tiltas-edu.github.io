@@ -1,0 +1,54 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "parts-of-speech",
+  "group": "parts-of-speech",
+  "level": 2,
+  "lt": "Kiek daiktavardžių yra šiame sakinyje? Berniukas rado krepšyje tris obuolius.",
+  "translation": {
+    "ru": "Сколько существительных в этом предложении? Мальчик нашёл в сумке три яблока.",
+    "en": "How many nouns are there in this sentence? The boy found three apples in the bag."
+  },
+  "check": [
+    "3"
+  ],
+  "answer": "3",
+  "steps": {
+    "ru": [
+      "Ищи предметы, животных и людей: kas?",
+      "Berniukas (мальчик), krepšyje (krepšys — сумка), obuolius (obuolys — яблоко): 3 слова.",
+      "Rado (нашёл) — veiksmažodis, tris (три) — skaitvardis."
+    ],
+    "en": [
+      "Look for things, animals and people: kas?",
+      "Berniukas (boy), krepšyje (krepšys, bag), obuolius (obuolys, apple): 3 words.",
+      "Rado (found) is veiksmažodis, tris (three) is skaitvardis."
+    ]
+  },
+  "keywords": [
+    "Kiek daiktavardžių"
+  ],
+  "mistakes": [
+    {
+      "value": "4",
+      "hint": {
+        "ru": "Посмотри на «tris» (три): kiek? — это skaitvardis, его не считаем.",
+        "en": "Look at \"tris\" (three): kiek? is skaitvardis, do not count it."
+      }
+    },
+    {
+      "value": "2",
+      "hint": {
+        "ru": "Не забудь «krepšyje»: окончание другое, но это тот же предмет, krepšys (сумка).",
+        "en": "Do not forget \"krepšyje\": the ending is different, but it is still a thing, krepšys (bag)."
+      }
+    },
+    {
+      "value": "1",
+      "hint": {
+        "ru": "Существительное не всегда стоит в форме «kas?». Предметы есть и в середине, и в конце предложения.",
+        "en": "A noun is not always in the \"kas?\" form. There are things in the middle and at the end of the sentence too."
+      }
+    }
+  ]
+}

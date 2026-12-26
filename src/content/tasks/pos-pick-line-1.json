@@ -1,0 +1,59 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "parts-of-speech",
+  "group": "parts-of-speech",
+  "level": 3,
+  "lt": "Pažymėk eilutę, kurioje yra tik veiksmažodžiai.",
+  "translation": {
+    "ru": "Отметь строку, в которой только глаголы.",
+    "en": "Mark the line that has only verbs."
+  },
+  "choices": [
+    "rašo, skaito, piešia",
+    "rašo, knyga, piešia",
+    "rašiklis, skaito, piešinys",
+    "raštas, knyga, piešinys"
+  ],
+  "check": [
+    "rašo, skaito, piešia"
+  ],
+  "answer": "rašo, skaito, piešia",
+  "steps": {
+    "ru": [
+      "К каждому слову задай вопрос «ką veikia?».",
+      "Rašo (пишет), skaito (читает), piešia (рисует) — все три действия."
+    ],
+    "en": [
+      "Ask \"ką veikia?\" to every word.",
+      "Rašo (writes), skaito (reads), piešia (draws): all three are actions."
+    ]
+  },
+  "keywords": [
+    "eilutę",
+    "tik"
+  ],
+  "mistakes": [
+    {
+      "value": "rašo, knyga, piešia",
+      "hint": {
+        "ru": "«Tik» значит «только». Knyga (книга) — предмет, а не действие.",
+        "en": "\"Tik\" means \"only\". Knyga (book) is a thing, not an action."
+      }
+    },
+    {
+      "value": "rašiklis, skaito, piešinys",
+      "hint": {
+        "ru": "Rašiklis (ручка) и piešinys (рисунок) — предметы. Действие здесь одно: skaito.",
+        "en": "Rašiklis (pen) and piešinys (drawing) are things. Only skaito is an action."
+      }
+    },
+    {
+      "value": "raštas, knyga, piešinys",
+      "hint": {
+        "ru": "Все три — предметы: kas? Ищи слова на вопрос «ką veikia?».",
+        "en": "All three are things: kas? Look for words that answer \"ką veikia?\"."
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "parts-of-speech",
+  "group": "parts-of-speech",
+  "level": 3,
+  "lt": "Šie žodžiai panašūs. Sujunk kiekvieną žodį su jo kalbos dalimi.",
+  "translation": {
+    "ru": "Эти слова похожи. Соедини каждое слово с его частью речи.",
+    "en": "These words look alike. Link each word to its part of speech."
+  },
+  "pairs": [
+    {
+      "lt": "greitis",
+      "to": "daiktavardis"
+    },
+    {
+      "lt": "greitas",
+      "to": "būdvardis"
+    },
+    {
+      "lt": "greitėja",
+      "to": "veiksmažodis"
+    },
+    {
+      "lt": "greitai",
+      "to": "prieveiksmis"
+    }
+  ],
+  "check": [],
+  "answer": "greitis → daiktavardis; greitas → būdvardis; greitėja → veiksmažodis; greitai → prieveiksmis",
+  "steps": {
+    "ru": [
+      "Смотри на окончание и задавай вопрос.",
+      "Kas? — greitis (скорость): daiktavardis.",
+      "Koks? — greitas (быстрый): būdvardis.",
+      "Ką veikia? — greitėja (становится быстрее): veiksmažodis.",
+      "Kaip? — greitai (быстро): prieveiksmis."
+    ],
+    "en": [
+      "Look at the ending and ask a question.",
+      "Kas? greitis (speed): daiktavardis.",
+      "Koks? greitas (fast): būdvardis.",
+      "Ką veikia? greitėja (gets faster): veiksmažodis.",
+      "Kaip? greitai (quickly): prieveiksmis."
+    ]
+  },
+  "keywords": [
+    "panašūs",
+    "kiekvieną",
+    "kalbos dalimi"
+  ],
+  "mistakes": [
+    {
+      "value": "greitai → būdvardis",
+      "hint": {
+        "ru": "«Greitai» (быстро) — kaip? Это prieveiksmis. Koks? — greitas.",
+        "en": "\"Greitai\" (quickly) is kaip? That is prieveiksmis. Koks? is greitas."
+      }
+    },
+    {
+      "value": "greitas → prieveiksmis",
+      "hint": {
+        "ru": "«Greitas» (быстрый) — koks? Можно сказать greita, greiti: слово меняется, это būdvardis.",
+        "en": "\"Greitas\" (fast) is koks? You can say greita, greiti: the word changes, so it is būdvardis."
+      }
+    },
+    {
+      "value": "greitis → būdvardis",
+      "hint": {
+        "ru": "«Greitis» (скорость) — kas? Это daiktavardis.",
+        "en": "\"Greitis\" (speed) is kas? That is daiktavardis."
+      }
+    }
+  ]
+}

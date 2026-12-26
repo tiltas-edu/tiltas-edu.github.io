@@ -1,0 +1,58 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "parts-of-speech",
+  "group": "parts-of-speech",
+  "level": 2,
+  "lt": "Kuris žodis sakinyje yra prieveiksmis? Vėžlys lėtai ropoja per žolę.",
+  "translation": {
+    "ru": "Какое слово в предложении — наречие? Черепаха медленно ползёт по траве.",
+    "en": "Which word in the sentence is an adverb? The tortoise crawls slowly through the grass."
+  },
+  "choices": [
+    "Vėžlys",
+    "lėtai",
+    "ropoja",
+    "žolę"
+  ],
+  "check": [
+    "lėtai"
+  ],
+  "answer": "lėtai",
+  "steps": {
+    "ru": [
+      "Prieveiksmis отвечает на вопрос «kaip?» (как?).",
+      "Ropoja kaip? — lėtai (медленно)."
+    ],
+    "en": [
+      "Prieveiksmis answers \"kaip?\" (how?).",
+      "Ropoja kaip? lėtai (slowly)."
+    ]
+  },
+  "keywords": [
+    "prieveiksmis"
+  ],
+  "mistakes": [
+    {
+      "value": "ropoja",
+      "hint": {
+        "ru": "«Ropoja» (ползёт) — само действие, veiksmažodis. А как она ползёт?",
+        "en": "\"Ropoja\" (crawls) is the action itself, veiksmažodis. And how does it crawl?"
+      }
+    },
+    {
+      "value": "Vėžlys",
+      "hint": {
+        "ru": "«Vėžlys» (черепаха) — kas? Это daiktavardis.",
+        "en": "\"Vėžlys\" (tortoise) is kas? That is daiktavardis."
+      }
+    },
+    {
+      "value": "žolę",
+      "hint": {
+        "ru": "«Žolę» — от žolė (трава), это предмет: daiktavardis.",
+        "en": "\"Žolę\" comes from žolė (grass), a thing: daiktavardis."
+      }
+    }
+  ]
+}

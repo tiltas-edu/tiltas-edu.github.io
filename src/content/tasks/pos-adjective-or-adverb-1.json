@@ -1,0 +1,64 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "parts-of-speech",
+  "group": "parts-of-speech",
+  "level": 2,
+  "lt": "Pasirink tinkamą žodį. Traukinys važiuoja labai …",
+  "translation": {
+    "ru": "Выбери подходящее слово. Поезд едет очень …",
+    "en": "Pick the right word. The train goes very …"
+  },
+  "choices": [
+    "greitas",
+    "greitai",
+    "greitis"
+  ],
+  "choiceNotes": {
+    "greitas": {
+      "ru": "быстрый",
+      "en": "fast (a fast train)"
+    },
+    "greitai": {
+      "ru": "быстро",
+      "en": "fast (to go fast)"
+    },
+    "greitis": {
+      "ru": "скорость",
+      "en": "speed"
+    }
+  },
+  "check": [
+    "greitai"
+  ],
+  "answer": "greitai",
+  "steps": {
+    "ru": [
+      "Спроси от глагола: važiuoja kaip? (едет как?).",
+      "Kaip? — greitai (быстро). Это prieveiksmis, часто кончается на -ai."
+    ],
+    "en": [
+      "Ask from the verb: važiuoja kaip? (goes how?).",
+      "Kaip? greitai. That is prieveiksmis, it often ends in -ai."
+    ]
+  },
+  "keywords": [
+    "tinkamą"
+  ],
+  "mistakes": [
+    {
+      "value": "greitas",
+      "hint": {
+        "ru": "«Greitas» (быстрый) отвечает на «koks?»: greitas traukinys. Здесь вопрос «važiuoja kaip?».",
+        "en": "\"Greitas\" answers \"koks?\": greitas traukinys (a fast train). Here the question is \"važiuoja kaip?\"."
+      }
+    },
+    {
+      "value": "greitis",
+      "hint": {
+        "ru": "«Greitis» (скорость) — предмет разговора, kas? Здесь нужно слово на вопрос «kaip?».",
+        "en": "\"Greitis\" (speed) answers kas? Here you need a word for \"kaip?\"."
+      }
+    }
+  ]
+}

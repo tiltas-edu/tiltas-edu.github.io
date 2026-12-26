@@ -1,0 +1,73 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "parts-of-speech",
+  "group": "parts-of-speech",
+  "level": 1,
+  "lt": "Sujunk kalbos dalį su jos klausimu.",
+  "translation": {
+    "ru": "Соедини часть речи с её вопросом.",
+    "en": "Link each part of speech to its question."
+  },
+  "pairs": [
+    {
+      "lt": "daiktavardis",
+      "to": "kas?"
+    },
+    {
+      "lt": "būdvardis",
+      "to": "koks?"
+    },
+    {
+      "lt": "veiksmažodis",
+      "to": "ką veikia?"
+    },
+    {
+      "lt": "prieveiksmis",
+      "to": "kaip?"
+    }
+  ],
+  "check": [],
+  "answer": "daiktavardis → kas?; būdvardis → koks?; veiksmažodis → ką veikia?; prieveiksmis → kaip?",
+  "steps": {
+    "ru": [
+      "Daiktavardis называет предмет: kas? (кто? что?).",
+      "Būdvardis говорит, какой он: koks?",
+      "Veiksmažodis — действие: ką veikia? (что делает?).",
+      "Prieveiksmis — как это делают: kaip?"
+    ],
+    "en": [
+      "Daiktavardis names a thing: kas? (who? what?).",
+      "Būdvardis says what it is like: koks?",
+      "Veiksmažodis is an action: ką veikia? (what does it do?).",
+      "Prieveiksmis says how it is done: kaip?"
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "klausimu"
+  ],
+  "mistakes": [
+    {
+      "value": "prieveiksmis → ką veikia?",
+      "hint": {
+        "ru": "В слове prieveiksmis есть «veiksm», но это не само действие, а как его делают: kaip?",
+        "en": "The word prieveiksmis has \"veiksm\" in it, but it is not the action itself: it says how it is done, kaip?"
+      }
+    },
+    {
+      "value": "būdvardis → kas?",
+      "hint": {
+        "ru": "«Kas?» спрашивает про предмет. Būdvardis говорит, какой он: koks?",
+        "en": "\"Kas?\" asks about a thing. Būdvardis says what it is like: koks?"
+      }
+    },
+    {
+      "value": "daiktavardis → koks?",
+      "hint": {
+        "ru": "Daiktavardis начинается с daiktas (предмет). Про предмет спрашивают «kas?».",
+        "en": "Daiktavardis starts with daiktas (thing). About a thing we ask \"kas?\"."
+      }
+    }
+  ]
+}

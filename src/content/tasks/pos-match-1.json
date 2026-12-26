@@ -1,0 +1,75 @@
+{
+  "subject": "lithuanian",
+  "grade": 4,
+  "topic": "parts-of-speech",
+  "group": "parts-of-speech",
+  "level": 1,
+  "lt": "Sujunk žodį su jo kalbos dalimi.",
+  "translation": {
+    "ru": "Соедини слово с его частью речи.",
+    "en": "Link each word to its part of speech."
+  },
+  "pairs": [
+    {
+      "lt": "namas",
+      "to": "daiktavardis"
+    },
+    {
+      "lt": "gražus",
+      "to": "būdvardis"
+    },
+    {
+      "lt": "bėga",
+      "to": "veiksmažodis"
+    },
+    {
+      "lt": "penki",
+      "to": "skaitvardis"
+    }
+  ],
+  "check": [],
+  "answer": "namas → daiktavardis; gražus → būdvardis; bėga → veiksmažodis; penki → skaitvardis",
+  "steps": {
+    "ru": [
+      "Задай вопрос к каждому слову.",
+      "Kas? — namas (дом): daiktavardis.",
+      "Koks? — gražus (красивый): būdvardis.",
+      "Ką veikia? — bėga (бежит): veiksmažodis.",
+      "Kiek? — penki (пять): skaitvardis."
+    ],
+    "en": [
+      "Ask a question to each word.",
+      "Kas? namas (house): daiktavardis.",
+      "Koks? gražus (beautiful): būdvardis.",
+      "Ką veikia? bėga (runs): veiksmažodis.",
+      "Kiek? penki (five): skaitvardis."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "kalbos dalimi"
+  ],
+  "mistakes": [
+    {
+      "value": "gražus → daiktavardis",
+      "hint": {
+        "ru": "«Gražus» (красивый) — не предмет, а какой он. Koks? — būdvardis.",
+        "en": "\"Gražus\" (beautiful) is not a thing but what it is like. Koks? is būdvardis."
+      }
+    },
+    {
+      "value": "namas → būdvardis",
+      "hint": {
+        "ru": "«Namas» (дом) — предмет. Kas? — daiktavardis.",
+        "en": "\"Namas\" (house) is a thing. Kas? is daiktavardis."
+      }
+    },
+    {
+      "value": "penki → būdvardis",
+      "hint": {
+        "ru": "«Penki» (пять) отвечает на «kiek?» (сколько?). Это skaitvardis.",
+        "en": "\"Penki\" (five) answers \"kiek?\" (how many?). That is skaitvardis."
+      }
+    }
+  ]
+}
