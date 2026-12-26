@@ -118,16 +118,16 @@
     ],
     "means": [
       {
-        "ru": "сколько места внутри: 6 · 4 = 24 cm²",
+        "ru": "сколько места внутри: 6 · 4 = 24 см²",
         "en": "the space inside: 6 · 4 = 24 cm²"
       },
       {
-        "ru": "длину всех сторон: 6 + 4 + 6 + 4 = 20 cm",
+        "ru": "длину всех сторон: 6 + 4 + 6 + 4 = 20 см",
         "en": "all the sides together: 6 + 4 + 6 + 4 = 20 cm"
       }
     ],
     "trap": {
-      "ru": "длину и ширину вместе: 6 + 4 = 10 cm",
+      "ru": "длину и ширину вместе: 6 + 4 = 10 см",
       "en": "length and width together: 6 + 4 = 10 cm"
     }
   },
@@ -167,15 +167,15 @@
   {
     "id": "each-together",
     "topic": "word-problems",
-    "lt": "Trys draugai surinko {po|kartu} 6 kaštonus. Kiek kaštonų jie surinko iš viso?",
+    "lt": "Trys kamuoliukai kainuoja {po|kartu} 6 Eur. Kiek eurų kainuoja 5 tokie kamuoliukai?",
     "tr": {
-      "ru": "Трое друзей собрали {по|вместе} 6 каштанов. Сколько всего каштанов они собрали?",
-      "en": "Three friends collected 6 chestnuts {each|together}. How many chestnuts did they collect in all?"
+      "ru": "Три мячика стоят {по|вместе} 6 евро. Сколько евро стоят 5 таких мячиков?",
+      "en": "Three balls cost 6 euros {each|together}. How many euros do 5 such balls cost?"
     },
     "gloss": [
       {
-        "ru": "по столько каждый",
-        "en": "so many each"
+        "ru": "по столько за каждый",
+        "en": "so much for each"
       },
       {
         "ru": "вместе",
@@ -184,17 +184,17 @@
     ],
     "means": [
       {
-        "ru": "6 у каждого, всего 3 · 6 = 18",
-        "en": "6 for each, in all 3 · 6 = 18"
+        "ru": "6 евро за каждый: 5 · 6 = 30",
+        "en": "6 euros for each: 5 · 6 = 30"
       },
       {
-        "ru": "6 на всех, больше считать не надо",
-        "en": "6 for everyone, nothing more to count"
+        "ru": "6 евро за все три: 6 : 3 = 2, потом 5 · 2 = 10",
+        "en": "6 euros for all three: 6 : 3 = 2, then 5 · 2 = 10"
       }
     ],
     "trap": {
-      "ru": "6 у каждого, всего 3 + 6 = 9",
-      "en": "6 for each, in all 3 + 6 = 9"
+      "ru": "сложить числа: 5 + 6 = 11",
+      "en": "add the numbers: 5 + 6 = 11"
     }
   },
   {
@@ -299,19 +299,19 @@
   {
     "id": "subject-predicate",
     "topic": "sentence",
-    "lt": "Rask sakinio {veiksnį|tarinį}: Katė miega.",
+    "lt": "Rask sakinio „Katė miega“ {veiksnį|tarinį}.",
     "tr": {
-      "ru": "Найди {подлежащее|сказуемое} в предложении: Кошка спит.",
-      "en": "Find the {subject|predicate} of the sentence: The cat is sleeping."
+      "ru": "Найди {подлежащее|сказуемое} в предложении «Кошка спит».",
+      "en": "Find the {subject|predicate} of the sentence \"The cat is sleeping\"."
     },
     "gloss": [
       {
-        "ru": "подлежащее: кто это делает",
-        "en": "subject: who does it"
+        "ru": "подлежащее: кто это делает (kas?)",
+        "en": "subject: who does it (kas?)"
       },
       {
-        "ru": "сказуемое: что он делает",
-        "en": "predicate: what they do"
+        "ru": "сказуемое: что он делает (ką veikia?)",
+        "en": "predicate: what they do (ką veikia?)"
       }
     ],
     "means": [
@@ -382,26 +382,26 @@
     ],
     "means": [
       {
-        "ru": "сторона уже известна: 8 · 8 = 64 cm²",
+        "ru": "сторона уже известна: 8 · 8 = 64 см²",
         "en": "the side is given: 8 · 8 = 64 cm²"
       },
       {
-        "ru": "сначала найти сторону: 8 : 4 = 2, потом 2 · 2 = 4 cm²",
+        "ru": "сначала найти сторону: 8 : 4 = 2, потом 2 · 2 = 4 см²",
         "en": "find the side first: 8 : 4 = 2, then 2 · 2 = 4 cm²"
       }
     ],
     "trap": {
-      "ru": "сложить все стороны: 8 · 4 = 32 cm",
+      "ru": "сложить все стороны: 8 · 4 = 32 см",
       "en": "add up the sides: 8 · 4 = 32 cm"
     }
   },
   {
     "id": "tomorrow-after",
     "topic": "word-problems",
-    "lt": "Šiandien trečiadienis. {Rytoj|Poryt} bus plaukimo varžybos. Kurią dieną vyks varžybos?",
+    "lt": "Šiandien trečiadienis. {Rytoj|Poryt} bus plaukimo varžybos. Kurią savaitės dieną vyks varžybos?",
     "tr": {
-      "ru": "Сегодня среда. {Завтра|Послезавтра} будут соревнования по плаванию. В какой день пройдут соревнования?",
-      "en": "Today is Wednesday. The swimming contest is {tomorrow|the day after tomorrow}. On which day is the contest?"
+      "ru": "Сегодня среда. {Завтра|Послезавтра} будут соревнования по плаванию. В какой день недели пройдут соревнования?",
+      "en": "Today is Wednesday. The swimming contest is {tomorrow|the day after tomorrow}. On which day of the week is the contest?"
     },
     "gloss": [
       {
@@ -415,8 +415,8 @@
     ],
     "means": [
       {
-        "ru": "через один день: ketvirtadienį",
-        "en": "in one day: ketvirtadienį (Thursday)"
+        "ru": "на следующий день: ketvirtadienį",
+        "en": "the next day: ketvirtadienį (Thursday)"
       },
       {
         "ru": "через два дня: penktadienį",
@@ -464,10 +464,10 @@
   {
     "id": "now-then",
     "topic": "verb-tenses",
-    "lt": "Kuriuo laiku parašytas veiksmažodis? Šuo {peršoka|peršoko} griovį.",
+    "lt": "Šuo {peršoka|peršoko} griovį. Kuriuo laiku pavartotas veiksmažodis?",
     "tr": {
-      "ru": "В каком времени стоит глагол? Собака {перепрыгивает|перепрыгнула} канаву.",
-      "en": "Which tense is the verb in? The dog {jumps|jumped} over a ditch."
+      "ru": "Собака {перепрыгивает|перепрыгнула} канаву. В каком времени стоит глагол?",
+      "en": "The dog {jumps|jumped} over a ditch. Which tense is the verb in?"
     },
     "gloss": [
       {
