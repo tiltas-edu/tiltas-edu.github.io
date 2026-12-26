@@ -15,7 +15,7 @@ interface Props {
   accepted: string[];
   /** Typical wrong answers with a hint in the page language. */
   mistakes?: { value: string; hint: string }[];
-  labels: { yourAnswer: string; check: string; correct: string; wrong: string; tryAgain: string; recheckNote: string; fixed: string; pairsHint: string; options: string; pairRight: string; pairWrong: string };
+  labels: { yourAnswer: string; check: string; correct: string; wrong: string; tryAgain: string; recheckNote: string; fixed: string; pairsHint: string; options: string; pairRight: string; pairWrong: string; hint: string; hintOf: string; solution: string };
   unit?: string;
   /** Answer options (Lithuanian). Without them the child types a number. */
   choices?: string[];
@@ -44,6 +44,21 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
   const lastWrong = useRef<string | null>(null);
   // The translation of the task was opened on this visit: no "read it yourself" mark then.
   const translated = useRef(false);
+
+  // Which hint comes next (Hints says so); null when there is none left.
+  const [left, setLeft] = useState<{ next: 'hint' | 'solution' | null; n: number; total: number } | null>(null);
+  const result = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ taskId: string; next: 'hint' | 'solution' | null; n: number; total: number }>).detail;
+      if (d.taskId === taskId) setLeft(d);
+    };
+    window.addEventListener('tiltas:hint-left', on);
+    window.dispatchEvent(new Event('tiltas:hint-ask'));
+    return () => window.removeEventListener('tiltas:hint-left', on);
+  }, [taskId]);
+  // On a phone the result may open behind the buttons at the bottom.
+  useEffect(() => { if (state !== 'idle') result.current?.scrollIntoView({ block: 'nearest' }); }, [state, hint]);
 
   useEffect(() => {
     const on = (e: Event) => { if ((e as CustomEvent<{ taskId: string }>).detail.taskId === taskId) helped.current = true; };
@@ -138,9 +153,8 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
           />
         </label>}
         {unit && <strong>{unit}</strong>}
-        <button className="btn" type="submit" disabled={pairs ? !full : !value}><Icon name="check" /> {labels.check}</button>
       </div>
-      <div aria-live="polite">
+      <div aria-live="polite" ref={result} className="task-result">
         {state === 'ok' && (
           <p className="callout callout--ok pop">
             <Icon name="check" /> <strong>{labels.correct}</strong>
@@ -148,11 +162,22 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
             {after?.state === 'recheck' && <> {labels.recheckNote}</>}
           </p>
         )}
-        {state === 'ok' && onward && <p className="row"><a className="btn" href={onward.href}>{onward.label}</a></p>}
         {state === 'bad' && hint && (
           <p className="callout callout--hint"><Icon name="bulb" /> {hint} {labels.tryAgain}</p>
         )}
         {state === 'bad' && !hint && <p className="callout callout--bad"><Icon name="x" /> {labels.wrong}</p>}
+      </div>
+      {/* On phones this row is fixed at the bottom, under the thumb. */}
+      <div className="task-actions">
+        {left?.next && (
+          <button type="button" className="btn btn--soft" aria-label={`${left.next === 'solution' ? labels.solution : labels.hint} (${labels.hintOf.replace('{n}', String(left.n)).replace('{total}', String(left.total))})`}
+            onClick={() => window.dispatchEvent(new CustomEvent('tiltas:hint-open', { detail: { taskId } }))}>
+            <Icon name="bulb" /> {left.next === 'solution' ? labels.solution : labels.hint}
+          </button>
+        )}
+        {state === 'ok' && onward
+          ? <a className="btn" href={onward.href}>{onward.label}</a>
+          : <button className="btn" type="submit" disabled={pairs ? !full : !value}><Icon name="check" /> {labels.check}</button>}
       </div>
     </form>
   );

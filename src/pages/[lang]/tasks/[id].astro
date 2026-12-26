@@ -15,6 +15,8 @@ import checkedWords from '../../../data/task-words.json';
 import taskSaid from '../../../data/task-said.json';
 import { taskAudio } from '../../../lib/speech';
 import TapText from '../../../components/TapText';
+import TaskBar from '../../../components/TaskBar.astro';
+import Understand from '../../../components/Understand';
 
 export async function getStaticPaths() {
   const tasks = await getCollection('tasks');
@@ -84,9 +86,9 @@ const pages = {
 const see = d.see.map((href) => ({ href, title: pages[href][0], lead: pages[href][1] }));
 const unit = d.choices || d.pairs || !/^\d/.test(d.answer) ? undefined : d.answer.replace(/^[\d\s.,]+/, '') || undefined;
 ---
-<Layout lang={lang} title={`${groupTitle} · ${place}`}>
-  <p><a href={`${base}/${lang}/${d.subject}/`}>← {tr[d.subject as Subject]}</a></p>
-  <h1>{groupTitle} <span class="h1-sub">{place}</span></h1>
+<Layout lang={lang} title={`${groupTitle} · ${place}`} focus>
+  <TaskBar back={{ href: `${base}/${lang}/${d.subject}/`, label: tr[d.subject as Subject] }} ids={inGroup.map((x) => x.id)} now={entry.id} place={place} />
+  <h1 class="task-h1">{groupTitle} <span class="h1-sub">{place}</span></h1>
 
   <TapText client:load tokens={tap.tokens} entries={tap.entries} say={taskAudio(d.lt, said[entry.id])} lang={lang} total={frequency.tasks} myWordsHref={`${base}/${lang}/my-words/`}
     labels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close, listen: tr.listen, listenTask: tr.listenTask, stop: tr.stop }} />
@@ -98,24 +100,44 @@ const unit = d.choices || d.pairs || !/^\d/.test(d.answer) ? undefined : d.answe
     <p class="note">{tr.translationNote}</p>
   </details>
 
-  <!-- The answer right under the task: it is what the page is for. Words and hints help below it. -->
-  <h2 id="answer-h">{tr.yourAnswer}</h2>
+  <!-- First understand the question, then answer it. The two steps show one at a time: data-flow is "what", "answer"
+       or "known" (solved before: straight to the answer). Without JavaScript both are open. -->
+  <div class="flow" data-flow="">
+  {d.asked && (
+    <div class="understand">
+      <ol class="flow__steps"><li>{tr.stepUnderstand}</li><li>{tr.stepAnswer}</li></ol>
+      <Understand client:load taskId={entry.id} what={d.asked.what[lang]} traps={d.asked.traps.map((p) => ({ text: p[lang], hint: p.hint[lang] }))}
+        labels={{ ask: tr.askedWhat, found: tr.explainWhat, skip: tr.stepSkip, options: tr.options }} />
+    </div>
+  )}
+  <div class="flow__answer">
+  <h2 id="answer-h" tabindex="-1">{tr.yourAnswer}</h2>
   <TaskCheck client:load taskId={entry.id} lang={lang} labelledBy="answer-h" accepted={d.check} unit={unit} choices={d.choices} notes={notes} pairs={d.pairs} next={onward}
     mistakes={d.mistakes.map((m) => ({ value: m.value, hint: m.hint[lang] }))}
-    labels={{ yourAnswer: tr.yourAnswer, check: tr.check, correct: tr.correct, wrong: tr.wrong, tryAgain: tr.tryAgain, recheckNote: tr.recheckNote, fixed: tr.fixed, pairsHint: tr.pairsHint, options: tr.options, pairRight: tr.pairRight, pairWrong: tr.pairWrong }} />
+    labels={{ yourAnswer: tr.yourAnswer, check: tr.check, correct: tr.correct, wrong: tr.wrong, tryAgain: tr.tryAgain, recheckNote: tr.recheckNote, fixed: tr.fixed, pairsHint: tr.pairsHint, options: tr.options, pairRight: tr.pairRight, pairWrong: tr.pairWrong, hint: tr.hint, hintOf: tr.hintOf, solution: tr.solution }} />
 
   <Hints client:load taskId={entry.id} lang={lang} scheme={d.scheme as Scheme | undefined} steps={d.steps[lang]} answer={d.answer}
-    labels={{ hint: tr.hint, hintOf: tr.hintOf, scheme: tr.scheme, firstStep: tr.firstStep, solution: tr.solution, showSolution: tr.showSolution, answer: tr.answer }} />
+    labels={{ scheme: tr.scheme, firstStep: tr.firstStep, solution: tr.solution, answer: tr.answer }} />
+  </div>
+  </div>
+  <script is:inline define:vars={{ taskId: entry.id, asked: !!d.asked }}>
+    // Before the first paint: a task not solved yet starts with "what is asked".
+    (function () {
+      var solved = false;
+      try { solved = JSON.parse(localStorage.getItem('tiltas:log:' + taskId) || '{}').state === 'solved' || !!localStorage.getItem('tiltas:solved:' + taskId); } catch (e) {}
+      document.querySelector('[data-flow]').setAttribute('data-flow', !asked ? 'answer' : solved ? 'known' : 'what');
+    })();
+  </script>
 
   {words.length > 0 && (
-    <>
-      <h2>{tr.words}</h2>
+    <details class="reveal">
+      <summary>{tr.words} ({words.length})</summary>
       <table class="terms">
         <tbody>
           {words.map((w) => (<tr><td><span class="said"><SpeakButton word={w.lt} label={tr.listen} /><strong lang="lt">{w.lt}</strong></span></td><td>{w[lang]}</td></tr>))}
         </tbody>
       </table>
-    </>
+    </details>
   )}
 
   {often.length > 0 && (

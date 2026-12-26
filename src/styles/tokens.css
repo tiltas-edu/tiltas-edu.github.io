@@ -24,6 +24,7 @@
   --c-on-brand: #ffffff;
   --c-accent: #ffc3ad; /* peach highlight */
   --c-on-accent: #24303a;
+  --c-plank: #a5652f; /* planks of the bridge: tasks done */
   --c-success: #2a7548;
   --c-success-bg: #e2f4e9;
   --c-error: #ad3d36;
@@ -108,6 +109,7 @@
     --c-line: #3c4550;
     --c-brand: #93d8c6;
     --c-on-brand: #1b1f24;
+    --c-plank: #dc9a5c;
     --c-success: #94e2b2;
     --c-success-bg: #1d3a2a;
     --c-error: #ffa79f;

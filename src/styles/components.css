@@ -661,3 +661,51 @@ mark .tap-word { text-decoration-color: currentColor; }
 .oneword__lt { font-weight: 700; }
 .explain__ask { font-weight: 800; padding-left: 1.2em; }
 .explain__says { margin: 0 0 var(--s-4); padding: var(--s-4) var(--s-5); background: var(--c-accent); color: var(--c-on-accent); border-radius: var(--radius); font-weight: 800; }
+
+/* ---- Task page: planks, two steps, buttons under the thumb ------------------------ */
+.task-bar { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-4); }
+.task-bar__back { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap); font-weight: 800; }
+.planks { display: flex; flex: 1; gap: 3px; max-width: 30rem; }
+.plank { flex: 1; height: var(--s-4); border: 2px solid var(--c-muted); border-radius: 5px; }
+.plank--laid { background: var(--c-plank); border-color: var(--c-plank); }
+.plank--now { border-color: var(--c-brand); box-shadow: 0 0 0 2px var(--c-bg), 0 0 0 4px var(--c-brand); }
+.task-h1 { font-size: var(--fs-base); }
+.task-h1 .h1-sub { display: inline; font-size: var(--fs-small); }
+.task-h1 .h1-sub::before { content: '· '; }
+
+.flow__steps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); max-width: 30rem; margin: 0 0 var(--s-4); padding: 0; font-size: var(--fs-small); font-weight: 800; color: var(--c-muted); }
+.flow__steps li { border-top: 5px solid var(--c-line); padding-top: var(--s-1); }
+[data-flow='what'] .flow__steps li:first-child, [data-flow='answer'] .flow__steps li:last-child { border-color: var(--c-brand); color: var(--c-brand); }
+[data-flow='what'] .flow__answer, [data-flow='known'] .understand { display: none; }
+[data-flow='answer'] .understand > :not(ol):has(h2) { display: none; }
+#answer-h:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+.link-btn { min-height: var(--tap); padding: 0; border: 0; background: none; color: var(--c-brand); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+.task-result > .callout { margin-block: var(--s-3) 0; }
+.task-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); }
+.task-actions .btn { justify-content: center; text-align: center; }
+@media (max-width: 820px) {
+  /* The header stays in the page (it announces new medals), but takes no room. */
+  .is-focus .site-header { position: static; border: 0; transform: none; }
+  .is-focus .site-header .wrap { padding-block: 0; }
+  .is-focus .site-header :is(.logo, .nav, .seg, .medal-pill) { display: none; }
+  .is-focus { --footer-stick: calc(var(--tap) + 2 * var(--s-3) + var(--chunk)); padding-bottom: var(--footer-stick); }
+  .is-focus main.wrap { padding-top: 0; }
+  .task-bar { position: sticky; top: 0; z-index: 7; margin: 0 calc(-1 * var(--s-4)) var(--s-3); padding: 0 var(--s-4); background: var(--c-bg); }
+  .task-bar__back { min-width: var(--tap); justify-content: center; margin-left: calc(-1 * var(--s-3)); }
+  .task-bar__back span { display: none; }
+  .task-actions {
+    position: fixed; inset: auto 0 0; z-index: 9; margin: 0; flex-wrap: nowrap;
+    padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom)); background: var(--c-surface); border-top: var(--border-w) solid var(--c-line);
+  }
+  .task-actions { gap: var(--s-2); }
+  .task-actions .btn { flex: none; padding-inline: var(--s-3); }
+  .task-actions .btn:last-child { flex: 1; min-width: 0; }
+  /* The question and its options should be in sight without scrolling. */
+  .is-focus .task-h1 { margin-bottom: var(--s-2); font-size: var(--fs-small); }
+  .is-focus .task-lt { margin-block: 0 var(--s-3); padding: var(--s-3) var(--s-4); line-height: 1.75; }
+  .is-focus .say-task { margin-block: 0 var(--s-2); }
+  .is-focus .tap-hint { margin-block: 0; }
+  .is-focus .reveal { margin-block: var(--s-1); }
+  .is-focus .flow h2 { margin-top: var(--s-2); }
+  .is-focus :is(.task-result, .flow__answer form, .hint-card, .callout, #answer-h) { scroll-margin-block: calc(var(--tap) + var(--s-3)) calc(var(--footer-stick) + var(--s-3)); }
+}

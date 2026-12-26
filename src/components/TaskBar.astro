@@ -1,0 +1,19 @@
+---
+// The top of a task page: back to the subject, and the tasks of the group as planks of a bridge ("tiltas").
+// A plank solved in this browser is laid; the one of this page is marked. On phones it stands in for the header.
+import Icon from './Icon.astro';
+interface Props { back: { href: string; label: string }; ids: string[]; now: string; place: string }
+const { back, ids, now, place } = Astro.props;
+---
+<div class="task-bar">
+  <a class="task-bar__back" href={back.href} aria-label={back.label}><Icon name="back" /><span>{back.label}</span></a>
+  <span class="planks" role="img" aria-label={place}>
+    {ids.map((id) => <span class:list={['plank', { 'plank--now': id === now }]} data-plank={id}></span>)}
+  </span>
+</div>
+<script>
+  import { load } from '../lib/progress';
+  const lay = () => document.querySelectorAll<HTMLElement>('[data-plank]').forEach((p) => p.classList.toggle('plank--laid', (load(p.dataset.plank!)?.state ?? 'review') !== 'review'));
+  lay();
+  window.addEventListener('tiltas:check', lay);
+</script>

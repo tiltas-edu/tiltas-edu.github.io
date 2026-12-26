@@ -8,8 +8,8 @@ import { BADGES, type BadgeId } from '../lib/achievements';
 import type { BadgeText } from '../components/MedalRail';
 import { PALETTES, DEFAULT_PALETTE } from '../lib/palettes';
 
-interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean; wide?: boolean }
-const { lang, title, description, noindex, wide } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean; wide?: boolean; /** A page for one thing (a task): on phones its own bar stands in for the header. */ focus?: boolean }
+const { lang, title, description, noindex, wide, focus } = Astro.props;
 const tr = t(lang);
 const path = Astro.url.pathname;
 const rest = path.slice(base.length).replace(/^\/(ru|en)\//, '');
@@ -56,7 +56,7 @@ const offline = import.meta.env.PROD;
       } catch (e) {}
     </script>
   </head>
-  <body>
+  <body class:list={{ 'is-focus': focus }}>
     <header class="site-header">
       <div class="wrap">
         <Logo href={`${base}/${lang}/`} />
