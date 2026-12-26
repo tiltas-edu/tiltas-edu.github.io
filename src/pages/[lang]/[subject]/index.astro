@@ -4,7 +4,6 @@ import { getCollection } from 'astro:content';
 import Icon from '../../../components/Icon.astro';
 import { languages, t, type Lang, base } from '../../../i18n/ui';
 import { subjects, groupKey, type Subject } from '../../../lib/subjects';
-import { excerpt } from '../../../lib/excerpt';
 import { visual } from '../../../i18n/visual';
 
 export function getStaticPaths() {
@@ -38,32 +37,20 @@ const groups = subjects[subject]
 <Layout lang={lang} title={tr[subject]}>
   <h1><Icon name={subject} /> {tr[subject]}</h1>
 
-  {pictures.length > 0 && (
-    <>
-      <h2>{v.section}</h2>
-      <p>{v.sectionLead}</p>
-      <div class="grid">
-        {pictures.map((x) => (
-          <a class="card" href={`${base}/${lang}/math/${x.href}/`}>
-            <strong>{x.title}</strong>
-            <div class="note">{x.lead}</div>
-          </a>
-        ))}
-      </div>
-    </>
-  )}
-
-  <h2>{tr.glossary}</h2>
-  <div class="grid">
-    {glossary.map((g) => (
-      <a class="card" href={`${base}/${lang}/glossary/${g.id}/`}>
-        <strong>{g.data.title[lang]}</strong>
-        <div class="note">{tr.wordsN.replace("{n}", String(g.data.terms.length))} · {tr.flashcards.toLowerCase()}</div>
-      </a>
+  <h2>{tr.bridgesTitle}</h2>
+  <p>{tr.bridgesLead}</p>
+  <ul class="spans-list">
+    {groups.map((g) => (
+      <li>
+        <a class="card" href={`${base}/${lang}/bridge/${g.id}/`}>
+          <strong>{g.title}</strong>
+          <span class="planks" aria-hidden="true">{g.tasks.map((x) => <span class="plank" data-task={x.id} data-group={g.id}></span>)}</span>
+          <span class="note" data-meter={g.id}>{tr.tasksN.replace('{n}', String(g.tasks.length))}</span>
+        </a>
+      </li>
     ))}
-  </div>
+  </ul>
 
-  <h2>{tr.tasks}</h2>
   {asked && (
     <a class="card" href={`${base}/${lang}/asked/`}>
       <strong><Icon name="tasks" /> {tr.askedTitle}</strong>
@@ -88,52 +75,49 @@ const groups = subjects[subject]
       <div class="note">{tr.gameListenLead}</div>
     </a>
   )}
-  <p><a href={`${base}/${lang}/review/`}><Icon name="bulb" /> {tr.myMistakes}</a></p>
-  {groups.map((g) => (
+
+  {pictures.length > 0 && (
     <>
-      <div class="group-head">
-        <h3>{g.title}</h3>
-        <span class="meter" data-meter={g.id} hidden>
-          <span class="meter__bar"><span class="meter__fill"></span></span>
-          <span class="meter__txt"></span>
-        </span>
-      </div>
+      <h2>{v.section}</h2>
+      <p>{v.sectionLead}</p>
       <div class="grid">
-        {g.tasks.map((x, i) => (
-          <a class="card" href={`${base}/${lang}/tasks/${x.id}/`} data-task={x.id} data-group={x.data.group}>
-            <strong>{tr.task} {i + 1}</strong>
-            <span class="badge badge--done" data-solved hidden><Icon name="check" /> {tr.solved}</span>
-            <span class="badge badge--review" data-review hidden><Icon name="bulb" /> {tr.review}</span>
-            <span class="badge badge--recheck" data-recheck hidden><Icon name="check" /> {tr.recheck}</span>
-            <div class="note">{x.data.grade} {tr.grade} · {tr.level} {x.data.level}</div>
-            <div lang="lt">{excerpt(x.data.lt)}</div>
+        {pictures.map((x) => (
+          <a class="card" href={`${base}/${lang}/math/${x.href}/`}>
+            <strong>{x.title}</strong>
+            <div class="note">{x.lead}</div>
           </a>
         ))}
       </div>
     </>
-  ))}
+  )}
+
+  <details class="reveal">
+  <summary>{tr.glossary} ({glossary.length})</summary>
+  <div class="grid">
+    {glossary.map((g) => (
+      <a class="card" href={`${base}/${lang}/glossary/${g.id}/`}>
+        <strong>{g.data.title[lang]}</strong>
+        <div class="note">{tr.wordsN.replace("{n}", String(g.data.terms.length))} · {tr.flashcards.toLowerCase()}</div>
+      </a>
+    ))}
+  </div>
+  </details>
+
   <span data-of={tr.solvedOf} hidden></span>
   <script>
-    import { count, loadAll } from '../../../lib/progress';
+    import { loadAll } from '../../../lib/progress';
+    import { plank } from '../../../lib/bridge';
 
-    // Marks each task by its state in this browser (set by TaskCheck) and fills the "3 of 6" meter of each group.
-    const cards = [...document.querySelectorAll<HTMLElement>('[data-task]')];
-    const items = cards.map((c) => ({ id: c.dataset.task!, subject: '', group: c.dataset.group! }));
-    const logs = loadAll(items.map((x) => x.id));
-    for (const c of cards) {
-      const st = logs[c.dataset.task!]?.state;
-      for (const k of ['solved', 'review', 'recheck']) c.querySelector<HTMLElement>(`[data-${k}]`)!.hidden = st !== k;
-    }
+    // Lays the planks solved in this browser and says how many there are.
+    const all = [...document.querySelectorAll<HTMLElement>('[data-task]')];
+    const logs = loadAll(all.map((c) => c.dataset.task!));
+    for (const p of all) p.classList.toggle('plank--laid', plank(logs[p.dataset.task!]) === 'laid');
     const of = document.querySelector<HTMLElement>('[data-of]')!.dataset.of!;
-    const byGroup = count(items, logs, 'group');
-    // Shown once something in the subject was tried, so a first visit stays clean.
-    const tried = byGroup.all.solved + byGroup.all.review + byGroup.all.recheck > 0;
     document.querySelectorAll<HTMLElement>('[data-meter]').forEach((m) => {
-      const c = byGroup[m.dataset.meter!];
-      if (!c || !tried) return;
-      m.querySelector<HTMLElement>('.meter__fill')!.style.width = `${(100 * c.solved) / c.total}%`;
-      m.querySelector('.meter__txt')!.textContent = of.replace('{n}', String(c.solved)).replace('{total}', String(c.total));
-      m.hidden = false;
+      const mine = all.filter((p) => p.dataset.group === m.dataset.meter);
+      const laid = mine.filter((p) => p.classList.contains('plank--laid')).length;
+      // A bridge not started yet only says how long it is.
+      if (laid) m.textContent = of.replace('{n}', String(laid)).replace('{total}', String(mine.length));
     });
   </script>
 </Layout>

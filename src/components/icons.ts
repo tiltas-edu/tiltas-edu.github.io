@@ -16,6 +16,8 @@ export const icons = {
   sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
+  bridge: '<path d="M2 18h20M4 18v-4a8 8 0 0 1 16 0v4M9 18v-7M15 18v-7"/>',
+  me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   flip: '<path d="M4 9a8 8 0 0 1 14-3l2 2"/><path d="M20 4v4h-4"/><path d="M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M4 20v-4h4"/>',
   bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',

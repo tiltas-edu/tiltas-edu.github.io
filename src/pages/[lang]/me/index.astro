@@ -1,0 +1,30 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
+import { languages, t, type Lang, base } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+// Each place says what it is for, so the child does not have to guess.
+const places = [
+  { href: 'review', icon: 'bulb', title: tr.myMistakes, lead: tr.practiceMistakes },
+  { href: 'my-words', icon: 'book', title: tr.myWords, lead: tr.practiceWords },
+  { href: 'achievements', icon: 'medal', title: tr.achievements, lead: tr.practiceMedals },
+  { href: 'transfer', icon: 'devices', title: tr.transferTitle, lead: tr.practiceTransfer },
+  { href: 'links', icon: 'link', title: tr.linksTitle, lead: tr.practiceLinks },
+] as const;
+---
+<Layout lang={lang} title={tr.navMe}>
+  <h1>{tr.navMe}</h1>
+  <div class="grid">
+    {places.map((x) => (
+      <a class="card" href={`${base}/${lang}/${x.href}/`}>
+        <strong><Icon name={x.icon} /> {x.title}</strong>
+        <div class="note">{x.lead}</div>
+      </a>
+    ))}
+  </div>
+</Layout>

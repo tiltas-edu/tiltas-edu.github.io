@@ -87,7 +87,7 @@ const see = d.see.map((href) => ({ href, title: pages[href][0], lead: pages[href
 const unit = d.choices || d.pairs || !/^\d/.test(d.answer) ? undefined : d.answer.replace(/^[\d\s.,]+/, '') || undefined;
 ---
 <Layout lang={lang} title={`${groupTitle} · ${place}`} focus>
-  <TaskBar back={{ href: `${base}/${lang}/${d.subject}/`, label: tr[d.subject as Subject] }} ids={inGroup.map((x) => x.id)} now={entry.id} place={place} />
+  <TaskBar back={{ href: `${base}/${lang}/bridge/${d.group}/`, label: tr.bridgeAll }} ids={inGroup.map((x) => x.id)} now={entry.id} place={place} />
   <h1 class="task-h1">{groupTitle} <span class="h1-sub">{place}</span></h1>
 
   <TapText client:load tokens={tap.tokens} entries={tap.entries} say={taskAudio(d.lt, said[entry.id])} lang={lang} total={frequency.tasks} myWordsHref={`${base}/${lang}/my-words/`}

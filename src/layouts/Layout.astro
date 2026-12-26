@@ -22,6 +22,14 @@ const releasesUrl = 'https://github.com/tiltas-edu/tiltas-edu.github.io/releases
 const navSubjects = ['math', 'lithuanian', 'society', 'nature'] as const;
 const navSoon = ['physics'] as const;
 const subjectNow = section === 'asked' ? 'math' : navSubjects.find((id) => id === section);
+// Tabs at the bottom of a phone; a task page (`focus`) has its own buttons there.
+const tab = ['words', 'glossary'].includes(section) ? 'words' : section === 'games' ? 'games' : ['me', 'review', 'my-words', 'achievements', 'transfer', 'links'].includes(section) ? 'me' : 'home';
+const tabs = [
+  { id: 'home', href: '', icon: 'bridge', name: tr.navHome },
+  { id: 'words', href: 'words/', icon: 'book', name: tr.navWords },
+  { id: 'games', href: 'games/', icon: 'party', name: tr.games },
+  { id: 'me', href: 'me/', icon: 'me', name: tr.navMe },
+] as const;
 // The service worker (scripts/offline.mjs) exists only in the build, not in `astro dev`.
 const offline = import.meta.env.PROD;
 ---
@@ -61,7 +69,7 @@ const offline = import.meta.env.PROD;
       <div class="wrap">
         <Logo href={`${base}/${lang}/`} />
         <nav class="nav" aria-label={tr.navMain}>
-          <a class="nav-link" href={`${base}/${lang}/words/`} aria-current={['words', 'glossary', 'my-words'].includes(section) ? 'page' : undefined}><Icon name="book" />{tr.navWords}</a>
+          <a class="nav-link" href={`${base}/${lang}/words/`} aria-current={tab === 'words' ? 'page' : undefined}><Icon name="book" />{tr.navWords}</a>
           <details class="nav-menu" data-nav-menu>
             <summary class:list={['nav-link', { 'is-current': subjectNow }]}><Icon name="tasks" />{tr.subjects}<span class="nav-menu__chev" aria-hidden="true"></span></summary>
             <ul class="nav-menu__list">
@@ -74,12 +82,12 @@ const offline = import.meta.env.PROD;
             </ul>
           </details>
           <a class="nav-link" href={`${base}/${lang}/games/`} aria-current={section === 'games' ? 'page' : undefined}><Icon name="party" />{tr.games}</a>
-          <a class="nav-link" href={`${base}/${lang}/links/`} aria-current={section === 'links' ? 'page' : undefined}><Icon name="link" />{tr.links}</a>
+          <a class="nav-link" href={`${base}/${lang}/me/`} aria-current={tab === 'me' ? 'page' : undefined}><Icon name="me" />{tr.navMe}</a>
         </nav>
         <div class="prefs">
           <MedalRail client:idle base={base} lang={lang} href={`${base}/${lang}/achievements/`} rail={section !== 'achievements'} names={medalNames}
             labels={{ medals: tr.medals, of: tr.medalsOf, newMedal: tr.newMedal, all: tr.allMedals, close: tr.close }} />
-          <span class="seg" role="group" aria-label={tr.sizeLabel}>
+          <span class="seg header-size" role="group" aria-label={tr.sizeLabel}>
             <span class="seg__cap" aria-hidden="true">{tr.sizeLabel}</span>
             <button type="button" data-band-btn="junior" aria-pressed="true" aria-label={tr.sizeBig} title={tr.sizeBig}><span class="size-a size-a--big" aria-hidden="true">A</span></button>
             <button type="button" data-band-btn="senior" aria-pressed="false" aria-label={tr.sizeSmall} title={tr.sizeSmall}><span class="size-a" aria-hidden="true">A</span></button>
@@ -99,6 +107,12 @@ const offline = import.meta.env.PROD;
       <div class="wrap footer-row">
         <span class="footer-about"><span class="footer-about__txt">{tr.footer}</span> <a href={tr.licenseUrl} rel="license">{tr.contentLicense}</a> · <a href={releasesUrl} title={tr.whatsNew} data-version>{tr.whatsNew}</a></span>
         <span class="offline-ready" data-offline-ready hidden title={tr.offlineReady}><Icon name="download" /> <span class="offline-ready__txt">{tr.offlineReady}</span></span>
+        <!-- On phones the size switch is here: the header keeps one line. -->
+        <span class="seg footer-size" role="group" aria-label={tr.sizeLabel}>
+          <span class="seg__cap" aria-hidden="true">{tr.sizeLabel}</span>
+          <button type="button" data-band-btn="junior" aria-pressed="true" aria-label={tr.sizeBig}><span class="size-a size-a--big" aria-hidden="true">A</span></button>
+          <button type="button" data-band-btn="senior" aria-pressed="false" aria-label={tr.sizeSmall}><span class="size-a" aria-hidden="true">A</span></button>
+        </span>
         <span class="palette-pick">
           <span id="palette-label">{tr.paletteLabel}</span>
           <span class="seg" role="group" aria-labelledby="palette-label">
@@ -111,6 +125,11 @@ const offline = import.meta.env.PROD;
         </span>
       </div>
     </footer>
+    {!focus && (
+      <nav class="tabbar" aria-label={tr.navMain}>
+        {tabs.map((x) => <a href={`${base}/${lang}/${x.href}`} aria-current={tab === x.id ? 'page' : undefined}><Icon name={x.icon} /><span>{x.name}</span></a>)}
+      </nav>
+    )}
     <script is:inline>
       // Heights of the sticky header and footer as CSS variables: anchors and sticky blocks scroll clear of them.
       (function () {

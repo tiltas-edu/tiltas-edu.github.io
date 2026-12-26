@@ -1,0 +1,24 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Bridge from '../../../components/Bridge';
+import { languages, t, type Lang, base } from '../../../i18n/ui';
+import { groupIds, subjects, type Subject } from '../../../lib/subjects';
+import { bridgeTasks } from '../../../lib/bridge-tasks';
+
+export function getStaticPaths() {
+  return Object.keys(languages).flatMap((lang) => groupIds.map((group) => ({ params: { lang, group } })));
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+const tasks = (await bridgeTasks(lang)).filter((x) => x.group === Astro.params.group);
+const subject = tasks[0].subject as Subject;
+// The next bridge of the subject, for a child who is done with this one.
+const list: readonly string[] = subjects[subject];
+const next = (await bridgeTasks(lang)).find((x) => x.group === list[list.indexOf(tasks[0].group) + 1]);
+---
+<Layout lang={lang} title={tasks[0].groupTitle}>
+  <p><a href={`${base}/${lang}/${subject}/`}>← {tr[subject]}</a></p>
+  <h1>{tasks[0].groupTitle}</h1>
+  <Bridge client:load tasks={tasks} labels={{ start: tr.bridgeStart, again: tr.bridgeAgain, count: tr.bridgeCount, ready: tr.bridgeReady, all: tr.bridgeAll, laid: tr.solved, choose: tr.bridgeChoose }} />
+  {next && <p><a href={`${base}/${lang}/bridge/${next.group}/`}>{tr.bridgeNext}: {next.groupTitle} →</a></p>}
+</Layout>

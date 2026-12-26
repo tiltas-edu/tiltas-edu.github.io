@@ -24,7 +24,12 @@
   --c-on-brand: #ffffff;
   --c-accent: #ffc3ad; /* peach highlight */
   --c-on-accent: #24303a;
-  --c-plank: #a5652f; /* planks of the bridge: tasks done */
+  /* The bridge: planks (tasks done), water and banks. */
+  --c-plank: #9a5b28;
+  --c-on-plank: #ffffff;
+  --c-water: #c3e4ea;
+  --c-wave: #9fcfd8;
+  --c-bank: #b5dbb9;
   --c-success: #2a7548;
   --c-success-bg: #e2f4e9;
   --c-error: #ad3d36;
@@ -110,6 +115,10 @@
     --c-brand: #93d8c6;
     --c-on-brand: #1b1f24;
     --c-plank: #dc9a5c;
+    --c-on-plank: #1b1f24;
+    --c-water: #1f3a44;
+    --c-wave: #2f5562;
+    --c-bank: #2c4a36;
     --c-success: #94e2b2;
     --c-success-bg: #1d3a2a;
     --c-error: #ffa79f;

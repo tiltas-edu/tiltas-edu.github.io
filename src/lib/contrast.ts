@@ -25,6 +25,7 @@ const ROWS: [string, string, string][] = [
   ['Maths', 'on-subject', 'math'], ['Physics', 'on-subject', 'physics'], ['Science', 'on-subject', 'nature'],
   ['World studies', 'on-subject', 'society'], ['Lithuanian', 'on-subject', 'lithuanian'],
   ['LT chip', 'on-subject', 'lang-lt'], ['RU chip', 'on-subject', 'lang-ru'], ['EN chip', 'on-subject', 'lang-en'],
+  ['Plank', 'on-plank', 'plank'], ['Text on water', 'ink', 'water'], ['Text on a bank', 'ink', 'bank'],
   ['Success', 'success', 'surface'], ['Error', 'error', 'surface'],
 ];
 
