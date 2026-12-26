@@ -4,6 +4,8 @@ import { unitEntries } from './lookup';
 import { frequency } from './frequency';
 import taskWords from '../data/task-words.json';
 import taskSaid from '../data/task-said.json';
+import oneWord from '../data/one-word-pairs.json';
+import { wordsOf } from './oneword';
 import stress from '../../scripts/voice/stress.json';
 
 const glossaries = import.meta.glob<{ terms: { lt: string }[] }>('../content/glossary/*.json', { eager: true, import: 'default' });
@@ -14,6 +16,7 @@ const texts = tasks.flatMap((t) => spokenTask(t.lt, said[t.id]) ?? []);
 const all = [...new Set([
   ...texts,
   ...Object.values(glossaries).flatMap((g) => g.terms.map((t) => t.lt)),
+  ...oneWord.flatMap((p) => wordsOf(p.lt)),
   ...frequency.words.map((w) => w.lemma), ...taskWords.map((w) => w.lemma), ...unitEntries().map((u) => u.lemma),
 ])];
 

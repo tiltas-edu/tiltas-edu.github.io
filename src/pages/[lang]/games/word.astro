@@ -1,0 +1,43 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import OneWordGame, { type OneWordItem, type WordText } from '../../../components/OneWordGame';
+import { getCollection } from 'astro:content';
+import { languages, t, type Lang, base } from '../../../i18n/ui';
+import { frequency } from '../../../lib/frequency';
+import { tokenize } from '../../../lib/lookup';
+import { variant, wordsOf, type WordPair } from '../../../lib/oneword';
+import data from '../../../data/one-word-pairs.json';
+import checkedWords from '../../../data/task-words.json';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+
+const glossaries = await getCollection('glossary');
+const items: OneWordItem[] = (data as WordPair[]).map((p) => {
+  const terms = [p.topic, 'task-wording', 'small-words'].flatMap((id) => glossaries.find((g) => g.id === id)?.data.terms ?? []);
+  const text = (n: 0 | 1): WordText => {
+    const lt = variant(p.lt, n);
+    const word = wordsOf(p.lt)[n];
+    return {
+      word: word.toLowerCase(), gloss: p.gloss[n][lang], means: p.means[n][lang], translation: variant(p.tr[lang], n),
+      ...tokenize(lt, frequency.words, terms, [word], checkedWords),
+    };
+  };
+  return { id: p.id, lt: p.lt, trap: p.trap[lang], texts: [text(0), text(1)] };
+});
+---
+<Layout lang={lang} title={tr.gameWord} description={tr.gameWordLead}>
+  <p><a href={`${base}/${lang}/games/`}>← {tr.games}</a></p>
+  <h1>{tr.gameWord}</h1>
+  <p class="lead">{tr.gameWordLead}</p>
+  <OneWordGame client:only="react" items={items} lang={lang} total={frequency.tasks} myWordsHref={`${base}/${lang}/my-words/`}
+    tapLabels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close, listen: tr.listen, listenTask: tr.listenTask, stop: tr.stop }}
+    labels={{
+      of: tr.wordOf, first: tr.wordFirst, second: tr.wordSecond, find: tr.wordFind, same: tr.wordSame, means: tr.wordMeans, found: tr.wordFound,
+      other: tr.wordOther, look: tr.wordLook, correct: tr.correct, both: tr.wordBoth, next: tr.gameNext, done: tr.wordDone, doneLead: tr.wordDoneLead,
+      again: tr.askedAgain, options: tr.options, listen: tr.listen,
+    }} />
+</Layout>

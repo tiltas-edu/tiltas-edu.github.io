@@ -2,19 +2,14 @@
 import Layout from '../../../layouts/Layout.astro';
 import Icon from '../../../components/Icon.astro';
 import { languages, t, type Lang, base } from '../../../i18n/ui';
+import { gameList } from '../../../lib/games';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
 const tr = t(lang);
-const games = [
-  { href: 'listen', icon: 'sound', title: tr.gameListen, lead: tr.gameListenLead },
-  { href: 'spell', icon: 'book', title: tr.gameSpell, lead: tr.gameSpellLead },
-  { href: 'order', icon: 'math', title: tr.gameOrder, lead: tr.gameOrderLead },
-  { href: 'plot', icon: 'math', title: tr.gamePlot, lead: tr.gamePlotLead },
-  { href: 'explain', icon: 'family', title: tr.gameExplain, lead: tr.gameExplainLead },
-] as const;
+const games = gameList(tr);
 ---
 <Layout lang={lang} title={tr.games} description={tr.gamesLead}>
   <h1>{tr.games}</h1>

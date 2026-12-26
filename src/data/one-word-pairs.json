@@ -1,0 +1,497 @@
+[
+  {
+    "id": "more-less",
+    "topic": "word-problems",
+    "lt": "Jonas turi 12 lipdukų, o Ona turi 4 lipdukais {daugiau|mažiau}. Kiek lipdukų turi Ona?",
+    "tr": {
+      "ru": "У Йонаса 12 наклеек, а у Оны на 4 наклейки {больше|меньше}. Сколько наклеек у Оны?",
+      "en": "Jonas has 12 stickers, and Ona has 4 stickers {more|fewer}. How many stickers does Ona have?"
+    },
+    "gloss": [
+      {
+        "ru": "больше",
+        "en": "more"
+      },
+      {
+        "ru": "меньше",
+        "en": "less, fewer"
+      }
+    ],
+    "means": [
+      {
+        "ru": "прибавить: 12 + 4 = 16",
+        "en": "add: 12 + 4 = 16"
+      },
+      {
+        "ru": "вычесть: 12 − 4 = 8",
+        "en": "subtract: 12 − 4 = 8"
+      }
+    ],
+    "trap": {
+      "ru": "умножить: 12 · 4 = 48",
+      "en": "multiply: 12 · 4 = 48"
+    }
+  },
+  {
+    "id": "times-by",
+    "topic": "word-problems",
+    "lt": "Tėčio krepšyje yra 6 obuoliai, o mamos krepšyje – 3 {kartus|obuoliais} daugiau. Kiek obuolių yra mamos krepšyje?",
+    "tr": {
+      "ru": "В папиной сумке 6 яблок, а в маминой {в 3 раза|на 3 яблока} больше. Сколько яблок в маминой сумке?",
+      "en": "There are 6 apples in dad's bag, and {3 times as many|3 apples more} in mum's bag. How many apples are in mum's bag?"
+    },
+    "gloss": [
+      {
+        "ru": "раза («3 kartus» = в 3 раза)",
+        "en": "times (\"3 kartus\" = 3 times)"
+      },
+      {
+        "ru": "на столько яблок («3 obuoliais» = на 3 яблока)",
+        "en": "by so many apples (\"3 obuoliais\" = by 3 apples)"
+      }
+    ],
+    "means": [
+      {
+        "ru": "умножить: 6 · 3 = 18",
+        "en": "multiply: 6 · 3 = 18"
+      },
+      {
+        "ru": "прибавить: 6 + 3 = 9",
+        "en": "add: 6 + 3 = 9"
+      }
+    ],
+    "trap": {
+      "ru": "разделить: 6 : 3 = 2",
+      "en": "divide: 6 : 3 = 2"
+    }
+  },
+  {
+    "id": "cheaper-dearer",
+    "topic": "money",
+    "lt": "Kuprinė kainavo 40 Eur. Po savaitės ji {atpigo|pabrango} 10 Eur. Kiek eurų kuprinė kainuoja dabar?",
+    "tr": {
+      "ru": "Рюкзак стоил 40 евро. Через неделю он {подешевел|подорожал} на 10 евро. Сколько евро стоит рюкзак сейчас?",
+      "en": "A backpack cost 40 euros. A week later it became 10 euros {cheaper|dearer}. How many euros does the backpack cost now?"
+    },
+    "gloss": [
+      {
+        "ru": "подешевел",
+        "en": "became cheaper"
+      },
+      {
+        "ru": "подорожал",
+        "en": "became dearer"
+      }
+    ],
+    "means": [
+      {
+        "ru": "цена стала меньше: 40 − 10 = 30",
+        "en": "the price went down: 40 − 10 = 30"
+      },
+      {
+        "ru": "цена стала больше: 40 + 10 = 50",
+        "en": "the price went up: 40 + 10 = 50"
+      }
+    ],
+    "trap": {
+      "ru": "рюкзак теперь стоит 10 евро",
+      "en": "the backpack now costs 10 euros"
+    }
+  },
+  {
+    "id": "area-perimeter",
+    "topic": "area-perimeter",
+    "lt": "Stačiakampio ilgis 6 cm, o plotis 4 cm. Apskaičiuok stačiakampio {plotą|perimetrą}.",
+    "tr": {
+      "ru": "Длина прямоугольника 6 см, а ширина 4 см. Вычисли {площадь|периметр} прямоугольника.",
+      "en": "A rectangle is 6 cm long and 4 cm wide. Work out the {area|perimeter} of the rectangle."
+    },
+    "gloss": [
+      {
+        "ru": "площадь: сколько места внутри",
+        "en": "area: how much space is inside"
+      },
+      {
+        "ru": "периметр: длина всех сторон вместе",
+        "en": "perimeter: all the sides together"
+      }
+    ],
+    "means": [
+      {
+        "ru": "сколько места внутри: 6 · 4 = 24 cm²",
+        "en": "the space inside: 6 · 4 = 24 cm²"
+      },
+      {
+        "ru": "длину всех сторон: 6 + 4 + 6 + 4 = 20 cm",
+        "en": "all the sides together: 6 + 4 + 6 + 4 = 20 cm"
+      }
+    ],
+    "trap": {
+      "ru": "длину и ширину вместе: 6 + 4 = 10 cm",
+      "en": "length and width together: 6 + 4 = 10 cm"
+    }
+  },
+  {
+    "id": "third-quarter",
+    "topic": "fractions",
+    "lt": "Klasėje mokosi 24 mokiniai. {Trečdalis|Ketvirtadalis} jų lanko šokių būrelį. Kiek mokinių lanko šokių būrelį?",
+    "tr": {
+      "ru": "В классе учатся 24 ученика. {Треть|Четверть} из них ходит в кружок танцев. Сколько учеников ходит в кружок танцев?",
+      "en": "There are 24 pupils in the class. {A third|A quarter} of them go to the dance club. How many pupils go to the dance club?"
+    },
+    "gloss": [
+      {
+        "ru": "треть: одна часть из трёх",
+        "en": "a third: one part of three"
+      },
+      {
+        "ru": "четверть: одна часть из четырёх",
+        "en": "a quarter: one part of four"
+      }
+    ],
+    "means": [
+      {
+        "ru": "разделить на 3 части: 24 : 3 = 8",
+        "en": "split into 3 parts: 24 : 3 = 8"
+      },
+      {
+        "ru": "разделить на 4 части: 24 : 4 = 6",
+        "en": "split into 4 parts: 24 : 4 = 6"
+      }
+    ],
+    "trap": {
+      "ru": "разделить пополам: 24 : 2 = 12",
+      "en": "halve it: 24 : 2 = 12"
+    }
+  },
+  {
+    "id": "each-together",
+    "topic": "word-problems",
+    "lt": "Trys draugai surinko {po|kartu} 6 kaštonus. Kiek kaštonų jie surinko iš viso?",
+    "tr": {
+      "ru": "Трое друзей собрали {по|вместе} 6 каштанов. Сколько всего каштанов они собрали?",
+      "en": "Three friends collected 6 chestnuts {each|together}. How many chestnuts did they collect in all?"
+    },
+    "gloss": [
+      {
+        "ru": "по столько каждый",
+        "en": "so many each"
+      },
+      {
+        "ru": "вместе",
+        "en": "together"
+      }
+    ],
+    "means": [
+      {
+        "ru": "6 у каждого, всего 3 · 6 = 18",
+        "en": "6 for each, in all 3 · 6 = 18"
+      },
+      {
+        "ru": "6 на всех, больше считать не надо",
+        "en": "6 for everyone, nothing more to count"
+      }
+    ],
+    "trap": {
+      "ru": "6 у каждого, всего 3 + 6 = 9",
+      "en": "6 for each, in all 3 + 6 = 9"
+    }
+  },
+  {
+    "id": "biggest-smallest",
+    "topic": "numbers",
+    "lt": "Iš skaitmenų 2, 5 ir 7 sudaryk {didžiausią|mažiausią} triženklį skaičių. Kiekvieną skaitmenį panaudok vieną kartą.",
+    "tr": {
+      "ru": "Из цифр 2, 5 и 7 составь {самое большое|самое маленькое} трёхзначное число. Каждую цифру используй один раз.",
+      "en": "Make the {biggest|smallest} three-digit number from the digits 2, 5 and 7. Use each digit once."
+    },
+    "gloss": [
+      {
+        "ru": "самое большое",
+        "en": "the biggest"
+      },
+      {
+        "ru": "самое маленькое",
+        "en": "the smallest"
+      }
+    ],
+    "means": [
+      {
+        "ru": "752: сначала большие цифры",
+        "en": "752: big digits first"
+      },
+      {
+        "ru": "257: сначала маленькие цифры",
+        "en": "257: small digits first"
+      }
+    ],
+    "trap": {
+      "ru": "14: сложить все цифры",
+      "en": "14: add up the digits"
+    }
+  },
+  {
+    "id": "even-odd",
+    "topic": "numbers",
+    "lt": "Pažymėk visus {lyginius|nelyginius} skaičius: 3, 4, 7, 8, 9.",
+    "tr": {
+      "ru": "Отметь все {чётные|нечётные} числа: 3, 4, 7, 8, 9.",
+      "en": "Mark all the {even|odd} numbers: 3, 4, 7, 8, 9."
+    },
+    "gloss": [
+      {
+        "ru": "чётные: делятся на 2",
+        "en": "even: can be divided by 2"
+      },
+      {
+        "ru": "нечётные: на 2 не делятся",
+        "en": "odd: cannot be divided by 2"
+      }
+    ],
+    "means": [
+      {
+        "ru": "отметить 4 и 8",
+        "en": "mark 4 and 8"
+      },
+      {
+        "ru": "отметить 3, 7 и 9",
+        "en": "mark 3, 7 and 9"
+      }
+    ],
+    "trap": {
+      "ru": "отметить все пять чисел",
+      "en": "mark all five numbers"
+    }
+  },
+  {
+    "id": "flies-not",
+    "topic": "word-problems",
+    "lt": "Kuris paukštis {skraido|neskraido}: gandras ar pingvinas?",
+    "tr": {
+      "ru": "Какая птица {летает|не летает}: аист или пингвин?",
+      "en": "Which bird {flies|does not fly}: the stork or the penguin?"
+    },
+    "gloss": [
+      {
+        "ru": "летает",
+        "en": "flies"
+      },
+      {
+        "ru": "не летает: «ne-» значит «не»",
+        "en": "does not fly: \"ne-\" means \"not\""
+      }
+    ],
+    "means": [
+      {
+        "ru": "нужна птица, которая умеет летать: gandras",
+        "en": "find the bird that can fly: gandras"
+      },
+      {
+        "ru": "нужна птица, которая не умеет летать: pingvinas",
+        "en": "find the bird that cannot fly: pingvinas"
+      }
+    ],
+    "trap": {
+      "ru": "нужны обе птицы",
+      "en": "both birds are needed"
+    }
+  },
+  {
+    "id": "subject-predicate",
+    "topic": "sentence",
+    "lt": "Rask sakinio {veiksnį|tarinį}: Katė miega.",
+    "tr": {
+      "ru": "Найди {подлежащее|сказуемое} в предложении: Кошка спит.",
+      "en": "Find the {subject|predicate} of the sentence: The cat is sleeping."
+    },
+    "gloss": [
+      {
+        "ru": "подлежащее: кто это делает",
+        "en": "subject: who does it"
+      },
+      {
+        "ru": "сказуемое: что он делает",
+        "en": "predicate: what they do"
+      }
+    ],
+    "means": [
+      {
+        "ru": "найти, кто это делает: katė",
+        "en": "find who does it: katė"
+      },
+      {
+        "ru": "найти, что она делает: miega",
+        "en": "find what she does: miega"
+      }
+    ],
+    "trap": {
+      "ru": "выписать всё предложение",
+      "en": "copy the whole sentence"
+    }
+  },
+  {
+    "id": "got-gave",
+    "topic": "word-problems",
+    "lt": "Tomas turėjo 15 kortelių. Per pertrauką jis {gavo|atidavė} 6 korteles. Kiek kortelių Tomas turi dabar?",
+    "tr": {
+      "ru": "У Томаса было 15 карточек. На перемене он {получил|отдал} 6 карточек. Сколько карточек у Томаса сейчас?",
+      "en": "Tomas had 15 cards. During the break he {got|gave away} 6 cards. How many cards does Tomas have now?"
+    },
+    "gloss": [
+      {
+        "ru": "получил",
+        "en": "got"
+      },
+      {
+        "ru": "отдал",
+        "en": "gave away"
+      }
+    ],
+    "means": [
+      {
+        "ru": "карточек стало больше: 15 + 6 = 21",
+        "en": "there are more cards: 15 + 6 = 21"
+      },
+      {
+        "ru": "карточек стало меньше: 15 − 6 = 9",
+        "en": "there are fewer cards: 15 − 6 = 9"
+      }
+    ],
+    "trap": {
+      "ru": "осталось 6 карточек",
+      "en": "6 cards are left"
+    }
+  },
+  {
+    "id": "side-perimeter",
+    "topic": "area-perimeter",
+    "lt": "Kvadrato {kraštinė|perimetras} yra 8 cm. Apskaičiuok kvadrato plotą.",
+    "tr": {
+      "ru": "{Сторона|Периметр} квадрата — 8 см. Вычисли площадь квадрата.",
+      "en": "The {side|perimeter} of a square is 8 cm. Work out the area of the square."
+    },
+    "gloss": [
+      {
+        "ru": "одна сторона",
+        "en": "one side"
+      },
+      {
+        "ru": "периметр: все четыре стороны вместе",
+        "en": "perimeter: all four sides together"
+      }
+    ],
+    "means": [
+      {
+        "ru": "сторона уже известна: 8 · 8 = 64 cm²",
+        "en": "the side is given: 8 · 8 = 64 cm²"
+      },
+      {
+        "ru": "сначала найти сторону: 8 : 4 = 2, потом 2 · 2 = 4 cm²",
+        "en": "find the side first: 8 : 4 = 2, then 2 · 2 = 4 cm²"
+      }
+    ],
+    "trap": {
+      "ru": "сложить все стороны: 8 · 4 = 32 cm",
+      "en": "add up the sides: 8 · 4 = 32 cm"
+    }
+  },
+  {
+    "id": "tomorrow-after",
+    "topic": "word-problems",
+    "lt": "Šiandien trečiadienis. {Rytoj|Poryt} bus plaukimo varžybos. Kurią dieną vyks varžybos?",
+    "tr": {
+      "ru": "Сегодня среда. {Завтра|Послезавтра} будут соревнования по плаванию. В какой день пройдут соревнования?",
+      "en": "Today is Wednesday. The swimming contest is {tomorrow|the day after tomorrow}. On which day is the contest?"
+    },
+    "gloss": [
+      {
+        "ru": "завтра",
+        "en": "tomorrow"
+      },
+      {
+        "ru": "послезавтра",
+        "en": "the day after tomorrow"
+      }
+    ],
+    "means": [
+      {
+        "ru": "через один день: ketvirtadienį",
+        "en": "in one day: ketvirtadienį (Thursday)"
+      },
+      {
+        "ru": "через два дня: penktadienį",
+        "en": "in two days: penktadienį (Friday)"
+      }
+    ],
+    "trap": {
+      "ru": "в тот же день: trečiadienį",
+      "en": "on the same day: trečiadienį (Wednesday)"
+    }
+  },
+  {
+    "id": "on-off",
+    "topic": "word-problems",
+    "lt": "Autobusu važiavo 20 keleivių. Stotelėje {įlipo|išlipo} 5 keleiviai. Kiek keleivių važiuoja toliau?",
+    "tr": {
+      "ru": "В автобусе ехало 20 пассажиров. На остановке {вошло|вышло} 5 пассажиров. Сколько пассажиров едет дальше?",
+      "en": "There were 20 passengers on the bus. At the stop 5 passengers {got on|got off}. How many passengers ride on?"
+    },
+    "gloss": [
+      {
+        "ru": "вошли: «į-» — внутрь",
+        "en": "got on: \"į-\" means in"
+      },
+      {
+        "ru": "вышли: «iš-» — наружу",
+        "en": "got off: \"iš-\" means out"
+      }
+    ],
+    "means": [
+      {
+        "ru": "пассажиров стало больше: 20 + 5 = 25",
+        "en": "there are more passengers: 20 + 5 = 25"
+      },
+      {
+        "ru": "пассажиров стало меньше: 20 − 5 = 15",
+        "en": "there are fewer passengers: 20 − 5 = 15"
+      }
+    ],
+    "trap": {
+      "ru": "дальше едут только 5 пассажиров",
+      "en": "only 5 passengers ride on"
+    }
+  },
+  {
+    "id": "now-then",
+    "topic": "verb-tenses",
+    "lt": "Kuriuo laiku parašytas veiksmažodis? Šuo {peršoka|peršoko} griovį.",
+    "tr": {
+      "ru": "В каком времени стоит глагол? Собака {перепрыгивает|перепрыгнула} канаву.",
+      "en": "Which tense is the verb in? The dog {jumps|jumped} over a ditch."
+    },
+    "gloss": [
+      {
+        "ru": "перепрыгивает, сейчас: окончание -a",
+        "en": "jumps, now: the ending is -a"
+      },
+      {
+        "ru": "перепрыгнула, уже было: окончание -o",
+        "en": "jumped, already over: the ending is -o"
+      }
+    ],
+    "means": [
+      {
+        "ru": "это происходит сейчас: esamasis laikas",
+        "en": "it happens now: esamasis laikas"
+      },
+      {
+        "ru": "это уже произошло: būtasis kartinis laikas",
+        "en": "it has already happened: būtasis kartinis laikas"
+      }
+    ],
+    "trap": {
+      "ru": "это только будет: būsimasis laikas",
+      "en": "it is still to come: būsimasis laikas"
+    }
+  }
+]

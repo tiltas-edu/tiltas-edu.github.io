@@ -73,6 +73,7 @@ const offline = import.meta.env.PROD;
               ))}
             </ul>
           </details>
+          <a class="nav-link" href={`${base}/${lang}/games/`} aria-current={section === 'games' ? 'page' : undefined}><Icon name="party" />{tr.games}</a>
           <a class="nav-link" href={`${base}/${lang}/links/`} aria-current={section === 'links' ? 'page' : undefined}><Icon name="link" />{tr.links}</a>
         </nav>
         <div class="prefs">

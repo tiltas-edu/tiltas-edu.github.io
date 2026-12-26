@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { base, bases, matches, tokenize } from './lookup';
 import { frequency } from './frequency';
 import type { RankedWord } from './pos';
+import oneWord from '../data/one-word-pairs.json';
+import { variant, type WordPair } from './oneword';
 import taskWordsData from '../data/task-words.json';
 import type { GlossaryTerm, TaskWord } from './lookup';
 
@@ -137,11 +139,13 @@ describe('checked words of our own tasks', () => {
 
   interface Task { lt: string; topic: string }
   const tasks = import.meta.glob<Task>('../content/tasks/*.json', { eager: true, import: 'default' });
+  // The texts of the "One word changes it all" game are tappable too.
+  const pairs = Object.fromEntries((oneWord as WordPair[]).flatMap((p) => ([0, 1] as const).map((n) => [`one-word/${p.id}-${n}`, { lt: variant(p.lt, n), topic: p.topic }])));
   const glossaries = import.meta.glob<{ terms: GlossaryTerm[] }>('../content/glossary/*.json', { eager: true, import: 'default' });
   const termsOf = (id: string) => glossaries[`../content/glossary/${id}.json`]?.terms ?? [];
   const missing = new Set<string>();
   const guessed: Record<string, string> = {};
-  for (const [path, t] of Object.entries(tasks)) {
+  for (const [path, t] of Object.entries({ ...tasks, ...pairs })) {
     const { tokens, entries } = tokenize(t.lt, frequency.words, [t.topic, 'task-wording', 'small-words'].flatMap(termsOf), [], taskWords);
     let at = 0;
     for (const k of tokens) {
