@@ -12,6 +12,8 @@ import { frequency } from '../../../lib/frequency';
 import { wordsInText } from '../../../lib/pos';
 import { fold, matches, tokenize } from '../../../lib/lookup';
 import checkedWords from '../../../data/task-words.json';
+import taskSaid from '../../../data/task-said.json';
+import { taskAudio } from '../../../lib/speech';
 import TapText from '../../../components/TapText';
 
 export async function getStaticPaths() {
@@ -20,6 +22,7 @@ export async function getStaticPaths() {
     tasks.map((x) => ({ params: { lang, id: x.id }, props: { entry: x } })),
   );
 }
+const said: Record<string, string[][]> = taskSaid;
 const lang = Astro.params.lang as Lang;
 const tr = t(lang);
 const { entry } = Astro.props;
@@ -85,8 +88,8 @@ const unit = d.choices || d.pairs || !/^\d/.test(d.answer) ? undefined : d.answe
   <p><a href={`${base}/${lang}/${d.subject}/`}>← {tr[d.subject as Subject]}</a></p>
   <h1>{groupTitle} <span class="h1-sub">{place}</span></h1>
 
-  <TapText client:load tokens={tap.tokens} entries={tap.entries} lang={lang} total={frequency.tasks} myWordsHref={`${base}/${lang}/my-words/`}
-    labels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close, listen: tr.listen }} />
+  <TapText client:load tokens={tap.tokens} entries={tap.entries} say={taskAudio(d.lt, said[entry.id])} lang={lang} total={frequency.tasks} myWordsHref={`${base}/${lang}/my-words/`}
+    labels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close, listen: tr.listen, listenTask: tr.listenTask, stop: tr.stop }} />
 
   <!-- Closed by default: first try to read the Lithuanian text, then check with the translation. -->
   <details class="reveal" data-translation>

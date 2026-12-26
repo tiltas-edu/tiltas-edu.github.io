@@ -4,8 +4,11 @@ import { getCollection } from 'astro:content';
 import { base, type Lang } from '../i18n/ui';
 import { frequency } from './frequency';
 import { tokenize } from './lookup';
+import { taskAudio } from './speech';
 import taskWords from '../data/task-words.json';
+import taskSaid from '../data/task-said.json';
 
+const said: Record<string, string[][]> = taskSaid;
 const general = ['task-wording', 'small-words'];
 
 export async function askedItems(lang: Lang) {
@@ -23,6 +26,7 @@ export async function askedItems(lang: Lang) {
         id,
         href: `${base}/${lang}/tasks/${id}/`,
         ...tokenize(d.lt, frequency.words, terms, [], taskWords),
+        say: taskAudio(d.lt, said[id]),
         translation: d.translation[lang],
         what: d.asked!.what[lang],
       };

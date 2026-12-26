@@ -11,6 +11,7 @@ export interface AskedItem {
   href: string;
   tokens: Token[];
   entries: Entry[];
+  say?: string;
   translation: string;
   what: string;
   traps: { text: string; hint: string }[];
@@ -24,7 +25,7 @@ interface Props {
   lang: 'ru' | 'en';
   total: number;
   myWordsHref: string;
-  tapLabels: { tapHint: string; inTasks: string; add: string; added: string; remove: string; open: string; close: string; listen: string };
+  tapLabels: { tapHint: string; inTasks: string; add: string; added: string; remove: string; open: string; close: string; listen: string; listenTask: string; stop: string };
   labels: {
     what: string; unit: string; unitHint: string; of: string; next: string; done: string; doneLead: string; again: string;
     solve: string; correct: string; showTranslation: string; options: string;
@@ -103,7 +104,7 @@ export default function AskedTrainer({ items, lang, total, myWordsHref, tapLabel
   return (
     <div className="asked">
       <p className="note">{labels.of.replace('{n}', String(at + 1)).replace('{total}', String(round.length))}</p>
-      <TapText key={item.id} tokens={item.tokens} entries={item.entries} lang={lang} total={total} myWordsHref={myWordsHref} labels={tapLabels} />
+      <TapText key={item.id} tokens={item.tokens} entries={item.entries} say={item.say} lang={lang} total={total} myWordsHref={myWordsHref} labels={tapLabels} />
       <details key={`tr-${item.id}`} className="reveal">
         <summary>{labels.showTranslation}</summary>
         <p className="task-tr">{item.translation}</p>

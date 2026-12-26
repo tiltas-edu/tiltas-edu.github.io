@@ -12,6 +12,7 @@ export interface ExplainItem {
   href: string;
   tokens: Token[];
   entries: Entry[];
+  say?: string;
   translation: string;
   what: string;
   /** Wrong readings of the question that a word of the task disproves. */
@@ -23,7 +24,7 @@ interface Props {
   lang: 'ru' | 'en';
   total: number;
   myWordsHref: string;
-  tapLabels: { tapHint: string; inTasks: string; add: string; added: string; remove: string; open: string; close: string; listen: string };
+  tapLabels: { tapHint: string; inTasks: string; add: string; added: string; remove: string; open: string; close: string; listen: string; listenTask: string; stop: string };
   labels: {
     of: string; tell: string; known: string; find: string; noCount: string; ready: string; compare: string; what: string; same: string; yes: string;
     notQuite: string; retell: string; nowSame: string; trick: string; reads: string; says: string; why: string; show: string; proof: string;
@@ -92,7 +93,7 @@ export default function ExplainGame({ items, lang, total, myWordsHref, tapLabels
   return (
     <div className="game explain">
       <p className="note" ref={top} tabIndex={-1}>{labels.of.replace('{n}', String(at + 1)).replace('{total}', String(round.length))}</p>
-      <TapText key={item.id} tokens={item.tokens} entries={item.entries} lang={lang} total={total} myWordsHref={myWordsHref} labels={tapLabels} />
+      <TapText key={item.id} tokens={item.tokens} entries={item.entries} say={item.say} lang={lang} total={total} myWordsHref={myWordsHref} labels={tapLabels} />
 
       <div className="explain__pane" ref={pane}>
         {step === 'tell' && (

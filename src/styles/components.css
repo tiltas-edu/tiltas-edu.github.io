@@ -498,6 +498,10 @@ mark .tap-word { text-decoration-color: currentColor; }
 /* ---- My words ------------------------------------------------------------------- */
 .say .icon { width: 1.3em; height: 1.3em; }
 .say--on { background: var(--c-brand); color: var(--c-on-brand); }
+.say__stop, .say--on .say__play { display: none; }
+.say--on .say__stop { display: inline; }
+.say-task { margin-block: var(--s-3); }
+.say-task + .tap-hint { margin-top: 0; }
 .said { display: flex; align-items: center; gap: var(--s-2); }
 .say-fail { position: fixed; left: 50%; translate: -50% 0; bottom: calc(var(--footer-stick, 0px) + var(--s-3)); z-index: 30; margin: 0; padding: var(--s-3) var(--s-4); width: max-content; max-width: calc(100% - 2 * var(--s-4)); background: var(--c-surface); border: var(--border-w) solid var(--c-line); border-radius: var(--radius); font-weight: 700; }
 .say-fail:empty { display: none; }

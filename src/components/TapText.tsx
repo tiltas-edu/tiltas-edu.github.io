@@ -7,16 +7,18 @@ import { addWord, hasWord, removeWord } from '../lib/mywords';
 interface Props {
   tokens: Token[];
   entries: Entry[];
+  /** Recording of the whole text (`taskAudio`); none for a text with a gap to fill in. */
+  say?: string;
   lang: 'ru' | 'en';
   /** Real textbook tasks the frequency list was counted on. */
   total: number;
   myWordsHref: string;
-  labels: { tapHint: string; inTasks: string; add: string; added: string; remove: string; open: string; close: string; listen: string };
+  labels: { tapHint: string; inTasks: string; add: string; added: string; remove: string; open: string; close: string; listen: string; listenTask: string; stop: string };
 }
 
 // The task text with every known word as a button: a tap shows its dictionary form and translation
 // under the text, and adds it to "My words" on request. Unknown words stay plain text.
-export default function TapText({ tokens, entries, lang, total, myWordsHref, labels }: Props) {
+export default function TapText({ tokens, entries, say, lang, total, myWordsHref, labels }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
   const e = open === null ? null : entries[open];
@@ -29,6 +31,9 @@ export default function TapText({ tokens, entries, lang, total, myWordsHref, lab
     window.addEventListener('storage', sync);
     return () => { window.removeEventListener('tiltas:words', sync); window.removeEventListener('storage', sync); };
   }, [e]);
+
+  // Another task or another page: the reading of this one stops.
+  useEffect(() => () => { if (say) window.dispatchEvent(new Event('tiltas:hush')); }, [say]);
 
   const word = (tok: Token, i: number) =>
     tok.w === undefined ? tok.t : (
@@ -51,6 +56,13 @@ export default function TapText({ tokens, entries, lang, total, myWordsHref, lab
   return (
     <>
       <p className="task-lt" lang="lt">{text}</p>
+      {say && (
+        <p className="say-task">
+          <button type="button" className="btn btn--soft say" data-say={say} data-say-toggle>
+            <Icon name="sound" /> <span className="say__play">{labels.listenTask}</span><span className="say__stop">{labels.stop}</span>
+          </button>
+        </p>
+      )}
       <p className="note tap-hint">{labels.tapHint}</p>
       <div id="word-card" aria-live="polite">
         {e && (

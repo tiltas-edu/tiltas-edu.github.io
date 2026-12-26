@@ -1,4 +1,4 @@
-"""Makes the word recordings of the "Listen" buttons: public/audio/<id>.mp3.
+"""Makes the recordings of the "Listen" buttons (words and task texts): public/audio/<id>.mp3.
 
 Everything runs on this computer, nothing is sent anywhere:
     python3 -m venv .voice && .voice/bin/pip install "piper-tts>=1.9.0"

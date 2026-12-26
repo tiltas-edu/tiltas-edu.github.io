@@ -13,7 +13,7 @@ You may share and adapt it for any purpose, including commercially, if you credi
 
 ## Voice
 
-The word recordings in `public/audio/` are read by a synthetic voice, not by a person. They are made with
+The recordings of words and task texts in `public/audio/` are read by a synthetic voice, not by a person. They are made with
 [Reginutė](https://github.com/RobertasTa/reginute) (`lt_LT-reginute1-medium`) by Robertas Tarasevičius, CC BY 4.0:
 
 - trained on the [LIEPA](https://www.raštija.lt/liepa) speech corpus of Vilnius University and partners, CC BY 4.0;

@@ -165,6 +165,8 @@ const offline = import.meta.env.PROD;
           fail.textContent = '';
           if (!btn) return;
           player = player || new Audio();
+          // A long reading stops with a second tap; a short word is said again.
+          if (btn === now && btn.hasAttribute('data-say-toggle')) { player.pause(); stop(); return; }
           stop();
           now = btn;
           btn.classList.add('say--on');
@@ -176,6 +178,10 @@ const offline = import.meta.env.PROD;
             stop();
             fail.textContent = noSound;
           });
+        });
+        // The task being read left the page (the next one in a trainer or a game).
+        window.addEventListener('tiltas:hush', function () {
+          if (now && now.hasAttribute('data-say-toggle')) { player.pause(); stop(); }
         });
       })();
     </script>

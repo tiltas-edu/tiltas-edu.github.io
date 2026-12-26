@@ -26,7 +26,7 @@ const items: ExplainItem[] = (await askedItems(lang))
   <h1>{tr.gameExplain}</h1>
   <p class="lead">{tr.gameExplainLead}</p>
   <ExplainGame client:only="react" items={items} lang={lang} total={frequency.tasks} myWordsHref={`${base}/${lang}/my-words/`}
-    tapLabels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close, listen: tr.listen }}
+    tapLabels={{ tapHint: tr.tapHint, inTasks: tr.inTasks, add: tr.addToMyWords, added: tr.inMyWords, remove: tr.removeWord, open: tr.myWords, close: tr.close, listen: tr.listen, listenTask: tr.listenTask, stop: tr.stop }}
     labels={{
       of: tr.askedOf, tell: tr.explainTell, known: tr.explainKnown, find: tr.explainFind, noCount: tr.explainNoCount, ready: tr.explainReady,
       compare: tr.explainCompare, what: tr.explainWhat, same: tr.explainSame, yes: tr.explainYes, notQuite: tr.explainNotQuite, retell: tr.explainRetell,
