@@ -7,7 +7,7 @@ import { ROUND, pieces, shuffled, wordRound } from '../lib/oneword';
 import { markDay } from '../lib/achievements';
 
 /** One of the two texts of a pair. */
-export interface WordText { word: string; gloss: string; means: string; translation: string; tokens: Token[]; entries: Entry[] }
+export interface WordText { /** Recording of the whole text. */ say: string; word: string; gloss: string; means: string; translation: string; tokens: Token[]; entries: Entry[] }
 export interface OneWordItem { id: string; lt: string; trap: string; texts: [WordText, WordText] }
 
 interface Props {
@@ -106,7 +106,7 @@ export default function OneWordGame({ items, lang, total, myWordsHref, tapLabels
         </>
       )}
 
-      {step === 'means' && <TapText key={item.id} tokens={asked.tokens} entries={asked.entries} lang={lang} total={total} myWordsHref={myWordsHref} labels={tapLabels} />}
+      {step === 'means' && <TapText key={item.id} tokens={asked.tokens} entries={asked.entries} say={asked.say} lang={lang} total={total} myWordsHref={myWordsHref} labels={tapLabels} />}
 
       <div className="oneword__pane" ref={pane}>
         {step === 'means' && (
@@ -129,7 +129,7 @@ export default function OneWordGame({ items, lang, total, myWordsHref, tapLabels
                 const x = item.texts[k];
                 return (
                   <li key={k}>
-                    <p lang="lt" className="oneword__lt">{plain(k, true)}</p>
+                    <p className="said"><SpeakButton word={item.texts[k].word} id={x.say} label={tapLabels.listenTask} /> <span lang="lt" className="oneword__lt">{plain(k, true)}</span></p>
                     <p className="note">{x.translation}</p>
                     <p className="said"><SpeakButton word={x.word} label={labels.listen} /> <span><strong lang="lt">{x.word}</strong> — {x.gloss}</span></p>
                     <p><strong>{x.means}</strong></p>

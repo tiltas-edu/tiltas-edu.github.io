@@ -6,6 +6,8 @@ export interface WordPair {
   /** Glossary whose words the texts use. */
   topic: string;
   lt: string;
+  /** Numbers and units as they are said, like task-said.json; `{a|b}` when the words ask for different forms. */
+  said?: string[][];
   tr: Tri;
   /** What each of the two words means. */
   gloss: Tri[];
@@ -34,6 +36,9 @@ export function pieces(text: string, n: 0 | 1): { t: string; word: boolean; diff
   const cut = (s: string) => (s.match(/[\p{L}\d]+|[^\p{L}\d]+/gu) ?? []).map((t) => ({ t, word: /[\p{L}\d]/u.test(t), diff: false }));
   return [...cut(text.slice(0, m.index)), { t: m[n + 1], word: true, diff: true }, ...cut(text.slice(m.index! + m[0].length))];
 }
+
+/** The words for `spokenTask` that fit the first or the second text. */
+export const saidOf = (p: Pick<WordPair, 'said'>, n: 0 | 1) => p.said?.map(([from, to]) => [from, variant(to, n)]);
 
 export function shuffled<T>(list: T[], rnd: () => number = Math.random): T[] {
   const out = [...list];

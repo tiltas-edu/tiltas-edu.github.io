@@ -757,3 +757,8 @@ mark .tap-word { text-decoration-color: currentColor; }
   .grid--two .tile h3 { margin: 0; }
   .grid--two .tile__icon { grid-row: span 2; width: 2.75rem; height: 2.75rem; }
 }
+
+/* An answer option with its "Listen" button beside it. */
+.voiced { display: flex; align-items: stretch; gap: var(--s-1); min-width: 0; }
+.voiced > :first-child { flex: 1; min-width: 0; }
+.voiced > .say { align-self: center; }

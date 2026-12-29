@@ -1,22 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { audioId, spoken, spokenTask } from './speech';
+import { audioId, spoken, spokenOption, spokenTask, voicedOptions } from './speech';
 import { unitEntries } from './lookup';
 import { frequency } from './frequency';
 import taskWords from '../data/task-words.json';
 import taskSaid from '../data/task-said.json';
 import oneWord from '../data/one-word-pairs.json';
-import { wordsOf } from './oneword';
+import { saidOf, variant, wordsOf } from './oneword';
 import stress from '../../scripts/voice/stress.json';
 
 const glossaries = import.meta.glob<{ terms: { lt: string }[] }>('../content/glossary/*.json', { eager: true, import: 'default' });
 const said: Record<string, string[][]> = taskSaid;
-const tasks = Object.entries(import.meta.glob<{ lt: string }>('../content/tasks/*.json', { eager: true, import: 'default' }))
-  .map(([path, t]) => ({ id: path.split('/').pop()!.replace('.json', ''), lt: t.lt }));
+interface Task { lt: string; topic: string; group: string; choices?: string[]; pairs?: { lt: string; to: string }[] }
+const tasks = Object.entries(import.meta.glob<Task>('../content/tasks/*.json', { eager: true, import: 'default' }))
+  .map(([path, t]) => ({ id: path.split('/').pop()!.replace('.json', ''), ...t }));
+const options = tasks.flatMap((t) => voicedOptions(t).map(([, words]) => words));
+const pairTexts = oneWord.flatMap((p) => ([0, 1] as const).map((n) => spokenTask(variant(p.lt, n), saidOf(p, n))!));
 const texts = tasks.flatMap((t) => spokenTask(t.lt, said[t.id]) ?? []);
 const all = [...new Set([
   ...texts,
   ...Object.values(glossaries).flatMap((g) => g.terms.map((t) => t.lt)),
-  ...oneWord.flatMap((p) => wordsOf(p.lt)),
+  ...oneWord.flatMap((p) => wordsOf(p.lt)), ...pairTexts, ...options,
   ...frequency.words.map((w) => w.lemma), ...taskWords.map((w) => w.lemma), ...unitEntries().map((u) => u.lemma),
 ])];
 
@@ -56,7 +59,7 @@ function numbers(words: string) {
   const out: number[] = [];
   let sum: number | null = null;
   let part = 0;
-  for (const w of words.toLowerCase().match(/\p{L}+/gu) ?? []) {
+  for (const w of words.toLowerCase().match(/\p{L}+|,/gu) ?? []) {
     const n = STEMS.find(([re]) => re.test(w))?.[1];
     if (/^šimt/.test(w)) { part = (part || 1) * 100; sum ??= 0; }
     else if (/^tūkstan/.test(w)) { sum = (sum ?? 0) + (part || 1) * 1000; part = 0; }
@@ -77,13 +80,14 @@ describe('a task read aloud', () => {
     expect(() => spokenTask('Ilgis 5 cm.', [['6 cm', 'šeši centimetrai']])).toThrow();
   });
   it('has no digits, signs or units left (else add them to task-said.json)', () => {
-    expect(texts.filter((t) => /[^\p{L}\s.,?!:-]|(^|[^\p{L}])(mm|cm|dm|m|km|g|kg|t|l|ml|h|min|val|ct|eur|x|y)([^\p{L}]|$)/iu.test(t))).toEqual([]);
+    expect([...texts, ...pairTexts, ...options].filter((t) => /[^\p{L}\s.,?!:-]|(^|[^\p{L}])(mm|cm|dm|m|km|g|kg|t|l|ml|h|min|val|ct|eur|x|y)([^\p{L}]|$)/iu.test(t))).toEqual([]);
   });
   it('says the numbers of the text', () => {
     expect(numbers('du kilogramai trys šimtai gramų')).toEqual([2, 300]);
     expect(numbers('šimtas aštuoniasdešimt trys tūkstančiai keturi šimtai dvidešimt vienas')).toEqual([183421]);
     const fractions = /\d\/\d/;
-    for (const [id, list] of Object.entries(said)) for (const [from, to] of list) {
+    const lists = [...Object.entries(said), ...oneWord.flatMap((p) => ([0, 1] as const).map((n) => [p.id, saidOf(p, n) ?? []] as [string, string[][]]))];
+    for (const [id, list] of lists) for (const [from, to] of list) {
       if (fractions.test(from)) continue;
       const digits = (from.replace(/(\d) (?=\d{3}(?!\d))/g, '$1').match(/\d+/g) ?? []).map(Number);
       expect(numbers(to), `${id}: ${from} = ${to}`).toEqual(digits);
@@ -92,6 +96,26 @@ describe('a task read aloud', () => {
   it('has words only for tasks that exist', () => {
     const ids = new Set(tasks.map((t) => t.id));
     expect(Object.keys(said).filter((id) => !ids.has(id))).toEqual([]);
+  });
+});
+
+describe('an answer option read aloud', () => {
+  it('is skipped when there is no word in it', () => {
+    expect(['24 cm²', '48 cm²', '6 · 7', 'cm²', '+', 'p', '-ių', 'daug vaik…', '11 val. 15 min.'].map(spokenOption)).toEqual(Array(9).fill(null));
+  });
+  it('says abbreviations and brackets in full', () => {
+    expect(spokenOption('dgs. I asm.')).toBe('daugiskaita, pirmasis asmuo');
+    expect(spokenOption('Vardininkas (kas?)')).toBe('Vardininkas, kas?');
+  });
+  it('is silent in spelling tasks, where some options are misspelt on purpose', () => {
+    const misspelt = ['vežtavo', 'statidavo', 'statėdavo', 'knygu', 'Tebdavo'];
+    expect(options.filter((o) => misspelt.some((m) => o.includes(m)))).toEqual([]);
+  });
+  it('has all or none of the options that are words, so the button does not point at one of them', () => {
+    for (const t of tasks) {
+      const n = voicedOptions(t).filter(([o]) => t.choices?.includes(o)).length;
+      if (t.choices) expect([0, t.choices.length], t.id).toContain(n);
+    }
   });
 });
 

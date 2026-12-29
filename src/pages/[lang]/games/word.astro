@@ -5,7 +5,8 @@ import { getCollection } from 'astro:content';
 import { languages, t, type Lang, base } from '../../../i18n/ui';
 import { frequency } from '../../../lib/frequency';
 import { tokenize } from '../../../lib/lookup';
-import { variant, wordsOf, type WordPair } from '../../../lib/oneword';
+import { taskAudio } from '../../../lib/speech';
+import { saidOf, variant, wordsOf, type WordPair } from '../../../lib/oneword';
 import data from '../../../data/one-word-pairs.json';
 import checkedWords from '../../../data/task-words.json';
 
@@ -22,7 +23,7 @@ const items: OneWordItem[] = (data as WordPair[]).map((p) => {
     const lt = variant(p.lt, n);
     const word = wordsOf(p.lt)[n];
     return {
-      word: word.toLowerCase(), gloss: p.gloss[n][lang], means: p.means[n][lang], translation: variant(p.tr[lang], n),
+      say: taskAudio(lt, saidOf(p, n))!, word: word.toLowerCase(), gloss: p.gloss[n][lang], means: p.means[n][lang], translation: variant(p.tr[lang], n),
       ...tokenize(lt, frequency.words, terms, [word], checkedWords),
     };
   };

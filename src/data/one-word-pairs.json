@@ -3,6 +3,16 @@
     "id": "more-less",
     "topic": "word-problems",
     "lt": "Jonas turi 12 lipdukų, o Ona turi 4 lipdukais {daugiau|mažiau}. Kiek lipdukų turi Ona?",
+    "said": [
+      [
+        "12",
+        "dvylika"
+      ],
+      [
+        "4",
+        "keturiais"
+      ]
+    ],
     "tr": {
       "ru": "У Йонаса 12 наклеек, а у Оны на 4 наклейки {больше|меньше}. Сколько наклеек у Оны?",
       "en": "Jonas has 12 stickers, and Ona has 4 stickers {more|fewer}. How many stickers does Ona have?"
@@ -36,6 +46,16 @@
     "id": "times-by",
     "topic": "word-problems",
     "lt": "Tėčio krepšyje yra 6 obuoliai, o mamos krepšyje – 3 {kartus|obuoliais} daugiau. Kiek obuolių yra mamos krepšyje?",
+    "said": [
+      [
+        "6",
+        "šeši"
+      ],
+      [
+        "3",
+        "{tris|trimis}"
+      ]
+    ],
     "tr": {
       "ru": "В папиной сумке 6 яблок, а в маминой {в 3 раза|на 3 яблока} больше. Сколько яблок в маминой сумке?",
       "en": "There are 6 apples in dad's bag, and {3 times as many|3 apples more} in mum's bag. How many apples are in mum's bag?"
@@ -69,6 +89,16 @@
     "id": "cheaper-dearer",
     "topic": "money",
     "lt": "Kuprinė kainavo 40 Eur. Po savaitės ji {atpigo|pabrango} 10 Eur. Kiek eurų kuprinė kainuoja dabar?",
+    "said": [
+      [
+        "40 Eur",
+        "keturiasdešimt eurų"
+      ],
+      [
+        "10 Eur",
+        "dešimt eurų"
+      ]
+    ],
     "tr": {
       "ru": "Рюкзак стоил 40 евро. Через неделю он {подешевел|подорожал} на 10 евро. Сколько евро стоит рюкзак сейчас?",
       "en": "A backpack cost 40 euros. A week later it became 10 euros {cheaper|dearer}. How many euros does the backpack cost now?"
@@ -102,6 +132,16 @@
     "id": "area-perimeter",
     "topic": "area-perimeter",
     "lt": "Stačiakampio ilgis 6 cm, o plotis 4 cm. Apskaičiuok stačiakampio {plotą|perimetrą}.",
+    "said": [
+      [
+        "6 cm",
+        "šeši centimetrai"
+      ],
+      [
+        "4 cm",
+        "keturi centimetrai"
+      ]
+    ],
     "tr": {
       "ru": "Длина прямоугольника 6 см, а ширина 4 см. Вычисли {площадь|периметр} прямоугольника.",
       "en": "A rectangle is 6 cm long and 4 cm wide. Work out the {area|perimeter} of the rectangle."
@@ -135,6 +175,12 @@
     "id": "third-quarter",
     "topic": "fractions",
     "lt": "Klasėje mokosi 24 mokiniai. {Trečdalis|Ketvirtadalis} jų lanko šokių būrelį. Kiek mokinių lanko šokių būrelį?",
+    "said": [
+      [
+        "24",
+        "dvidešimt keturi"
+      ]
+    ],
     "tr": {
       "ru": "В классе учатся 24 ученика. {Треть|Четверть} из них ходит в кружок танцев. Сколько учеников ходит в кружок танцев?",
       "en": "There are 24 pupils in the class. {A third|A quarter} of them go to the dance club. How many pupils go to the dance club?"
@@ -168,6 +214,16 @@
     "id": "each-together",
     "topic": "word-problems",
     "lt": "Trys kamuoliukai kainuoja {po|kartu} 6 Eur. Kiek eurų kainuoja 5 tokie kamuoliukai?",
+    "said": [
+      [
+        "6 Eur",
+        "šešis eurus"
+      ],
+      [
+        "5",
+        "penki"
+      ]
+    ],
     "tr": {
       "ru": "Три мячика стоят {по|вместе} 6 евро. Сколько евро стоят 5 таких мячиков?",
       "en": "Three balls cost 6 euros {each|together}. How many euros do 5 such balls cost?"
@@ -201,6 +257,20 @@
     "id": "biggest-smallest",
     "topic": "numbers",
     "lt": "Iš skaitmenų 2, 5 ir 7 sudaryk {didžiausią|mažiausią} triženklį skaičių. Kiekvieną skaitmenį panaudok vieną kartą.",
+    "said": [
+      [
+        "2",
+        "du"
+      ],
+      [
+        "5",
+        "penki"
+      ],
+      [
+        "7",
+        "septyni"
+      ]
+    ],
     "tr": {
       "ru": "Из цифр 2, 5 и 7 составь {самое большое|самое маленькое} трёхзначное число. Каждую цифру используй один раз.",
       "en": "Make the {biggest|smallest} three-digit number from the digits 2, 5 and 7. Use each digit once."
@@ -234,6 +304,12 @@
     "id": "even-odd",
     "topic": "numbers",
     "lt": "Pažymėk visus {lyginius|nelyginius} skaičius: 3, 4, 7, 8, 9.",
+    "said": [
+      [
+        "3, 4, 7, 8, 9",
+        "trys, keturi, septyni, aštuoni, devyni"
+      ]
+    ],
     "tr": {
       "ru": "Отметь все {чётные|нечётные} числа: 3, 4, 7, 8, 9.",
       "en": "Mark all the {even|odd} numbers: 3, 4, 7, 8, 9."
@@ -333,6 +409,16 @@
     "id": "got-gave",
     "topic": "word-problems",
     "lt": "Tomas turėjo 15 kortelių. Per pertrauką jis {gavo|atidavė} 6 korteles. Kiek kortelių Tomas turi dabar?",
+    "said": [
+      [
+        "15",
+        "penkiolika"
+      ],
+      [
+        "6",
+        "šešias"
+      ]
+    ],
     "tr": {
       "ru": "У Томаса было 15 карточек. На перемене он {получил|отдал} 6 карточек. Сколько карточек у Томаса сейчас?",
       "en": "Tomas had 15 cards. During the break he {got|gave away} 6 cards. How many cards does Tomas have now?"
@@ -366,6 +452,12 @@
     "id": "side-perimeter",
     "topic": "area-perimeter",
     "lt": "Kvadrato {kraštinė|perimetras} yra 8 cm. Apskaičiuok kvadrato plotą.",
+    "said": [
+      [
+        "8 cm",
+        "aštuoni centimetrai"
+      ]
+    ],
     "tr": {
       "ru": "{Сторона|Периметр} квадрата — 8 см. Вычисли площадь квадрата.",
       "en": "The {side|perimeter} of a square is 8 cm. Work out the area of the square."
@@ -432,6 +524,16 @@
     "id": "on-off",
     "topic": "word-problems",
     "lt": "Autobusu važiavo 20 keleivių. Stotelėje {įlipo|išlipo} 5 keleiviai. Kiek keleivių važiuoja toliau?",
+    "said": [
+      [
+        "20",
+        "dvidešimt"
+      ],
+      [
+        "5",
+        "penki"
+      ]
+    ],
     "tr": {
       "ru": "В автобусе ехало 20 пассажиров. На остановке {вошло|вышло} 5 пассажиров. Сколько пассажиров едет дальше?",
       "en": "There were 20 passengers on the bus. At the stop 5 passengers {got on|got off}. How many passengers ride on?"

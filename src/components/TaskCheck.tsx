@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
+import SpeakButton from './SpeakButton';
 import { isCorrect, hintFor } from '../lib/answer';
 import { load, record, save, type State } from '../lib/progress';
 import { markDay } from '../lib/achievements';
@@ -15,10 +16,12 @@ interface Props {
   accepted: string[];
   /** Typical wrong answers with a hint in the page language. */
   mistakes?: { value: string; hint: string }[];
-  labels: { yourAnswer: string; check: string; correct: string; wrong: string; tryAgain: string; recheckNote: string; fixed: string; pairsHint: string; options: string; pairRight: string; pairWrong: string; hint: string; hintOf: string; solution: string };
+  labels: { yourAnswer: string; check: string; correct: string; wrong: string; tryAgain: string; recheckNote: string; fixed: string; pairsHint: string; options: string; pairRight: string; pairWrong: string; hint: string; hintOf: string; solution: string; listen: string };
   unit?: string;
   /** Answer options (Lithuanian). Without them the child types a number. */
   choices?: string[];
+  /** Option → its recording (`optionAudio`); an option without one has no button. */
+  say?: Record<string, string>;
   /** What a short or coded option means, in the page language ("dgs. I asm." → "plural, 1st person: we"). */
   notes?: Record<string, string>;
   /** Where to go after a right answer: the next task, or the list when this was the last one. */
@@ -27,7 +30,7 @@ interface Props {
   pairs?: Pair[];
 }
 
-export default function TaskCheck({ taskId, lang, accepted, mistakes = [], labels, unit, choices, notes = {}, pairs, labelledBy, next: onward }: Props) {
+export default function TaskCheck({ taskId, lang, accepted, mistakes = [], labels, unit, choices, notes = {}, say = {}, pairs, labelledBy, next: onward }: Props) {
   const [value, setValue] = useState('');
   // Match tasks: the links so far, the left item waiting for its option, the rows that were wrong.
   const [links, setLinks] = useState<Links>({});
@@ -100,6 +103,9 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
     setSel(order.find((k) => next[k] === undefined) ?? null);
   };
 
+  // Next to the option, not in it: listening is not choosing.
+  const speak = (o: string) => say[o] && <SpeakButton word={o} id={say[o]} label={labels.listen} />;
+
   return (
     <form onSubmit={submit}>
       {pairs && (
@@ -107,7 +113,7 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
           <p className="note pairs__hint">{labels.pairsHint}</p>
           <ol className="pairs__left">
             {pairs.map((p, i) => (
-              <li key={i}>
+              <li key={i} className="voiced">
                 <button type="button" className={`pair${bad.includes(i) ? ' pair--bad' : ''}${state === 'ok' ? ' pair--ok' : ''}`}
                   aria-pressed={sel === i} onClick={() => setSel(i)}>
                   <span lang="lt">{p.lt}</span>
@@ -118,12 +124,13 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
                     {links[i] ?? '?'}
                   </span>
                 </button>
+                {speak(p.lt)}
               </li>
             ))}
           </ol>
           <div className="pairs__right" role="group" aria-label={labels.options}>
             {right.map((r) => (
-              <button key={r} type="button" className="choice pair-opt" lang="lt" disabled={sel === null} onClick={() => pick(r)}>{r}</button>
+              <span key={r} className="voiced"><button type="button" className="choice pair-opt" lang="lt" disabled={sel === null} onClick={() => pick(r)}>{r}</button>{speak(r)}</span>
             ))}
           </div>
         </div>
@@ -133,11 +140,11 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
           {/* The page heading names the group when there is one; a hidden legend only otherwise. */}
           {!labelledBy && <legend className="sr-only">{labels.yourAnswer}</legend>}
           {choices.map((c) => (
-            <label key={c} className="choice" lang="lt">
+            <div key={c} className="voiced"><label className="choice" lang="lt">
               <input type="radio" name="answer" value={c} checked={value === c}
                 onChange={() => { setValue(c); setState('idle'); }} />
               <span>{c}{notes[c] && <span className="choice__note native" lang={lang}>{notes[c]}</span>}</span>
-            </label>
+            </label>{speak(c)}</div>
           ))}
         </fieldset>
       ) : null}
