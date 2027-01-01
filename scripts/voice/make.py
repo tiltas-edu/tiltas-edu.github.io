@@ -6,7 +6,8 @@ Everything runs on this computer, nothing is sent anywhere:
     node scripts/voice/list.mjs | .voice/bin/python scripts/voice/make.py            only missing words
     node scripts/voice/list.mjs | .voice/bin/python scripts/voice/make.py plotis     these words again
 Needs ffmpeg. The voice takes the stress from its own dictionary; words missing there, or wrong there, are in
-stress.json, written with the usual Lithuanian marks (plõtis, téisė, trùpmena).
+stress.json, written with the usual Lithuanian marks (plõtis, téisė, trùpmena). A word whose stress depends on its
+meaning is there with its phrase: "už kitas": "už kitàs". Check new forms at kalbu.vdu.lt or kirtis.info.
 """
 import json
 import re
@@ -39,9 +40,21 @@ def entry(marked: str):
     return next(n for n, (a, b) in enumerate(groups) if a <= at <= b), mark
 
 
-stress = {w: entry(m) for w, m in json.loads((Path(__file__).parent / "stress.json").read_text("utf8")).items()}
+marked = json.loads((Path(__file__).parent / "stress.json").read_text("utf8"))
+stress = {w: entry(m) for w, m in marked.items() if " " not in w}
+# "už kitas": "už kitàs" — the stress of a word inside this phrase only; the marked word is the one that changes.
+phrases = {p: next((w, entry(m)) for w, m in zip(p.split(), marks.split()) if w != m)
+           for p, marks in marked.items() if " " in p}
 load = phonemize_lithuanian.load_dictionary
-phonemize_lithuanian.load_dictionary = lambda path: {**load(path), **stress}
+words = {}  # the dictionary the voice reads from, changed for a text with one of the phrases
+
+
+def load_dictionary(path):
+    words.update({**load(path), **stress})
+    return words
+
+
+phonemize_lithuanian.load_dictionary = load_dictionary
 
 voice = PiperVoice.load(str(VOICE))
 # Slower than the default: a learner listens, not a native speaker. The voice clips when normalized by Piper.
@@ -54,9 +67,15 @@ for item in items:
     target = OUT / f"{item['id']}.mp3"
     if target.exists() and not again & set(re.findall(r"\w+", item["text"].lower())):
         continue
+    here = dict(mark for phrase, mark in phrases.items() if phrase in item["text"].lower())
     with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
+        if here and not words:
+            voice.phonemize("a")  # loads the dictionary
+        usual = {w: words[w] for w in here}
+        words.update(here)
         with wave.open(tmp.name, "wb") as w:
             voice.synthesize_wav(item["text"], w, syn_config=config)
+        words.update(usual)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp.name, "-codec:a", "libmp3lame", "-b:a", "32k",
                         "-map_metadata", "-1", str(target)], check=True, stdin=subprocess.DEVNULL)
     made += 1
