@@ -1,0 +1,65 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "living-things",
+  "group": "living-things",
+  "level": 2,
+  "lt": "Kuris gyvūnas neturi stuburo?",
+  "translation": {
+    "ru": "У какого животного НЕТ позвоночника?",
+    "en": "Which animal has NO backbone?"
+  },
+  "choices": [
+    "gyvatė",
+    "sliekas",
+    "varlė"
+  ],
+  "check": [
+    "sliekas"
+  ],
+  "answer": "sliekas",
+  "choiceNotes": {
+    "gyvatė": {
+      "ru": "змея",
+      "en": "snake"
+    },
+    "sliekas": {
+      "ru": "дождевой червь",
+      "en": "earthworm"
+    },
+    "varlė": {
+      "ru": "лягушка",
+      "en": "frog"
+    }
+  },
+  "steps": {
+    "ru": [
+      "Neturi — НЕ имеет. Stuburas — позвоночник.",
+      "У змеи и лягушки внутри есть кости. У дождевого червя костей нет: sliekas — bestuburis."
+    ],
+    "en": [
+      "Neturi means does NOT have. Stuburas is the backbone.",
+      "A snake and a frog have bones inside. An earthworm has none: sliekas is bestuburis."
+    ]
+  },
+  "keywords": [
+    "neturi",
+    "stuburo"
+  ],
+  "mistakes": [
+    {
+      "value": "gyvatė",
+      "hint": {
+        "ru": "Змея гнётся, потому что её позвоночник состоит из множества маленьких косточек. Он у неё есть.",
+        "en": "A snake bends because its backbone is made of many small bones. It does have one."
+      }
+    },
+    {
+      "value": "varlė",
+      "hint": {
+        "ru": "У лягушки внутри есть кости и позвоночник. В вопросе «neturi»: у кого его НЕТ?",
+        "en": "A frog has bones and a backbone. The question says \"neturi\": which one has NONE?"
+      }
+    }
+  ]
+}

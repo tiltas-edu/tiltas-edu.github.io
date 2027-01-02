@@ -1,0 +1,65 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "living-things",
+  "group": "living-things",
+  "level": 2,
+  "lt": "Drugio vystymasis: kiaušinėlis, vikšras, lėliukė, drugys. Kas būna prieš pat lėliukę?",
+  "translation": {
+    "ru": "Развитие бабочки: яйцо, гусеница, куколка, бабочка. Что бывает прямо перед куколкой?",
+    "en": "How a butterfly develops: egg, caterpillar, pupa, butterfly. What comes right before the pupa?"
+  },
+  "choices": [
+    "drugys",
+    "kiaušinėlis",
+    "vikšras"
+  ],
+  "check": [
+    "vikšras"
+  ],
+  "answer": "vikšras",
+  "choiceNotes": {
+    "drugys": {
+      "ru": "бабочка",
+      "en": "butterfly"
+    },
+    "kiaušinėlis": {
+      "ru": "яйцо (маленькое)",
+      "en": "egg (a small one)"
+    },
+    "vikšras": {
+      "ru": "гусеница",
+      "en": "caterpillar"
+    }
+  },
+  "steps": {
+    "ru": [
+      "Prieš — перед, prieš pat — прямо перед. Найди в ряду lėliukė и посмотри на одно слово левее.",
+      "Перед lėliukė стоит vikšras — гусеница."
+    ],
+    "en": [
+      "Prieš is before, prieš pat is right before. Find lėliukė in the row and look one word to the left.",
+      "The word before lėliukė is vikšras, the caterpillar."
+    ]
+  },
+  "keywords": [
+    "vystymasis",
+    "prieš pat"
+  ],
+  "mistakes": [
+    {
+      "value": "kiaušinėlis",
+      "hint": {
+        "ru": "Яйцо тоже раньше куколки, но не прямо перед ней. «Prieš pat» — соседнее слово слева.",
+        "en": "The egg also comes before the pupa, but not right before it. \"Prieš pat\" is the next word to the left."
+      }
+    },
+    {
+      "value": "drugys",
+      "hint": {
+        "ru": "Бабочка появляется после куколки. «Prieš» — это перед.",
+        "en": "The butterfly comes after the pupa. \"Prieš\" means before."
+      }
+    }
+  ]
+}

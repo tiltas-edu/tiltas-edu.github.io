@@ -106,6 +106,8 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
   // Next to the option, not in it: listening is not choosing.
   const speak = (o: string) => say[o] && <SpeakButton word={o} id={say[o]} label={labels.listen} />;
 
+  const note = (o: string) => notes[o] && <span className="choice__note native" lang={lang}>{notes[o]}</span>;
+
   return (
     <form onSubmit={submit}>
       {pairs && (
@@ -116,7 +118,7 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
               <li key={i} className="voiced">
                 <button type="button" className={`pair${bad.includes(i) ? ' pair--bad' : ''}${state === 'ok' ? ' pair--ok' : ''}`}
                   aria-pressed={sel === i} onClick={() => setSel(i)}>
-                  <span lang="lt">{p.lt}</span>
+                  <span lang="lt">{p.lt}{note(p.lt)}</span>
                   <span className="pair__to" lang="lt">
                     {/* Right or wrong is said by an icon and words too, not by the colour alone. */}
                     {bad.includes(i) && <><Icon name="x" /><span className="sr-only">{labels.pairWrong}: </span></>}
@@ -130,7 +132,7 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
           </ol>
           <div className="pairs__right" role="group" aria-label={labels.options}>
             {right.map((r) => (
-              <span key={r} className="voiced"><button type="button" className="choice pair-opt" lang="lt" disabled={sel === null} onClick={() => pick(r)}>{r}</button>{speak(r)}</span>
+              <span key={r} className="voiced"><button type="button" className="choice pair-opt" lang="lt" disabled={sel === null} onClick={() => pick(r)}><span>{r}{note(r)}</span></button>{speak(r)}</span>
             ))}
           </div>
         </div>
@@ -143,7 +145,7 @@ export default function TaskCheck({ taskId, lang, accepted, mistakes = [], label
             <div key={c} className="voiced"><label className="choice" lang="lt">
               <input type="radio" name="answer" value={c} checked={value === c}
                 onChange={() => { setValue(c); setState('idle'); }} />
-              <span>{c}{notes[c] && <span className="choice__note native" lang={lang}>{notes[c]}</span>}</span>
+              <span>{c}{note(c)}</span>
             </label>{speak(c)}</div>
           ))}
         </fieldset>

@@ -50,11 +50,19 @@ interface Task {
   choices?: string[];
   pairs?: Pair[];
   mistakes?: { value: string }[];
+  choiceNotes?: Record<string, unknown>;
 }
 const files = import.meta.glob<Omit<Task, 'id'>>('../content/tasks/*.json', { eager: true, import: 'default' });
 const tasks: Task[] = Object.entries(files).map(([path, data]) => ({ id: path.split('/').pop()!, ...data }));
 
 it('finds the tasks', () => expect(tasks.length).toBeGreaterThan(20));
+
+it('translates only options that are there', () => {
+  for (const t of tasks) {
+    const options = [...(t.choices ?? []), ...(t.pairs ?? []).flatMap((p) => [p.lt, p.to])];
+    for (const o of Object.keys(t.choiceNotes ?? {})) expect(options, t.id).toContain(o);
+  }
+});
 
 const matchTasks = tasks.filter((t) => t.pairs);
 const plain = tasks.filter((t) => !t.pairs);

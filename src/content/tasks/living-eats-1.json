@@ -1,0 +1,92 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "living-things",
+  "group": "living-things",
+  "level": 1,
+  "lt": "Sujunk gyvūną su tuo, kuo jis minta.",
+  "translation": {
+    "ru": "Соедини животное с тем, чем оно питается.",
+    "en": "Link each animal to what it feeds on."
+  },
+  "pairs": [
+    {
+      "lt": "stirna",
+      "to": "žole"
+    },
+    {
+      "lt": "pelėda",
+      "to": "pelėmis"
+    },
+    {
+      "lt": "bitė",
+      "to": "nektaru"
+    }
+  ],
+  "check": [],
+  "answer": "stirna → žole; pelėda → pelėmis; bitė → nektaru",
+  "choiceNotes": {
+    "stirna": {
+      "ru": "косуля",
+      "en": "roe deer"
+    },
+    "pelėda": {
+      "ru": "сова",
+      "en": "owl"
+    },
+    "bitė": {
+      "ru": "пчела",
+      "en": "bee"
+    },
+    "žole": {
+      "ru": "травой",
+      "en": "on grass"
+    },
+    "pelėmis": {
+      "ru": "мышами",
+      "en": "on mice"
+    },
+    "nektaru": {
+      "ru": "нектаром",
+      "en": "on nectar"
+    }
+  },
+  "steps": {
+    "ru": [
+      "«Kuo minta?» — чем питается? Ответ стоит в форме «чем»: žole, pelėmis, nektaru.",
+      "Stirna (косуля) щиплет траву, pelėda (сова) ловит мышей, bitė (пчела) пьёт нектар."
+    ],
+    "en": [
+      "\"Kuo minta?\" means what does it feed on? The answer takes the \"with what\" form: žole, pelėmis, nektaru.",
+      "Stirna (a roe deer) grazes, pelėda (an owl) hunts mice, bitė (a bee) drinks nectar."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "kuo",
+    "minta"
+  ],
+  "mistakes": [
+    {
+      "value": "stirna → pelėmis",
+      "hint": {
+        "ru": "Stirna (косуля) ест только растения. Мышей ловит pelėda.",
+        "en": "Stirna (a roe deer) eats only plants. Pelėda hunts mice."
+      }
+    },
+    {
+      "value": "pelėda → nektaru",
+      "hint": {
+        "ru": "Pelėda (сова) — хищник: она охотится ночью. Нектар пьёт bitė.",
+        "en": "Pelėda (an owl) is a predator that hunts at night. Bitė drinks nectar."
+      }
+    },
+    {
+      "value": "bitė → žole",
+      "hint": {
+        "ru": "Bitė (пчела) летает к цветкам за нектаром, а траву щиплет stirna.",
+        "en": "Bitė (a bee) visits flowers for nectar; stirna grazes on grass."
+      }
+    }
+  ]
+}

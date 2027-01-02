@@ -85,7 +85,8 @@ const tasks = defineCollection({
     answer: z.string(), // shown answer, e.g. "2 500 m²"
     check: z.array(z.string()).default([]), // accepted answers: numbers, or the exact text of a choice
     choices: z.array(z.string()).optional(), // answer options in Lithuanian; without them the child types a number
-    // What a short or coded option means ("dgs. I asm."), shown under it as a translation (hidden with "Hide translation").
+    // What a short or coded option means ("dgs. I asm."), shown under it as a translation (hidden with
+    // "Hide translation"). Works for `pairs` too, both sides.
     choiceNotes: z.record(z.string(), tri).optional(),
     // "Sujunk" task: link every left item to its right option (options may repeat). `check` stays empty then,
     // `answer` is "left → right; …" and a mistake value is one wrong link "left → right".

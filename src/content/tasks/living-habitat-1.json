@@ -1,0 +1,91 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "living-things",
+  "group": "living-things",
+  "level": 1,
+  "lt": "Sujunk gyvūną su jo buveine.",
+  "translation": {
+    "ru": "Соедини животное с местом, где оно живёт.",
+    "en": "Link each animal to its habitat."
+  },
+  "pairs": [
+    {
+      "lt": "voverė",
+      "to": "miškas"
+    },
+    {
+      "lt": "lydeka",
+      "to": "ežeras"
+    },
+    {
+      "lt": "kurmis",
+      "to": "dirvožemis"
+    }
+  ],
+  "check": [],
+  "answer": "voverė → miškas; lydeka → ežeras; kurmis → dirvožemis",
+  "choiceNotes": {
+    "voverė": {
+      "ru": "белка",
+      "en": "squirrel"
+    },
+    "lydeka": {
+      "ru": "щука",
+      "en": "pike (a fish)"
+    },
+    "kurmis": {
+      "ru": "крот",
+      "en": "mole"
+    },
+    "miškas": {
+      "ru": "лес",
+      "en": "forest"
+    },
+    "ežeras": {
+      "ru": "озеро",
+      "en": "lake"
+    },
+    "dirvožemis": {
+      "ru": "почва",
+      "en": "soil"
+    }
+  },
+  "steps": {
+    "ru": [
+      "Buveinė — место, где животное живёт и находит еду.",
+      "Voverė (белка) живёт в лесу, lydeka (щука) в озере, kurmis (крот) роет ходы в почве."
+    ],
+    "en": [
+      "Buveinė is the place where an animal lives and finds food.",
+      "Voverė (a squirrel) lives in the forest, lydeka (a pike) in a lake, kurmis (a mole) digs tunnels in the soil."
+    ]
+  },
+  "keywords": [
+    "Sujunk",
+    "buveine"
+  ],
+  "mistakes": [
+    {
+      "value": "voverė → dirvožemis",
+      "hint": {
+        "ru": "Voverė (белка) прыгает по деревьям. Под землёй живёт kurmis.",
+        "en": "Voverė (a squirrel) jumps from tree to tree. Kurmis lives under the ground."
+      }
+    },
+    {
+      "value": "lydeka → miškas",
+      "hint": {
+        "ru": "Lydeka (щука) — рыба, ей нужна вода.",
+        "en": "Lydeka (a pike) is a fish: it needs water."
+      }
+    },
+    {
+      "value": "kurmis → ežeras",
+      "hint": {
+        "ru": "Kurmis (крот) роет ходы в земле. Dirvožemis — это почва.",
+        "en": "Kurmis (a mole) digs in the ground. Dirvožemis is soil."
+      }
+    }
+  ]
+}
