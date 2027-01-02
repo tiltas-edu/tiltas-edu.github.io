@@ -1,0 +1,167 @@
+{
+  "subject": "nature",
+  "title": {
+    "ru": "Живая природа",
+    "en": "Living things"
+  },
+  "terms": [
+    {
+      "lt": "augalas",
+      "ru": "растение",
+      "en": "plant"
+    },
+    {
+      "lt": "šaknis",
+      "ru": "корень",
+      "en": "root",
+      "note": {
+        "ru": "Держит растение в земле и берёт из неё воду.",
+        "en": "Holds the plant in the ground and takes up water."
+      }
+    },
+    {
+      "lt": "stiebas",
+      "ru": "стебель",
+      "en": "stem"
+    },
+    {
+      "lt": "lapas",
+      "ru": "лист",
+      "en": "leaf"
+    },
+    {
+      "lt": "žiedas",
+      "ru": "цветок (у растения)",
+      "en": "flower (of a plant)",
+      "note": {
+        "ru": "То же слово значит «кольцо».",
+        "en": "The same word also means \"ring\"."
+      }
+    },
+    {
+      "lt": "dirva",
+      "ru": "почва, земля",
+      "en": "soil"
+    },
+    {
+      "lt": "stuburas",
+      "ru": "позвоночник",
+      "en": "backbone"
+    },
+    {
+      "lt": "stuburinis gyvūnas",
+      "ru": "позвоночное животное",
+      "en": "vertebrate",
+      "note": {
+        "ru": "Есть позвоночник: рыба, лягушка, змея, птица, собака.",
+        "en": "Has a backbone: a fish, a frog, a snake, a bird, a dog."
+      }
+    },
+    {
+      "lt": "bestuburis gyvūnas",
+      "ru": "беспозвоночное животное",
+      "en": "invertebrate",
+      "note": {
+        "ru": "Be = без: нет позвоночника. Червь, улитка, пчела.",
+        "en": "Be = without: no backbone. A worm, a snail, a bee."
+      }
+    },
+    {
+      "lt": "žinduolis",
+      "ru": "млекопитающее",
+      "en": "mammal",
+      "note": {
+        "ru": "Кормит детёнышей молоком.",
+        "en": "Feeds its young with milk."
+      }
+    },
+    {
+      "lt": "paukštis",
+      "ru": "птица",
+      "en": "bird"
+    },
+    {
+      "lt": "žuvis",
+      "ru": "рыба",
+      "en": "fish"
+    },
+    {
+      "lt": "roplys",
+      "ru": "пресмыкающееся",
+      "en": "reptile",
+      "note": {
+        "ru": "Змея, ящерица, черепаха.",
+        "en": "A snake, a lizard, a turtle."
+      }
+    },
+    {
+      "lt": "varliagyvis",
+      "ru": "земноводное",
+      "en": "amphibian",
+      "note": {
+        "ru": "Varlė — лягушка: живёт и в воде, и на суше.",
+        "en": "Varlė is a frog: it lives in water and on land."
+      }
+    },
+    {
+      "lt": "vabzdys",
+      "ru": "насекомое",
+      "en": "insect",
+      "note": {
+        "ru": "Шесть ног: пчела, муравей, бабочка.",
+        "en": "Six legs: a bee, an ant, a butterfly."
+      }
+    },
+    {
+      "lt": "misti",
+      "ru": "питаться",
+      "en": "to feed on",
+      "note": {
+        "ru": "Kuo minta? — чем питается? После minta — форма «чем»: žole, pelėmis.",
+        "en": "Kuo minta? what does it feed on? After minta comes the \"with what\" form: žole, pelėmis."
+      }
+    },
+    {
+      "lt": "žolėdis",
+      "ru": "травоядное",
+      "en": "plant-eater, herbivore"
+    },
+    {
+      "lt": "plėšrūnas",
+      "ru": "хищник",
+      "en": "predator"
+    },
+    {
+      "lt": "visaėdis",
+      "ru": "всеядное",
+      "en": "omnivore",
+      "note": {
+        "ru": "Visa = всё: ест и растения, и животных.",
+        "en": "Visa = everything: eats both plants and animals."
+      }
+    },
+    {
+      "lt": "mitybos grandinė",
+      "ru": "пищевая цепь",
+      "en": "food chain",
+      "note": {
+        "ru": "Кто кого ест: žolė → kiškis → lapė. Стрелка идёт к тому, кто ест.",
+        "en": "Who eats whom: žolė → kiškis → lapė. The arrow points to the one that eats."
+      }
+    },
+    {
+      "lt": "buveinė",
+      "ru": "место обитания",
+      "en": "habitat"
+    },
+    {
+      "lt": "vystymasis",
+      "ru": "развитие",
+      "en": "development",
+      "note": {
+        "ru": "Как меняется живое существо, пока растёт.",
+        "en": "How a living thing changes as it grows."
+      }
+    }
+  ]
+}

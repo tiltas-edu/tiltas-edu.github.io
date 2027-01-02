@@ -1,0 +1,65 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "living-things",
+  "group": "living-things",
+  "level": 2,
+  "lt": "Kuri mitybos grandinė sudaryta teisingai?",
+  "translation": {
+    "ru": "Какая пищевая цепь составлена правильно?",
+    "en": "Which food chain is put together correctly?"
+  },
+  "choices": [
+    "kiškis → žolė → lapė",
+    "lapė → kiškis → žolė",
+    "žolė → kiškis → lapė"
+  ],
+  "check": [
+    "žolė → kiškis → lapė"
+  ],
+  "answer": "žolė → kiškis → lapė",
+  "choiceNotes": {
+    "kiškis → žolė → lapė": {
+      "ru": "заяц → трава → лиса",
+      "en": "hare → grass → fox"
+    },
+    "lapė → kiškis → žolė": {
+      "ru": "лиса → заяц → трава",
+      "en": "fox → hare → grass"
+    },
+    "žolė → kiškis → lapė": {
+      "ru": "трава → заяц → лиса",
+      "en": "grass → hare → fox"
+    }
+  },
+  "steps": {
+    "ru": [
+      "Mitybos grandinė начинается с растения. Стрелка идёт от того, кого едят, к тому, кто ест.",
+      "Траву ест заяц, зайца ест лиса: žolė → kiškis → lapė."
+    ],
+    "en": [
+      "Mitybos grandinė starts with a plant. The arrow goes from the one eaten to the one that eats.",
+      "The hare eats grass, the fox eats the hare: žolė → kiškis → lapė."
+    ]
+  },
+  "keywords": [
+    "mitybos grandinė",
+    "teisingai"
+  ],
+  "mistakes": [
+    {
+      "value": "lapė → kiškis → žolė",
+      "hint": {
+        "ru": "Здесь всё наоборот: получается, что трава ест зайца. Начни с растения.",
+        "en": "This is the other way round: here the grass would eat the hare. Start with the plant."
+      }
+    },
+    {
+      "value": "kiškis → žolė → lapė",
+      "hint": {
+        "ru": "Здесь трава ест зайца. Кто кого ест на самом деле? Начни с растения.",
+        "en": "Here the grass eats the hare. Who eats whom? Start with the plant."
+      }
+    }
+  ]
+}

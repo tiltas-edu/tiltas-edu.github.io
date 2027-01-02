@@ -52,8 +52,8 @@ export function spokenTask(lt: string, said: string[][] = []): string | null {
 export function spokenOption(text: string): string | null {
   if (SAID[text]) return SAID[text];
   if (/[\d…²³°]/.test(text) || !/\p{L}{2}/u.test(text) || text.startsWith('-')) return null;
-  // The question in brackets belongs to the option: "Vardininkas (kas?)".
-  return text.replace(/\s*\(([^)]*)\)/g, ', $1');
+  // The question in brackets belongs to the option: "Vardininkas (kas?)". An arrow (food chain) is a short pause.
+  return text.replace(/\s*\(([^)]*)\)/g, ', $1').replace(/\s*→\s*/g, ', ');
 }
 
 interface Options { lt: string; topic: string; group: string; choices?: string[]; pairs?: { lt: string; to: string }[] }

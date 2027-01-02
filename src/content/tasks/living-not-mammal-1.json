@@ -1,0 +1,77 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "living-things",
+  "group": "living-things",
+  "level": 2,
+  "lt": "Kuris gyvūnas nepriklauso žinduolių grupei?",
+  "translation": {
+    "ru": "Какое животное НЕ относится к группе млекопитающих?",
+    "en": "Which animal does NOT belong to the group of mammals?"
+  },
+  "choices": [
+    "delfinas",
+    "lapė",
+    "pingvinas",
+    "šikšnosparnis"
+  ],
+  "check": [
+    "pingvinas"
+  ],
+  "answer": "pingvinas",
+  "choiceNotes": {
+    "delfinas": {
+      "ru": "дельфин",
+      "en": "dolphin"
+    },
+    "lapė": {
+      "ru": "лиса",
+      "en": "fox"
+    },
+    "pingvinas": {
+      "ru": "пингвин",
+      "en": "penguin"
+    },
+    "šikšnosparnis": {
+      "ru": "летучая мышь",
+      "en": "bat"
+    }
+  },
+  "steps": {
+    "ru": [
+      "Nepriklauso — НЕ относится. Žinduoliai кормят детёнышей молоком.",
+      "Дельфин и летучая мышь кормят детёнышей молоком. Пингвин откладывает яйца, у него перья: это птица."
+    ],
+    "en": [
+      "Nepriklauso means does NOT belong. Žinduoliai feed their young with milk.",
+      "A dolphin and a bat feed their young with milk. A penguin lays eggs and has feathers: it is a bird."
+    ]
+  },
+  "keywords": [
+    "nepriklauso",
+    "žinduolių"
+  ],
+  "mistakes": [
+    {
+      "value": "delfinas",
+      "hint": {
+        "ru": "Дельфин живёт в море, но это не рыба: он дышит воздухом и кормит детёнышей молоком.",
+        "en": "A dolphin lives in the sea but is not a fish: it breathes air and feeds its young with milk."
+      }
+    },
+    {
+      "value": "šikšnosparnis",
+      "hint": {
+        "ru": "Летучая мышь летает, но это не птица: у неё шерсть, и она кормит детёнышей молоком.",
+        "en": "A bat flies but is not a bird: it has fur and feeds its young with milk."
+      }
+    },
+    {
+      "value": "lapė",
+      "hint": {
+        "ru": "Лиса кормит лисят молоком, она žinduolis. В вопросе «nepriklauso»: кто НЕ относится?",
+        "en": "A fox feeds its cubs with milk: it is žinduolis. The question says \"nepriklauso\": which one does NOT belong?"
+      }
+    }
+  ]
+}

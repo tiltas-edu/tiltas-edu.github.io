@@ -16,10 +16,13 @@ const dict: Dict = Object.fromEntries(Array.from({ length: 150 }, (_, i) => [`ž
 /** A child who used the site a lot: every task tried, 150 words, 8 weeks of practice. */
 function heavy(): Bundle {
   const b = emptyBundle();
+  // Uneven pauses between the answers, as in life: an even step would pack unfairly well.
+  let at = 1_789_999_980_000;
   taskIds.forEach((id, i) => {
+    at += (1 + ((i * i * 7919) % 2900)) * 60_000;
     b.log[id] = i % 3
-      ? log({ at: 1_789_999_980_000 + i * 600_000 })
-      : log({ state: 'recheck', wrong: ['128', '3 m²', 'perimetras'], mistakes: 4, first: false, day: '2026-11-20', own: true, at: 1_789_999_980_000 + i * 600_000 });
+      ? log({ at })
+      : log({ state: 'recheck', wrong: ['128', '3 m²', 'perimetras'], mistakes: 4, first: false, day: '2026-11-20', own: true, at });
   });
   for (let i = 0; i < 150; i++) {
     const lemma = `žodis${i}ių`;
@@ -50,8 +53,8 @@ describe('pack and code', () => {
   it('sends a translation only when the dictionary has another one', () => {
     const b = { ...emptyBundle(), words: { a: word('a'), 'žodis1ių': word('žodis1ių', { ru: 'перевод слова 1', en: 'word translation 1' }) } };
     const words = pack(b, { ...dict, a: ['другое', 'other'] })[2];
-    expect(words.find((w) => w[0] === 'a')).toHaveLength(6);
-    expect(words.find((w) => w[0] === 'žodis1ių')).toHaveLength(4);
+    expect(words[0]).toEqual(['a', 'žodis1ių']);
+    expect(words[4]).toEqual([['ru a', 'en a'], 0]);
     // Without the dictionary a bare word cannot be shown, so it is skipped.
     expect(unpack(pack(b, dict))!.words).toEqual({ a: b.words.a });
   });
@@ -64,10 +67,25 @@ describe('pack and code', () => {
   it('says null for anything else', async () => {
     for (const x of ['', 'hello world', 'abc', '#p=!!', 'eyJ2IjoxfQ']) expect(await decode(x)).toBeNull();
     expect(unpack({ v: 1 })).toBeNull();
-    expect(unpack([2, {}, [], [], [], []])).toBeNull();
+    expect(unpack([3, {}, [], [], [], []])).toBeNull();
   });
   it('reads a code made before the "By ear" game', () => {
     expect(unpack([1, {}, [], [], [], ['a']])).toMatchObject({ asked: ['a'], listen: [] });
+  });
+  it('skips broken columns but keeps the times of the rest', () => {
+    const b = unpack([2, [['a', 'b', 'c'], [2, 9, 2], [0, 0, 0], [1, 1, 1], [0, 0, 0], [10, 20, 30], [0, 0, ['x']]], [['w'], [1]], [], [], []])!;
+    expect(Object.keys(b.log)).toEqual(['a', 'c']);
+    expect(b.log.c.at - b.log.a.at).toBe(50 * 60_000);
+    expect(b.log.c.wrong).toEqual(['x']);
+    expect(b.words).toEqual({});
+  });
+  it('reads form 1, where every task had its full time', () => {
+    const b = unpack([1, { a: [2, 0, 1, 0, 500], b: [2, 0, 1, 0, 300] }, [], [], [], []])!;
+    expect(b.log.a.at - b.log.b.at).toBe(200 * 60_000);
+  });
+  it('keeps the times when the tasks are not in the order of the answers', () => {
+    const b = { ...emptyBundle(), log: { late: log({ at: 1_700_000_640_000 }), early: log(), same: log() } };
+    expect(unpack(pack(b))).toEqual(b);
   });
   it('skips broken entries', () => {
     const b = unpack([1, { a: [0, 1, 0, 0, 5, 'x'], b: ['no'], c: [9, 0, 0, 0, 0] }, [['w', 9, 1, 1, 'ru', 'en'], [1, 2], ['u', 1, 1, 1]], [1, 'x'], ['first', 3], 'no']);

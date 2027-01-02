@@ -1,0 +1,66 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "living-things",
+  "group": "living-things",
+  "level": 3,
+  "lt": "Pelėdos minta pelėmis. Kas atsitiktų pelėdoms, jei pelių labai sumažėtų?",
+  "translation": {
+    "ru": "Совы питаются мышами. Что случилось бы с совами, если бы мышей стало намного меньше?",
+    "en": "Owls feed on mice. What would happen to the owls if there were far fewer mice?"
+  },
+  "choices": [
+    "Joms būtų daugiau maisto",
+    "Joms niekas nepasikeistų",
+    "Joms trūktų maisto"
+  ],
+  "check": [
+    "Joms trūktų maisto"
+  ],
+  "answer": "Joms trūktų maisto",
+  "choiceNotes": {
+    "Joms būtų daugiau maisto": {
+      "ru": "у них было бы больше еды",
+      "en": "they would have more food"
+    },
+    "Joms niekas nepasikeistų": {
+      "ru": "для них ничего бы не изменилось",
+      "en": "nothing would change for them"
+    },
+    "Joms trūktų maisto": {
+      "ru": "им не хватало бы еды",
+      "en": "they would be short of food"
+    }
+  },
+  "steps": {
+    "ru": [
+      "«Jei … sumažėtų» — если бы стало меньше. Меньше стало мышей, а спрашивают о совах.",
+      "Мыши — еда сов. Мышей мало, значит, совам не хватает еды: Joms trūktų maisto."
+    ],
+    "en": [
+      "\"Jei … sumažėtų\" means if there were fewer. There are fewer mice, but the question is about the owls.",
+      "Mice are the food of owls. Few mice means not enough food: Joms trūktų maisto."
+    ]
+  },
+  "keywords": [
+    "atsitiktų",
+    "jei",
+    "sumažėtų"
+  ],
+  "mistakes": [
+    {
+      "value": "Joms būtų daugiau maisto",
+      "hint": {
+        "ru": "Совы едят мышей. Мышей стало меньше, значит, и еды меньше, а не больше.",
+        "en": "Owls eat mice. Fewer mice means less food, not more."
+      }
+    },
+    {
+      "value": "Joms niekas nepasikeistų",
+      "hint": {
+        "ru": "Совы и мыши связаны: одни едят других. Подумай, что осталось бы на ужин у сов.",
+        "en": "Owls and mice are linked: one eats the other. What would be left for the owls to eat?"
+      }
+    }
+  ]
+}

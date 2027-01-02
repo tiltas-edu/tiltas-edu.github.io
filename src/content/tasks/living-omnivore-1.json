@@ -1,0 +1,66 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "living-things",
+  "group": "living-things",
+  "level": 2,
+  "lt": "Kuris gyvūnas minta ir augalais, ir kitais gyvūnais?",
+  "translation": {
+    "ru": "Какое животное питается и растениями, и другими животными?",
+    "en": "Which animal feeds on both plants and other animals?"
+  },
+  "choices": [
+    "lūšis",
+    "stirna",
+    "šernas"
+  ],
+  "check": [
+    "šernas"
+  ],
+  "answer": "šernas",
+  "choiceNotes": {
+    "lūšis": {
+      "ru": "рысь",
+      "en": "lynx"
+    },
+    "stirna": {
+      "ru": "косуля",
+      "en": "roe deer"
+    },
+    "šernas": {
+      "ru": "кабан",
+      "en": "wild boar"
+    }
+  },
+  "steps": {
+    "ru": [
+      "«Ir…, ir…» — и то, и другое сразу.",
+      "Кабан ест жёлуди и корни, а ещё червей и мышей. Он visaėdis — всеядный."
+    ],
+    "en": [
+      "\"Ir…, ir…\" means both at once.",
+      "A wild boar eats acorns and roots, and worms and mice too. It is visaėdis, an omnivore."
+    ]
+  },
+  "keywords": [
+    "minta",
+    "ir",
+    "kitais"
+  ],
+  "mistakes": [
+    {
+      "value": "stirna",
+      "hint": {
+        "ru": "Косуля ест только растения, она žolėdis. Нужно «ir…, ir…»: и то, и другое.",
+        "en": "A roe deer eats only plants: it is žolėdis. \"Ir…, ir…\" asks for both."
+      }
+    },
+    {
+      "value": "lūšis",
+      "hint": {
+        "ru": "Рысь ест только других животных, она plėšrūnas. Нужно «ir…, ir…»: и то, и другое.",
+        "en": "A lynx eats only other animals: it is plėšrūnas. \"Ir…, ir…\" asks for both."
+      }
+    }
+  ]
+}

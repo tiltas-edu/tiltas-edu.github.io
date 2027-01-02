@@ -1,0 +1,78 @@
+{
+  "subject": "nature",
+  "grade": 4,
+  "topic": "living-things",
+  "group": "living-things",
+  "level": 1,
+  "lt": "Kuri augalo dalis siurbia vandenį iš dirvos?",
+  "translation": {
+    "ru": "Какая часть растения всасывает воду из почвы?",
+    "en": "Which part of a plant takes up water from the soil?"
+  },
+  "choices": [
+    "lapas",
+    "stiebas",
+    "šaknis",
+    "žiedas"
+  ],
+  "check": [
+    "šaknis"
+  ],
+  "answer": "šaknis",
+  "choiceNotes": {
+    "lapas": {
+      "ru": "лист",
+      "en": "leaf"
+    },
+    "stiebas": {
+      "ru": "стебель",
+      "en": "stem"
+    },
+    "šaknis": {
+      "ru": "корень",
+      "en": "root"
+    },
+    "žiedas": {
+      "ru": "цветок",
+      "en": "flower"
+    }
+  },
+  "steps": {
+    "ru": [
+      "Siurbia iš dirvos — всасывает из почвы. Значит, эта часть сама находится в земле.",
+      "В земле у растения корень — šaknis."
+    ],
+    "en": [
+      "Siurbia iš dirvos: sucks up from the soil. So this part is in the ground.",
+      "The part in the ground is the root: šaknis."
+    ]
+  },
+  "keywords": [
+    "augalo",
+    "siurbia",
+    "dirvos"
+  ],
+  "mistakes": [
+    {
+      "value": "lapas",
+      "hint": {
+        "ru": "Lapas (лист) растёт над землёй и ловит свет. Какая часть сидит в земле?",
+        "en": "Lapas (a leaf) grows above the ground and catches light. Which part is in the soil?"
+      }
+    },
+    {
+      "value": "stiebas",
+      "hint": {
+        "ru": "Stiebas (стебель) проводит воду вверх. А кто берёт её из почвы?",
+        "en": "Stiebas (the stem) carries water up. Which part takes it from the soil?"
+      }
+    },
+    {
+      "value": "žiedas",
+      "hint": {
+        "ru": "Žiedas (цветок) нужен, чтобы появились семена. Какая часть сидит в земле?",
+        "en": "Žiedas (the flower) is there to make seeds. Which part is in the soil?"
+      }
+    }
+  ]
+}
